@@ -90,6 +90,77 @@ World Health Organization. _WHO guidelines on physical activity and sedentary be
 
 Referencia poblacional: 150–300 minutos semanales de actividad aeróbica moderada, o equivalente vigoroso, y fuerza al menos dos días. Se puede comenzar con menos y progresar según capacidad. No es una dosis inicial obligatoria para una persona sedentaria ni reemplaza indicaciones clínicas.
 
+## Ampliación de rutinas y métodos optativos — revisión 2026-12-09
+
+### WEB-04 — Myprotein: rutina de volumen de nivel medio, 2018
+
+Myprotein. _Rutina de gimnasio para ganar masa muscular._ Publicado el 14 de agosto de 2018. [Artículo solicitado](https://www.myprotein.es/thezone/entrenamiento/rutina-masa-muscular/).
+
+Fuente divulgativa comercial, no ensayo ni guía clínica. Propone alrededor de 23 series por sesión para personas con experiencia y contempla abdomen en dos días de su ciclo. Se utiliza para identificar necesidades de variedad y trabajo abdominal explícito. No se copian sus tablas ni se adoptan como reglas los aumentos semanales fijos, el acortamiento obligatorio de descansos o ese volumen diario. La disponibilidad, la recuperación y el presupuesto semanal individual prevalecen.
+
+### PRACT-01 — Descripción oficial del Método Bilbo
+
+Jesús Varela / Bilbo Team. _¿Qué es el Método Bilbo?_ [Descripción del creador](https://bilboteam.com/que-es-el-metodo-bilbo/). Consultada el 9 de diciembre de 2026.
+
+Describe una serie inicial de 15–50 repeticiones, intención explosiva con control, aproximadamente 50% de 1RM y 1–3 RIR. Propone progresar cargas hasta no superar 15 repeticiones, reiniciar ciclo o cambiar de fase, y continuar con trabajo convencional. Es una fuente primaria para **describir el método**, no para probar sus promesas comerciales de seguridad o superioridad.
+
+Una adaptación de FORJA con menor volumen, ejercicios seleccionados y progresión revisable debe llamarse **inspirada en Bilbo**: no reproduce toda la programación del creador ni implica asociación con Bilbo Team. No se prescribe una prueba máxima ni se deduce 1RM de una serie de 15–50 repeticiones.
+
+### SCI-13 — Serie inicial de baja carga inspirada en Bilbo, 2025
+
+González-Alcázar FJ, Jiménez-Martínez P, Alix-Fages C, et al. _Impact of Low-Load High-Volume Initial Sets vs. Traditional High-Load Low-Volume Bench Press Protocols on Functional and Structural Adaptations in Powerlifters._ Applied Sciences. 2025;15(4):1974. [Texto completo](https://www.mdpi.com/2076-3417/15/4/1974). DOI: `10.3390/app15041974`.
+
+Ensayo de 12 semanas con 26 varones entrenados. La primera serie alternaba 45/60% de 1RM frente a 75/90%, con RIR 4 y accesorios compartidos. No se detectó diferencia significativa entre grupos en 1RM; algunos resultados favorecieron la baja carga. Los perímetros corporales empleados no son una medición directa de hipertrofia. Varela es coautor. No demuestra prevención de lesiones, superioridad universal ni eficacia en principiantes; tampoco replica exactamente PRACT-01. Justifica estudiar una opción, no reemplazar automáticamente las series convencionales.
+
+### SCI-14 — Escalera 3/7, 2019
+
+Stragier S, Baudry S, Carpentier A, Duchateau J. _Efficacy of a new strength training design: the 3/7 method._ European Journal of Applied Physiology. 2019;119:1093–1104. [Resumen](https://pubmed.ncbi.nlm.nih.gov/30756168/). DOI: `10.1007/s00421-019-04099-5`.
+
+Estudió flexión de codo con aproximadamente 70% de 1RM: cinco tramos de 3, 4, 5, 6 y 7 repeticiones, 15 segundos entre tramos y **150 segundos entre dos bloques**. Dos sesiones semanales durante 12 semanas produjeron mayores mejoras que el comparador 8 × 6 en determinadas medidas de fuerza y grosor del bíceps. Un ejercicio y un protocolo concretos no establecen superioridad general.
+
+La opción solicitada de **90 segundos después del bloque** es una variante práctica de FORJA, no el descanso entre bloques estudiado. Debe identificarse como tal. Los cinco tramos suman 25 repeticiones; no equivalen por evidencia a una única serie convencional ni autorizan ignorar el volumen acumulado.
+
+### SCI-15 — Cluster: síntesis y estudio con esfuerzo equiparado
+
+Davies TB, Tran DL, Hogan CM, Haff GG, Latella C. _Chronic Effects of Altering Resistance Training Set Configurations Using Cluster Sets: A Systematic Review and Meta-Analysis._ Sports Medicine. 2021;51:707–736. [Resumen](https://pubmed.ncbi.nlm.nih.gov/33475986/). DOI: `10.1007/s40279-020-01408-3`.
+
+La síntesis de 29 estudios no detectó diferencias significativas globales frente a series tradicionales en fuerza, potencia, hipertrofia o resistencia. Las pausas internas pueden ayudar a gestionar fatiga durante la sesión; no prueban mayor crecimiento muscular. Los protocolos y participantes son heterogéneos.
+
+_Cluster sets and traditional sets elicit similar muscular hypertrophy: a volume and effort-matched study in resistance-trained individuals._ 2025. [Registro del estudio](https://pubmed.ncbi.nlm.nih.gov/39932536/). Comparó ambas piernas de diez personas entrenadas, con volumen y ajuste por RIR equiparados; utilizó bloques de 4 repeticiones con pausas de 20 segundos. Los resultados no mostraron ventaja de hipertrofia para cluster. Muestra pequeña: ausencia de diferencias no prueba equivalencia universal.
+
+### SCI-16 — Rest-pause: ensayos en personas entrenadas
+
+Prestes J, Tibana RA, de Araujo Sousa E, et al. _Strength and Muscular Adaptations After 6 Weeks of Rest-Pause vs. Traditional Multiple-Sets Resistance Training in Trained Subjects._ Journal of Strength and Conditioning Research. 2019;33(Suppl 1):S113–S121. [Resumen](https://pubmed.ncbi.nlm.nih.gov/28617715/). DOI: `10.1519/JSC.0000000000001923`.
+
+Ensayo pequeño con 18 personas entrenadas y seis semanas de intervención. Aporta evidencia de un protocolo concreto; no establece una dosis universal para usuarios nuevos ni permite trasladar sus resultados a cualquier combinación de pausas y repeticiones.
+
+Enes A, Alves RC, Schoenfeld BJ, et al. _Rest-pause and drop-set training elicit similar strength and hypertrophy adaptations compared with traditional sets in resistance-trained males._ Applied Physiology, Nutrition, and Metabolism. 2021;46:1417–1424. [Resumen](https://pubmed.ncbi.nlm.nih.gov/34260860/). DOI: `10.1139/apnm-2021-0278`.
+
+Comparación de ocho semanas con volumen equiparado en 28 varones entrenados. No respalda presentar rest-pause como una garantía de más hipertrofia. La nomenclatura y el esfuerzo varían entre estudios: una implementación con RIR conservador y miniseries limitadas debe documentarse como adaptación de producto.
+
+### SCI-17 — Métodos avanzados: revisión de 2026
+
+Tsartsapakis I, Zafeiroudi A, Kouthouris C. _Effects of Advanced Resistance Training Systems on Muscle Hypertrophy and Strength in Recreationally Trained Adults: A Systematic Review and Meta-Analysis._ Journal of Functional Morphology and Kinesiology. 2026;11(1):80. [Texto completo](https://pmc.ncbi.nlm.nih.gov/articles/PMC12922048/). DOI: `10.3390/jfmk11010080`.
+
+No encuentra superioridad global de hipertrofia de los métodos avanzados; describe diferencias según modalidad y resultado. Sirve como apoyo contextual para elegir según preferencias, tiempo y objetivos. **Limitación de reporte:** el resumen dice 23 estudios, mientras el cuerpo informa 24 cualitativos y 20 cuantitativos. Se evita trasladar sus cifras agregadas al algoritmo o usarlas como garantía; se priorizan los ensayos concretos y la síntesis SCI-15.
+
+### SCI-18 — Trabajo abdominal y composición corporal
+
+Vispute SS, Smith JD, LeCheminant JD, Hurley KS. _The effect of abdominal exercise on abdominal fat._ Journal of Strength and Conditioning Research. 2011;25(9):2559–2564. [Resumen](https://pubmed.ncbi.nlm.nih.gov/21804427/). DOI: `10.1519/JSC.0b013e3181fb4a46`.
+
+Ensayo con 24 adultos sedentarios: seis semanas de ejercicios abdominales mejoraron resistencia abdominal, sin cambios significativos en grasa abdominal o las medidas de composición corporal estudiadas. No se usa para fijar el volumen óptimo. La app programa abdomen para función y entrenamiento muscular; no promete reducción localizada de grasa ni interpreta rendimiento o cintura como medición directa de músculo/grasa.
+
+### Criterios propuestos de aplicación: hechos frente a heurísticas
+
+Las fuentes anteriores permiten describir protocolos y sus límites. Las siguientes son **heurísticas conservadoras de producto propuestas**, cuya versión implementada y aceptación deben constar en `TRAINING_ENGINE.md` y `SPEC.md`:
+
+- Series convencionales por defecto. Métodos intensivos optativos para personas con experiencia, técnica controlada y recuperación adecuada; el nivel declarado no demuestra por sí solo preparación. No habilitarlos automáticamente por sexo, edad, peso, meses transcurridos o cambio de rutina.
+- Empezar con un solo ejercicio compatible por sesión, sustituyendo trabajo planificado. Dolor, técnica deteriorada, recuperación insuficiente o limitaciones incompatibles impiden su asignación. La adaptación no diagnostica ni trata lesiones.
+- Mostrar cada tramo, repetición, RIR y descanso. Conservar método y versión en historial. Contar las subseries de forma conservadora en el presupuesto es una regla operativa, **no equivalencia fisiológica demostrada**; ningún método habilita volumen oculto. Comprobar también duración y recuperación.
+- Toda carga sigue siendo revisable. No comparar automáticamente una serie convencional con una serie Bilbo, cluster, rest-pause o 3/7 para decidir progresión. Un método requiere datos comparables del mismo protocolo; sin ellos, no recomendar incrementos.
+- Reservar trabajo abdominal explícito compatible con las limitaciones: como punto inicial, dos series en hasta dos días de fuerza disponibles. Es una dosis inicial práctica, no un óptimo científico. Ajustar según tiempo, recuperación y volumen; no imponer entrenamientos adicionales para cumplir frecuencia.
+- Ampliar accesorios sólo cuando aporten cobertura muscular o prioridad y quepan en duración y presupuesto semanal. Más ejercicios no garantizan un programa mejor; no rotar movimientos productivos sólo por variedad.
+
 ## Política de traducción a reglas
 
 Las fuentes respaldan principios generales. Los topes por nivel, duración estimada, selección determinista, umbrales de fatiga, dos exposiciones para progresar y revisión a seis semanas son **heurísticas de producto**, documentadas en `TRAINING_ENGINE.md`, pendientes de evaluación prospectiva. La bibliografía no valida automáticamente el catálogo ni el programa generado.

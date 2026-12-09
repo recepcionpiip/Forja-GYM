@@ -18,11 +18,18 @@ import { getExercise } from '../domain/exercises';
 import { getAlternatives, recommendProgression } from '../domain/engine';
 import { checkAdditionalSet } from '../domain/set-budget';
 import {
+  applyTrainingMethod,
+  getSetTarget,
+  METHOD_INFO,
+  methodAvailability,
+} from '../domain/methods';
+import {
   MUSCLE_LABELS,
   type LoggedSet,
   type Profile,
   type Session,
   type SessionExercise,
+  type TrainingMethod,
 } from '../domain/types';
 
 interface Props {
@@ -59,6 +66,8 @@ export default function Workout({ session, profile, history, onChange, onFinish,
   const [now, setNow] = useState(Date.now());
   const [error, setError] = useState('');
   const [substituting, setSubstituting] = useState<string | null>(null);
+  const [pendingMethods, setPendingMethods] = useState<Record<string, TrainingMethod>>({});
+  const [methodStatus, setMethodStatus] = useState('');
   useEffect(() => {
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
@@ -130,7 +139,7 @@ export default function Workout({ session, profile, history, onChange, onFinish,
       {
         restEndsAt: set.completed
           ? session.restEndsAt
-          : Date.now() + exercise.prescription.restSeconds * 1000,
+          : Date.now() + getSetTarget(exercise.prescription, setIndex).restSeconds * 1000,
       },
     );
     setNow(Date.now());
@@ -169,6 +178,10 @@ export default function Workout({ session, profile, history, onChange, onFinish,
     onFinish();
   }
   function addSeries(exerciseIndex: number) {
+    if ((session.exercises[exerciseIndex].prescription.method ?? 'standard') !== 'standard') {
+      setError('Este método tiene tramos fijos. No se agregan ni se quitan series.');
+      return;
+    }
     const budget = checkAdditionalSet(session, exerciseIndex, profile, history);
     if (!budget.allowed) {
       setError(budget.reason);
@@ -184,6 +197,12 @@ export default function Workout({ session, profile, history, onChange, onFinish,
   function substitute(index: number, exerciseId: string) {
     if (!exerciseId) return;
     const previous = session.exercises[index];
+    if ((previous.prescription.method ?? 'standard') !== 'standard') {
+      setError(
+        'Antes de sustituir, volvé al método tradicional mientras el ejercicio siga sin datos.',
+      );
+      return;
+    }
     if (previous.sets.some((set) => set.completed)) {
       setError(
         'Para conservar tus registros, sustituí únicamente ejercicios que todavía no tengan series completadas.',
@@ -204,6 +223,28 @@ export default function Workout({ session, profile, history, onChange, onFinish,
     });
     setSubstituting(null);
     setError('');
+  }
+
+  function selectMethod(exerciseIndex: number, method: TrainingMethod) {
+    try {
+      const current = session.exercises[exerciseIndex].prescription.method ?? 'standard';
+      if (current !== 'standard' && method !== 'standard' && current !== method) {
+        throw new Error(
+          'Volvé a Tradicional antes de elegir otro método especial, mientras el ejercicio siga sin datos.',
+        );
+      }
+      const next = applyTrainingMethod(method, session, exerciseIndex, profile, history);
+      onChange(next);
+      setSubstituting(null);
+      setError('');
+      setMethodStatus(
+        `${METHOD_INFO[method].name} aplicado. Revisá las metas de cada tramo y elegí tu carga; los resultados siguen vacíos.`,
+      );
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : 'No se pudo cambiar el método de este ejercicio.',
+      );
+    }
   }
 
   return (
@@ -261,6 +302,11 @@ export default function Workout({ session, profile, history, onChange, onFinish,
           {error}
         </p>
       )}
+      {methodStatus && (
+        <p className="notice" role="status">
+          {methodStatus}
+        </p>
+      )}
       <div className="notice">
         <strong>RIR = repeticiones en reserva.</strong> RIR 2 significa que estimás que podrías
         hacer dos repeticiones más con buena técnica. 0 kg indica peso corporal o sin carga externa;
@@ -270,12 +316,37 @@ export default function Workout({ session, profile, history, onChange, onFinish,
       {session.exercises.map((entry, exerciseIndex) => {
         const exercise = getExercise(entry.exerciseId);
         const prescription = entry.prescription;
+        const currentMethod = prescription.method ?? 'standard';
+        const specialMethod = currentMethod !== 'standard';
+        const desiredMethod = pendingMethods[entry.exerciseId] ?? currentMethod;
+        const methodSwitch =
+          specialMethod && desiredMethod !== currentMethod && desiredMethod !== 'standard';
+        const availability = methodSwitch
+          ? {
+              allowed: false,
+              reason:
+                'Volvé a Tradicional antes de elegir otro método especial, mientras el ejercicio siga sin datos.',
+            }
+          : methodAvailability(desiredMethod, session, exerciseIndex, profile, history, now);
+        const base = entry.basePrescription ?? prescription;
+        const previewPrescription = {
+          ...base,
+          method: desiredMethod,
+          sets: desiredMethod === 'ladder' ? 5 : base.sets,
+          rir: desiredMethod === 'standard' ? base.rir : Math.max(3, base.rir),
+        };
         const recommendation = recommendProgression(
           entry.exerciseId,
           { ...prescription, sets: entry.sets.length },
           history,
         );
-        const extraSetBudget = checkAdditionalSet(session, exerciseIndex, profile, history, now);
+        const extraSetBudget = specialMethod
+          ? {
+              allowed: false,
+              reason:
+                'Este método usa tramos fijos. Podés terminar antes si lo necesitás, sin obligación de completar ni llegar al fallo.',
+            }
+          : checkAdditionalSet(session, exerciseIndex, profile, history, now);
         const previousSession = [...history]
           .filter(
             (item) =>
@@ -315,7 +386,7 @@ export default function Workout({ session, profile, history, onChange, onFinish,
               <button
                 className="icon-button"
                 aria-label={`Sustituir ${exercise.name}`}
-                disabled={paused || alreadyStarted || alternatives.length === 0}
+                disabled={paused || alreadyStarted || specialMethod || alternatives.length === 0}
                 onClick={() =>
                   setSubstituting(substituting === entry.exerciseId ? null : entry.exerciseId)
                 }
@@ -324,14 +395,118 @@ export default function Workout({ session, profile, history, onChange, onFinish,
               </button>
             </div>
             <div className="chip-group">
-              <span className="tag">{entry.sets.length} series</span>
               <span className="tag">
-                {prescription.repsMin}–{prescription.repsMax}{' '}
-                {exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}
+                {entry.sets.length} {currentMethod === 'ladder' ? 'miniseries' : 'series'}
+              </span>
+              <span className={`tag ${specialMethod ? 'lime' : ''}`}>
+                {METHOD_INFO[currentMethod].name}
+              </span>
+              <span className="tag">
+                {specialMethod
+                  ? 'Metas por tramo'
+                  : `${prescription.repsMin}–${prescription.repsMax} ${exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}`}
               </span>
               <span className="tag">RIR {prescription.rir}</span>
-              <span className="tag">{prescription.restSeconds}s descanso</span>
+              <span className="tag">
+                {specialMethod ? 'Descanso por tramo' : `${prescription.restSeconds}s descanso`}
+              </span>
             </div>
+            <details className="method-selector" open={specialMethod || undefined}>
+              <summary className="method-selector-summary">
+                <span>
+                  <span className="eyebrow">ELEGIR MÉTODO OPCIONAL</span>
+                  <strong>Métodos · {METHOD_INFO[currentMethod].name}</strong>
+                </span>
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <div className="stack method-selector-content">
+                <label className="field">
+                  Método para {exercise.name}
+                  <select
+                    value={desiredMethod}
+                    disabled={paused}
+                    onChange={(event) => {
+                      setPendingMethods((previous) => ({
+                        ...previous,
+                        [entry.exerciseId]: event.target.value as TrainingMethod,
+                      }));
+                      setMethodStatus('');
+                    }}
+                  >
+                    {(['standard', 'ladder', 'bilbo'] as const).map((method) => (
+                      <option value={method} key={method}>
+                        {METHOD_INFO[method].name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <p className="muted">{METHOD_INFO[desiredMethod].summary}</p>
+                <div
+                  className="method-preview"
+                  aria-label={`Vista previa de ${METHOD_INFO[desiredMethod].name}`}
+                >
+                  {Array.from({ length: previewPrescription.sets }, (_, index) => {
+                    const target = getSetTarget(previewPrescription, index);
+                    return (
+                      <div className="method-step" key={index}>
+                        <span>{target.label}</span>
+                        <strong>
+                          {target.repsMin === target.repsMax
+                            ? target.repsMin
+                            : `${target.repsMin}–${target.repsMax}`}{' '}
+                          <small>{exercise.unit === 'seconds' ? 's' : 'rep'}</small>
+                        </strong>
+                        <small>{target.restSeconds}s descanso</small>
+                      </div>
+                    );
+                  })}
+                </div>
+                <details className="technique-details">
+                  <summary>
+                    Cómo usar este método
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </summary>
+                  <ol>
+                    {METHOD_INFO[desiredMethod].instructions.map((instruction) => (
+                      <li key={instruction}>{instruction}</li>
+                    ))}
+                  </ol>
+                </details>
+                <p
+                  id={`method-availability-${exerciseIndex}`}
+                  className={
+                    desiredMethod !== currentMethod && !availability.allowed
+                      ? 'notice'
+                      : 'fine-print'
+                  }
+                >
+                  {desiredMethod === currentMethod
+                    ? `En uso: ${METHOD_INFO[currentMethod].name}. Cambiar un método sólo es posible antes de ingresar datos del ejercicio.`
+                    : availability.reason}
+                </p>
+                {desiredMethod !== currentMethod && (
+                  <p className="fine-print">
+                    Vista previa: se reemplazarán las series de este ejercicio por{' '}
+                    {previewPrescription.sets} tramos, sin añadirlas a las anteriores. No se calcula
+                    ni se aumenta la carga.
+                  </p>
+                )}
+                <button
+                  className="button secondary"
+                  aria-describedby={`method-availability-${exerciseIndex}`}
+                  disabled={paused || desiredMethod === currentMethod || !availability.allowed}
+                  onClick={() => selectMethod(exerciseIndex, desiredMethod)}
+                >
+                  Aplicar método
+                </button>
+                {specialMethod && (
+                  <p className="fine-print">
+                    Para sustituir el ejercicio, primero volvé a Tradicional mientras no haya datos
+                    ingresados. Las metas no son repeticiones registradas.
+                  </p>
+                )}
+              </div>
+            </details>
             {substituting === entry.exerciseId && (
               <label className="field">
                 Alternativa compatible
@@ -377,6 +552,9 @@ export default function Workout({ session, profile, history, onChange, onFinish,
                     month: 'short',
                   })}{' '}
                   ·{' '}
+                  <span className="tag">
+                    {METHOD_INFO[previous.prescription.method ?? 'standard'].name}
+                  </span>{' '}
                   {previous.sets
                     .filter((set) => set.completed)
                     .map(
@@ -431,102 +609,116 @@ export default function Workout({ session, profile, history, onChange, onFinish,
             </div>
 
             <div className="stack set-list">
-              {entry.sets.map((set, setIndex) => (
-                <div key={set.id} className={`workout-set ${set.completed ? 'completed' : ''}`}>
-                  <div className="set-number">
-                    <span className="eyebrow">SERIE</span>
-                    <strong>{setIndex + 1}</strong>
-                  </div>
-                  <label className="field">
-                    kg
-                    <input
-                      aria-label={`${exercise.name}, serie ${setIndex + 1}, peso en kg`}
-                      type="number"
-                      inputMode="decimal"
-                      min={0}
-                      max={1000}
-                      step="0.01"
-                      disabled={paused}
-                      value={set.weight}
-                      onChange={(event) =>
-                        changeSet(exerciseIndex, setIndex, {
-                          weight: numeric(event.target.value, 1000),
-                        })
-                      }
-                    />
-                  </label>
-                  <label className="field">
-                    {exercise.unit === 'seconds' ? 'Segundos' : 'Reps'}
-                    <input
-                      aria-label={`${exercise.name}, serie ${setIndex + 1}, ${exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}`}
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={300}
-                      step={1}
-                      disabled={paused}
-                      value={set.reps || ''}
-                      placeholder="—"
-                      onChange={(event) =>
-                        changeSet(exerciseIndex, setIndex, {
-                          reps: numeric(event.target.value, 300, true),
-                        })
-                      }
-                    />
-                  </label>
-                  <label className="field">
-                    RIR
-                    <input
-                      aria-label={`${exercise.name}, serie ${setIndex + 1}, RIR`}
-                      type="number"
-                      inputMode="numeric"
-                      min={0}
-                      max={10}
-                      step={1}
-                      disabled={paused}
-                      value={set.rir}
-                      onChange={(event) =>
-                        changeSet(exerciseIndex, setIndex, {
-                          rir: numeric(event.target.value, 10, true),
-                        })
-                      }
-                    />
-                  </label>
-                  <button
-                    className={`icon-button complete-set ${set.completed ? 'active' : ''}`}
-                    disabled={paused}
-                    aria-pressed={set.completed}
-                    aria-label={`${set.completed ? 'Desmarcar' : 'Completar'} serie ${setIndex + 1} de ${exercise.name}`}
-                    onClick={() => completeSet(exerciseIndex, setIndex)}
-                  >
-                    <Check size={22} aria-hidden="true" />
-                  </button>
-                  <div className="set-flags">
-                    <label className="check-label">
+              {entry.sets.map((set, setIndex) => {
+                const target = getSetTarget(prescription, setIndex);
+                return (
+                  <div key={set.id} className={`workout-set ${set.completed ? 'completed' : ''}`}>
+                    <div className={`set-target ${specialMethod ? 'special' : ''}`}>
+                      <strong>{target.label}</strong>
+                      <span>
+                        Meta:{' '}
+                        {target.repsMin === target.repsMax
+                          ? target.repsMin
+                          : `${target.repsMin}–${target.repsMax}`}{' '}
+                        {exercise.unit === 'seconds' ? 's' : 'rep'} · RIR {prescription.rir} ·
+                        descanso {target.restSeconds}s
+                      </span>
+                    </div>
+                    <div className="set-number">
+                      <span className="eyebrow">SERIE</span>
+                      <strong>{setIndex + 1}</strong>
+                    </div>
+                    <label className="field">
+                      kg
                       <input
-                        type="checkbox"
+                        aria-label={`${exercise.name}, serie ${setIndex + 1}, peso en kg`}
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        max={1000}
+                        step="0.01"
                         disabled={paused}
-                        checked={set.technique}
+                        value={set.weight}
                         onChange={(event) =>
-                          changeSet(exerciseIndex, setIndex, { technique: event.target.checked })
+                          changeSet(exerciseIndex, setIndex, {
+                            weight: numeric(event.target.value, 1000),
+                          })
                         }
                       />
-                      Buena técnica
                     </label>
-                    <label className="check-label">
+                    <label className="field">
+                      {exercise.unit === 'seconds' ? 'Segundos' : 'Reps'}
                       <input
-                        type="checkbox"
+                        aria-label={`${exercise.name}, serie ${setIndex + 1}, ${exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}`}
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={300}
+                        step={1}
                         disabled={paused}
-                        checked={set.pain}
+                        value={set.reps || ''}
+                        placeholder="—"
                         onChange={(event) =>
-                          changeSet(exerciseIndex, setIndex, { pain: event.target.checked })
+                          changeSet(exerciseIndex, setIndex, {
+                            reps: numeric(event.target.value, 300, true),
+                          })
                         }
                       />
-                      Sentí molestia
                     </label>
+                    <label className="field">
+                      RIR
+                      <input
+                        aria-label={`${exercise.name}, serie ${setIndex + 1}, RIR`}
+                        type="number"
+                        inputMode="numeric"
+                        min={0}
+                        max={10}
+                        step={1}
+                        disabled={paused}
+                        value={set.rir}
+                        onChange={(event) =>
+                          changeSet(exerciseIndex, setIndex, {
+                            rir: numeric(event.target.value, 10, true),
+                          })
+                        }
+                      />
+                    </label>
+                    <button
+                      className={`icon-button complete-set ${set.completed ? 'active' : ''}`}
+                      disabled={paused}
+                      aria-pressed={set.completed}
+                      aria-label={`${set.completed ? 'Desmarcar' : 'Completar'} serie ${setIndex + 1} de ${exercise.name}`}
+                      onClick={() => completeSet(exerciseIndex, setIndex)}
+                    >
+                      <Check size={22} aria-hidden="true" />
+                    </button>
+                    <div className="set-flags">
+                      <label className="check-label">
+                        <input
+                          type="checkbox"
+                          disabled={paused}
+                          checked={set.technique}
+                          onChange={(event) =>
+                            changeSet(exerciseIndex, setIndex, { technique: event.target.checked })
+                          }
+                        />
+                        Buena técnica
+                      </label>
+                      <label className="check-label">
+                        <input
+                          type="checkbox"
+                          disabled={paused}
+                          checked={set.pain}
+                          onChange={(event) =>
+                            changeSet(exerciseIndex, setIndex, { pain: event.target.checked })
+                          }
+                        />
+                        Sentí molestia
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
             <div className="form-actions">
               <button
@@ -541,7 +733,10 @@ export default function Workout({ session, profile, history, onChange, onFinish,
               <button
                 className="button ghost"
                 disabled={
-                  paused || entry.sets.length <= 1 || entry.sets[entry.sets.length - 1].completed
+                  paused ||
+                  specialMethod ||
+                  entry.sets.length <= 1 ||
+                  entry.sets[entry.sets.length - 1].completed
                 }
                 onClick={() =>
                   changeExercise(exerciseIndex, { ...entry, sets: entry.sets.slice(0, -1) })

@@ -1460,6 +1460,9 @@ ul.instruction-list {
   color: #9fbe86;
   font-variant-numeric: tabular-nums;
 }
+.set-number .eyebrow {
+  display: none;
+}
 .workout-set .field {
   font-size: 10px;
   gap: 6px;
@@ -2226,6 +2229,119 @@ h3 {
 }
 .timer-digits {
   display: block;
+}
+.method-selector {
+  padding: 18px;
+  border: 1px solid #34402d;
+  border-radius: 15px;
+  background: #11180f;
+}
+.method-selector h3,
+.method-catalog-card h3 {
+  margin: 0;
+}
+.method-selector-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.method-selector-summary::-webkit-details-marker {
+  display: none;
+}
+.method-selector-summary > span {
+  display: grid;
+  gap: 6px;
+}
+.method-selector-summary strong {
+  font-size: 14px;
+}
+.method-selector[open] > .method-selector-summary > .lucide {
+  transform: rotate(180deg);
+}
+.method-selector-content {
+  padding-top: 18px;
+}
+.method-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+.method-step {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px;
+  border: 1px solid #35422c;
+  border-radius: 10px;
+  background: #192013;
+}
+.method-step > span,
+.method-step > small {
+  font-size: 11px;
+  color: #b6bfb0;
+}
+.method-step strong {
+  font-size: 23px;
+  color: #c6f65b;
+  font-variant-numeric: tabular-nums;
+}
+.method-step strong small {
+  font-size: 11px;
+  color: #b6bfb0;
+}
+.set-target {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2b322c;
+  color: #b6bfb0;
+  font-size: 12px;
+}
+.set-target.special strong {
+  color: #c6f65b;
+}
+.method-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.method-catalog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #30392c;
+  border-radius: 16px;
+  background: #101510;
+}
+.method-catalog-card.default-method {
+  border-color: #607942;
+}
+.method-formula {
+  color: #c6f65b;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 700px) {
+  .method-catalog {
+    grid-template-columns: 1fr;
+  }
+  .method-selector {
+    padding: 12px;
+  }
+  .method-preview {
+    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  }
+  .set-target {
+    font-size: 11px;
+  }
 }
 @media (max-width: 380px) {
   .week-day b {

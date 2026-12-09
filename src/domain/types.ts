@@ -128,6 +128,7 @@ export interface Exercise {
   unit: 'reps' | 'seconds';
   media?: { url: string; license: string; attribution: string };
 }
+export type TrainingMethod = 'standard' | 'ladder' | 'bilbo';
 export interface Prescription {
   exerciseId: string;
   sets: number;
@@ -135,6 +136,9 @@ export interface Prescription {
   repsMax: number;
   rir: number;
   restSeconds: number;
+  method?: TrainingMethod;
+  methodVersion?: 1;
+  reduced?: boolean;
 }
 export interface PlanDay {
   id: string;
@@ -170,6 +174,8 @@ export interface SessionExercise {
   exerciseId: string;
   exerciseName: string;
   prescription: Prescription;
+  /** Original traditional prescription, preserved while a special method is active. */
+  basePrescription?: Prescription;
   sets: LoggedSet[];
 }
 export interface Session {

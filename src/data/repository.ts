@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { EQUIPMENT, GOALS, MUSCLES, type AppData } from '../domain/types';
 import { exercises } from '../domain/exercises';
+import { LADDER_EXERCISES } from '../domain/methods';
 
 const finite = z.number().finite();
 const id = z.string().min(1).max(100);
@@ -43,6 +44,9 @@ const prescriptionSchema = z
     repsMax: finite.int().min(1).max(180),
     rir: finite.int().min(0).max(10),
     restSeconds: finite.int().min(15).max(600),
+    method: z.enum(['standard', 'ladder', 'bilbo']).optional(),
+    methodVersion: z.literal(1).optional(),
+    reduced: z.boolean().optional(),
   })
   .refine((p) => p.repsMax >= p.repsMin);
 const planSchema = z.object({
@@ -95,6 +99,7 @@ const sessionSchema = z.object({
         exerciseId,
         exerciseName: z.string().max(150),
         prescription: prescriptionSchema,
+        basePrescription: prescriptionSchema.optional(),
         sets: z.array(setSchema).min(1).max(6),
       }),
     )
@@ -157,15 +162,56 @@ export const dataSchema = z
       add('El plan activo no existe');
     for (const list of [data.plans, data.sessions, data.measurements, data.cardio])
       if (new Set(list.map((e) => e.id)).size !== list.length) add('Identificadores duplicados');
-    for (const plan of data.plans)
+    for (const plan of data.plans) {
       if (new Set(plan.days.map((d) => d.id)).size !== plan.days.length)
         add('Días con identificadores duplicados');
+      if (plan.days.some((d) => d.exercises.some((p) => p.method && p.method !== 'standard')))
+        add('Los métodos especiales se eligen en la sesión, no en el programa base');
+    }
     for (const session of [...data.sessions, ...(data.draft ? [data.draft] : [])]) {
       const plan = data.plans.find((p) => p.id === session.planId);
       if (!plan || !plan.days.some((d) => d.id === session.dayId))
         add('Sesión sin plan o día de origen');
       if (session.exercises.some((e) => e.prescription.exerciseId !== e.exerciseId))
         add('Prescripción de otro ejercicio');
+      for (const entry of session.exercises) {
+        const p = entry.prescription;
+        const method = p.method ?? 'standard';
+        const base = entry.basePrescription;
+        if (method === 'standard') {
+          if (base || p.methodVersion) add('Una serie tradicional no requiere metadatos de método');
+          continue;
+        }
+        if (
+          !base ||
+          base.exerciseId !== entry.exerciseId ||
+          (base.method ?? 'standard') !== 'standard' ||
+          base.methodVersion ||
+          base.reduced ||
+          base.rir >= 4 ||
+          base.sets < 2
+        )
+          add('El método requiere una prescripción tradicional de origen válida');
+        if (p.methodVersion !== 1 || p.rir !== 3 || p.reduced || entry.sets.length !== p.sets)
+          add('Estructura de método o versión inválida');
+        if (
+          base &&
+          (p.repsMin !== base.repsMin ||
+            p.repsMax !== base.repsMax ||
+            p.restSeconds !== base.restSeconds)
+        )
+          add('El método debe conservar las metas tradicionales de origen');
+        if (method === 'ladder' && (p.sets !== 5 || !LADDER_EXERCISES.includes(entry.exerciseId)))
+          add('La escalera necesita cinco tramos en un ejercicio compatible');
+        if (method === 'bilbo' && (entry.exerciseId !== 'chest-press' || p.sets !== base?.sets))
+          add('Bilbo adaptado conserva las series del press de pecho en máquina');
+      }
+      if (
+        session.exercises.filter(
+          (e) => e.prescription.method && e.prescription.method !== 'standard',
+        ).length > 1
+      )
+        add('Sólo se permite un ejercicio con método especial por sesión');
       if (new Set(session.exercises.map((e) => e.exerciseId)).size !== session.exercises.length)
         add('Ejercicios duplicados en sesión');
       const setIds = session.exercises.flatMap((e) => e.sets.map((s) => s.id));

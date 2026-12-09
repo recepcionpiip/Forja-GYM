@@ -2,7 +2,7 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Primera versión funcional **0.1.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.2.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
 
 **Publicada:** [Abrir FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). El despliegue HTTPS y la comprobación PWA sobre la dirección pública finalizaron correctamente el 2026-12-09. La instalación y prueba en iPhone/Android físicos siguen pendientes.
 
@@ -37,6 +37,10 @@ En Linux, si faltan bibliotecas del sistema: `pnpm exec playwright install --wit
 Con `pnpm preview` ya abierto, `pnpm test:pwa` comprueba manifest, iconos, scope, carga sin conexión y diseño a 320 px, y guarda capturas en `artifacts/`. Para una subruta, configurá `FORJA_TEST_URL` con la URL completa y barra final. `pnpm format:check` verifica formato; `pnpm format` lo aplica.
 
 ## Usar FORJA
+
+La versión 0.2 reserva abdomen directo al final de hasta dos sesiones separadas y reparte accesorios en bloques de dos series. Con experiencia y tiempo suficiente puede ofrecer más ejercicios, respetando equipo, recuperación y topes semanales. Para aplicar estas reglas a un programa existente, entrá en **Rutinas → Revisar y generar versión**; el historial anterior se conserva.
+
+En **Rutinas** podés conocer los métodos. Durante la sesión, antes de ingresar datos del ejercicio, elegí **Escalera 3–7** o **Bilbo adaptado** y revisá la propuesta antes de aplicarla. Son optativos para intermedios/avanzados, con dos exposiciones recientes completas y controladas del mismo ejercicio. La app explica bloqueos por recuperación, equipo, tiempo y volumen. Se permite un único ejercicio especial por sesión. Escalera ofrece una vuelta 3/4/5/6/7, 15 s internos y 90 s finales; Bilbo adapta la primera serie del press en máquina a 15–50 repeticiones, con tres minutos de descanso. No se prescriben kilos ni ciclos oficiales ni se afirma que estos métodos superen a las series tradicionales. Los gráficos y el historial identifican cada método; los respaldos previos siguen siendo compatibles.
 
 1. Completá el perfil y tus preferencias. La generación automatizada está disponible a partir de los 18 años.
 2. Revisá el programa, el equipo requerido y las advertencias. Los primeros pesos se eligen mediante técnica y esfuerzo: la app no los calcula con tu peso corporal o sexo.

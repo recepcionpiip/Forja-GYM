@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Activity, Camera, Plus, TrendingUp, Weight } from 'lucide-react';
-import type { AppData, Measurement, CardioLog } from '../domain/types';
+import type { AppData, Measurement, CardioLog, TrainingMethod } from '../domain/types';
+import { METHOD_INFO, methodOf, getSetTarget } from '../domain/methods';
 import { calculateSessionVolume } from '../domain/engine';
 import { exercises } from '../domain/exercises';
 import { completedSets, formatDate, inPeriod, localDate, tonnage } from '../domain/metrics';
@@ -30,6 +31,7 @@ export default function Progress({
   const [error, setError] = useState('');
   const [photo, setPhoto] = useState<string>();
   const [exerciseId, setExerciseId] = useState('');
+  const [method, setMethod] = useState<TrainingMethod>('standard');
   const sessions = data.sessions
     .filter((s) => inPeriod(s.finishedAt!, period))
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt));
@@ -48,7 +50,7 @@ export default function Progress({
   const selected = exerciseId || trained[0]?.id;
   const loadPoints = sessions.flatMap((s) => {
     const sets = s.exercises
-      .filter((e) => e.exerciseId === selected)
+      .filter((e) => e.exerciseId === selected && methodOf(e.prescription) === method)
       .flatMap((e) => e.sets.filter((x) => x.completed));
     return sets.length
       ? [{ label: formatDate(s.startedAt), value: Math.max(...sets.map((x) => x.weight)) }]
@@ -249,9 +251,27 @@ export default function Progress({
               </select>
             </label>
           )}
-          <TrendChart points={loadPoints} label="Mayor carga registrada por sesión" unit="kg" />
+          <label className="field">
+            Método de las cargas
+            <select
+              value={method}
+              onChange={(event) => setMethod(event.target.value as TrainingMethod)}
+            >
+              {(['standard', 'ladder', 'bilbo'] as const).map((value) => (
+                <option key={value} value={value}>
+                  {METHOD_INFO[value].name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <TrendChart
+            points={loadPoints}
+            label={`Mayor carga registrada · ${METHOD_INFO[method].name}`}
+            unit="kg"
+          />
           <p className="fine-print">
-            Mayor carga por sesión; no equivale a un 1RM ni a masa muscular.
+            Cargas separadas por método; no equivalen a un 1RM ni a masa muscular. Bilbo incluye la
+            serie larga y las habituales restantes.
           </p>
         </section>
       </div>
@@ -262,7 +282,8 @@ export default function Progress({
           <BodyMap volume={calculateSessionVolume(sessions)} />
           <p className="fine-print">
             Series equivalentes estimadas: principal 1, secundario 0,5. Sólo series completadas. No
-            es una medición fisiológica.
+            es una medición fisiológica. Cada miniserie de escalera cuenta como una unidad
+            conservadora, no como equivalencia exacta a una serie tradicional.
           </p>
         </section>
         <section className="card stack">
@@ -361,19 +382,27 @@ export default function Progress({
           {trained.length === 0 ? (
             <p className="muted">Tus primeros récords aparecen al guardar una sesión.</p>
           ) : (
-            trained.map((e) => {
-              const sets = data.sessions.flatMap((s) =>
-                s.exercises
-                  .filter((x) => x.exerciseId === e.id)
-                  .flatMap((x) => x.sets.filter((s) => s.completed)),
-              );
-              return (
-                <div className="record" key={e.id}>
-                  <span>{e.name}</span>
-                  <strong>{Math.max(...sets.map((s) => s.weight))} kg</strong>
-                </div>
-              );
-            })
+            trained.flatMap((e) =>
+              (['standard', 'ladder', 'bilbo'] as const).map((recordMethod) => {
+                const sets = data.sessions.flatMap((s) =>
+                  s.exercises
+                    .filter(
+                      (x) => x.exerciseId === e.id && methodOf(x.prescription) === recordMethod,
+                    )
+                    .flatMap((x) => x.sets.filter((s) => s.completed)),
+                );
+                if (!sets.length) return null;
+                return (
+                  <div className="record" key={`${e.id}-${recordMethod}`}>
+                    <span>
+                      {e.name}
+                      <small>{METHOD_INFO[recordMethod].name}</small>
+                    </span>
+                    <strong>{Math.max(...sets.map((s) => s.weight))} kg</strong>
+                  </div>
+                );
+              }),
+            )
           )}
         </section>
       </div>
@@ -452,12 +481,17 @@ export default function Progress({
                   {s.exercises.map((e, i) => (
                     <div key={i}>
                       <h3>{e.exerciseName}</h3>
+                      <p className="fine-print">{METHOD_INFO[methodOf(e.prescription)].name}</p>
                       <p className="muted">
                         {e.sets
+                          .map((x, index) => ({
+                            ...x,
+                            target: getSetTarget(e.prescription, index),
+                          }))
                           .filter((x) => x.completed)
                           .map(
                             (x) =>
-                              `${x.weight} kg × ${x.reps}${exercises.find((item) => item.id === e.exerciseId)?.unit === 'seconds' ? ' s' : ' reps'} · RIR ${x.rir}${x.pain ? ' · molestia' : ''}`,
+                              `${x.target.label}: ${x.weight} kg × ${x.reps}${exercises.find((item) => item.id === e.exerciseId)?.unit === 'seconds' ? ' s' : ' reps'} · RIR ${x.rir}${x.pain ? ' · molestia' : ''}`,
                           )
                           .join(' / ') || 'Sin series completadas'}
                       </p>

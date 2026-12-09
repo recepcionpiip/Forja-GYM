@@ -13,6 +13,85 @@ import {
 
 const timestamp = '2026-12-09T12:00:00.000Z';
 
+function methodFixture(method: 'ladder' | 'bilbo'): AppData {
+  const data = fixture();
+  const entry = data.sessions[0].exercises[0];
+  entry.exerciseId = 'chest-press';
+  entry.exerciseName = 'Press de pecho en máquina';
+  entry.prescription.exerciseId = entry.exerciseId;
+  entry.basePrescription = { ...entry.prescription, method: 'standard' };
+  entry.prescription = {
+    ...entry.prescription,
+    method,
+    methodVersion: 1,
+    sets: method === 'ladder' ? 5 : entry.sets.length,
+    rir: 3,
+  };
+  entry.sets = Array.from({ length: entry.prescription.sets }, (_, index) => ({
+    ...entry.sets[0],
+    id: `method-${index}`,
+    reps: method === 'ladder' ? index + 3 : index === 0 ? 25 : 10,
+  }));
+  return data;
+}
+
+describe('Compatibilidad y persistencia de métodos optativos', () => {
+  it.each(['ladder', 'bilbo'] as const)(
+    'conserva %s en IndexedDB y respaldo JSON',
+    async (method) => {
+      const data = methodFixture(method);
+      await saveData(data);
+      const saved = await loadData();
+      expect(saved.sessions[0].exercises[0]).toEqual(data.sessions[0].exercises[0]);
+      expect(parseBackup(serializeBackup(saved))).toEqual(saved);
+    },
+  );
+  it('conserva un borrador parcial con método y descanso al recargar', async () => {
+    const data = methodFixture('ladder');
+    const session = data.sessions.pop()!;
+    data.draft = {
+      ...session,
+      status: 'paused',
+      finishedAt: undefined,
+      restEndsAt: Date.parse(timestamp) + 15000,
+    };
+    data.draft.exercises[0].sets[4].completed = false;
+    data.draft.exercises[0].sets[4].reps = 0;
+    await saveData(data);
+    expect((await loadData()).draft).toEqual(data.draft);
+  });
+  it('admite respaldos anteriores sin método ni versión', () => {
+    expect(
+      parseBackup(serializeBackup(fixture())).sessions[0].exercises[0].prescription.method,
+    ).toBeUndefined();
+  });
+  it('rechaza métodos desconocidos, versión ausente y base ajena antes de reemplazar', async () => {
+    const previous = fixture();
+    await saveData(previous);
+    const unknown = JSON.parse(serializeBackup(methodFixture('ladder')));
+    unknown.sessions[0].exercises[0].prescription.method = 'inventado';
+    expect(() => parseBackup(JSON.stringify(unknown))).toThrow();
+    const version = methodFixture('bilbo');
+    delete version.sessions[0].exercises[0].prescription.methodVersion;
+    await expect(saveData(version)).rejects.toThrow();
+    const noBase = methodFixture('ladder');
+    delete noBase.sessions[0].exercises[0].basePrescription;
+    expect(() => validateData(noBase)).toThrow();
+    const wrongBase = methodFixture('ladder');
+    wrongBase.sessions[0].exercises[0].basePrescription!.exerciseId = 'cable-curl';
+    expect(() => validateData(wrongBase)).toThrow();
+    expect(await loadData()).toEqual(previous);
+  });
+  it('rechaza escalera incompleta en estructura y métodos en programa base', () => {
+    const data = methodFixture('ladder');
+    data.sessions[0].exercises[0].sets.pop();
+    expect(() => validateData(data)).toThrow();
+    const plan = fixture();
+    plan.plans[0].days[0].exercises[0].method = 'bilbo';
+    expect(() => validateData(plan)).toThrow();
+  });
+});
+
 function fixture(): AppData {
   const profile: Profile = {
     id: 'profile-test',

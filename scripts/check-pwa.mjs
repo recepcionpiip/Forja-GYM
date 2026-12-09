@@ -33,6 +33,12 @@ try {
     .click();
   await expect(page.locator('.exercise-card')).toHaveCount(55);
   await context.setOffline(false);
+  if (process.env.FORJA_EXPECT_VERSION) {
+    await page.getByRole('navigation').getByRole('button', { name: 'Perfil', exact: true }).click();
+    await expect(
+      page.getByText(`Versión ${process.env.FORJA_EXPECT_VERSION} ·`, { exact: false }),
+    ).toBeVisible();
+  }
   await page.getByRole('navigation').getByRole('button', { name: 'Inicio', exact: true }).click();
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/forja-iphone.png', fullPage: true });

@@ -25,6 +25,10 @@ export function checkAdditionalSet(
   const candidate = session.exercises[exerciseIndex];
   if (!candidate || !Number.isFinite(now))
     return deny('No se pudo verificar el presupuesto de este ejercicio.');
+  if (candidate.prescription.method && candidate.prescription.method !== 'standard')
+    return deny(
+      'Este método tiene un bloque fijo. Registrá sólo sus tramos previstos; no agregues series.',
+    );
   if (session.status !== 'active') return deny('Continuá la sesión para agregar series.');
   if (candidate.sets.length >= 6)
     return deny('El límite de registro es de seis series por ejercicio.');
@@ -41,7 +45,11 @@ export function checkAdditionalSet(
     );
 
   const baseline = profile.level === 'beginner' ? 2 : 3;
-  if (candidate.prescription.sets < baseline || candidate.prescription.rir >= 4)
+  if (
+    candidate.prescription.reduced ||
+    candidate.prescription.sets < baseline ||
+    candidate.prescription.rir >= 4
+  )
     return deny(
       'Este ejercicio tiene una prescripción reducida por tiempo, volumen o recuperación. Conservá ese límite durante esta sesión.',
     );

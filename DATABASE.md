@@ -13,6 +13,14 @@ Base IndexedDB `forja-gym`, versión 1; object store `state`, clave `app`. Insta
 | CardioLog    | UUID, fecha local, modalidad, duración e intensidad                                                                             |
 | AppData      | schemaVersion, perfil, planes, plan activo, sesiones terminadas, borrador, medidas, cardio, updatedAt                           |
 
+## Métodos optativos — ampliación compatible 0.2
+
+Antes de implementar se mantiene `schemaVersion: 1` y se agregan campos opcionales: `Prescription.method` (`standard`, `ladder`, `bilbo`; ausencia = tradicional), `methodVersion: 1` obligatorio para métodos especiales y `reduced` para conservar el motivo de un recorte de dosis. `SessionExercise.basePrescription` guarda la prescripción tradicional de origen. Los programas siguen siendo tradicionales; el método se elige en una sesión concreta. No se cambian datos anteriores.
+
+En versión de método 1, escalera conserva cinco `LoggedSet` (metas 3/4/5/6/7 y descansos 15/15/15/15/90), y Bilbo conserva el número de series de origen, con la primera meta 15–50 y descanso 180. Las metas se derivan del método/versionado; las repeticiones registradas siempre son reales, inicialmente cero. Los métodos especiales requieren base del mismo ejercicio, estructura fija y versión conocida. Importar un método desconocido, sin base o con tramos incompletos en su estructura se rechaza antes de escribir; una sesión parcial válida conserva los tramos pendientes con `completed=false`. Se admite sólo un ejercicio especial por sesión.
+
+Aceptación: cargar respaldos anteriores sin campos nuevos, roundtrip IndexedDB/JSON de ambos métodos y borradores con temporizador, rechazo atómico de metadatos incoherentes. Gráficos, récords de carga e historial identifican el método; la doble progresión no mezcla protocolos.
+
 ## Garantías
 
 Importación: tamaño máximo 50 MB, esquema completo, rangos, referencias a ejercicios/planes/días, IDs únicos, estados y coherencia de fechas. Versión desconocida rechazada sin modificar datos. Reemplazo confirmado por usuario y escrito en una única transacción. Exportar antes de cambiar de dispositivo/origen. Fotos ≤2 MB por carga (data URL ≤3 millones de caracteres); respaldos contienen datos personales y no están cifrados.

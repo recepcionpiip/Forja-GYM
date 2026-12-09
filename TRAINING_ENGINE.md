@@ -1,6 +1,6 @@
 # Motor de entrenamiento — FORJA GYM
 
-Versión de reglas: 0.1. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
+Versión de reglas: 0.2. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
 
 ## Propósito y límites
 
@@ -57,9 +57,25 @@ Restricciones seleccionadas filtran movimientos conservadoramente; no constituye
 
 ## Dosis inicial y esfuerzo
 
+### Generación 0.2: variedad y abdomen integrado — requisitos previos
+
+Esta ampliación utiliza plantillas originales. La cantidad de ejercicios no es un objetivo fisiológico ni justifica copiar rutinas editoriales, elevar topes de volumen o omitir recuperación. Las cifras siguientes son políticas de producto, no una dosis clínica validada.
+
+| ID     | Requisito                                        | Aceptación                                                                                                                                                                                                                                                                                                            |
+| ------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GEN-11 | Integrar trabajo abdominal directo en la rutina. | Si existen ejercicios compatibles y espacio después de los básicos, reservar dos series en dos días de fuerza separados al menos por un día; si sólo hay un día, una exposición. En descarga se reserva una serie. El abdomen aparece al final de cada sesión elegida.                                                |
+| GEN-12 | Proteger básicos antes de accesorios y abdomen.  | La generación asigna primero los patrones fundamentales de todas las sesiones, después reserva abdomen y finalmente reparte los accesorios. Nunca borra un básico ya asignado para cumplir una cantidad de ejercicios.                                                                                                |
+| GEN-13 | Añadir variedad mediante dosis distribuidas.     | Principales de usuarios experimentados parten de tres series; accesorios de dos. Principiantes mantienen dos series y hasta seis ejercicios, cinco en sesiones de menos de 60 minutos. Usuarios con experiencia tienen un máximo de ocho ejercicios. No se repiten patrones dentro de un día para rellenar un número. |
+| GEN-14 | Mantener restricciones.                          | Todo ejercicio respeta equipo, dificultad y exclusiones. Se conserva el límite 10/16/20 de series equivalentes y el presupuesto de duración. Los recortes por tiempo/volumen y la falta de abdomen compatible se explican.                                                                                            |
+| GEN-15 | Verificar cantidades y cobertura.                | Pruebas para niveles y disponibilidades de 1–7 días, equipo limitado, restricciones y poco tiempo. Con nivel intermedio, cuatro días, equipo completo y 75 minutos se obtienen normalmente entre seis y ocho ejercicios por sesión sin superar los topes. Cantidades menores justificadas siguen siendo válidas.      |
+
+El abdomen se reserva sobre los patrones `core` que lo incluyen como principal, no por el simple nombre del ejercicio ni por estímulo indirecto de sentadillas. Se prefieren dos días de piernas cuando están separados, o dos días de fuerza compatibles. Si una sesión no deja espacio suficiente, se intenta otra combinación no consecutiva; si no es posible, se muestra la cobertura lograda. El descanso entre exposiciones se comprueba también al cerrar el ciclo semanal.
+
+Las plantillas amplían accesorios complementarios —por ejemplo gemelos, transporte y antebrazos— según la estructura, sin repetir movimientos del mismo patrón ni agregar series automáticamente a un músculo prioritario. El límite de cantidad es un máximo, nunca una obligación de rellenar. La reserva abdominal y las series reducidas de accesorios favorecen sesiones más variadas sin alterar los topes musculares.
+
 La selección inicial no asigna kilos basándose en sexo, altura o peso. Se indica elegir una resistencia controlable, ensayar técnica y registrar la respuesta. No se exige medir 1RM. Los porcentajes, cuando se usan para progresar, se aplican a cargas realmente registradas.
 
-Política inicial: dos series de trabajo por ejercicio en principiantes y tres en intermedios/avanzados. Las prioridades modifican selección y orden de accesorios dentro del presupuesto; no agregan automáticamente una cuarta serie. Calentamientos no cuentan. Rango general 8–12 repeticiones; fuerza en usuarios preparados 5–8; resistencia 12–18. Ejercicios medidos en segundos utilizan 20–40 segundos, lo declaran explícitamente y no usan progresión de kilos por repeticiones.
+Política inicial: dos series de trabajo por ejercicio en principiantes; en intermedios/avanzados, tres para patrones principales y dos para accesorios. Las prioridades modifican selección y orden de accesorios dentro del presupuesto; no agregan automáticamente una cuarta serie. Calentamientos no cuentan. Rango general 8–12 repeticiones; fuerza en usuarios preparados 5–8; resistencia 12–18. Ejercicios medidos en segundos utilizan 20–40 segundos, lo declaran explícitamente y no usan progresión de kilos por repeticiones.
 
 RIR objetivo inicial 3 para aprendizaje y 2 para usuarios con experiencia. RIR significa cuántas repeticiones controladas se cree que quedaban. Es subjetivo; técnica y molestias prevalecen [SCI-04, SCI-05]. RPE de una serie basado en RIR se puede explicar como aproximadamente 10 − RIR cerca del fallo; el RPE global de sesión se registra por separado [SCI-07].
 
@@ -111,6 +127,21 @@ Preparación `poor` devuelve `session: null`. Con `tired`, cada ejercicio comien
 Sin ejercicios elegibles devuelve `null` y un motivo de recuperación, sin fabricar una sesión completada. Cada serie nueva empieza con `weight=0`, `reps=0`, `completed=false`, `technique=false`, `pain=false` y RIR objetivo. `difficulty=0` significa pendiente de registrar. Las sugerencias de carga se muestran por separado y requieren una decisión del usuario.
 
 El control se ejecuta al iniciar. `checkAdditionalSet` vuelve a reservar todo el trabajo del borrador (hecho y pendiente) más el historial móvil antes de permitir una serie adicional. Impide exceder el tope y deshacer recortes por recuperación, dolor o trabajo principal reciente. La UI muestra el motivo de bloqueo. Editar un perfil requiere finalizar o descartar el borrador vigente; así no cambian las restricciones durante una sesión. No se puede contabilizar actividad fuera de la app ni datos omitidos.
+
+## Métodos optativos, versión de protocolo 1
+
+Requisitos MET-01–05 en SPEC definidos antes del módulo. Series tradicionales por defecto. `methodAvailability` explica elegibilidad y `applyTrainingMethod` transforma una copia sin modificar programa ni historial. `basePrescription` permite volver a la prescripción tradicional antes de ingresar datos. Si hay kg/reps, RIR editado, técnica, dolor o una serie completada, el cambio se bloquea para conservar el registro. Los métodos especiales tienen cantidad fija de tramos, sin agregar/quitar ni sustituir el ejercicio mientras están activos.
+
+Políticas de acceso, no umbrales clínicos: adulto intermedio/avanzado sin limitaciones declaradas, recuperación buena, sin molestias, prescripción no recortada, sólo un ejercicio especial por sesión. Las dos últimas exposiciones de ese ejercicio, dentro de 90 días, deben tener todas sus series completas, técnica buena, RIR ≥2 y sin señales de fatiga alta. No se ignora una exposición reciente fallida para buscar dos antiguas favorables. Trabajo principal en últimas 48 h o molestias en últimas 24 h bloquean el método. Se reserva todo el trabajo pendiente y el volumen real móvil de siete días, incluidos músculos secundarios y tiempo disponible.
+
+| Método         | Implementación FORJA                                                                                                                                                               | Diferencia respecto de las fuentes                                                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Escalera 3–7   | Una vuelta de cinco miniseries, metas 3/4/5/6/7; 15 s tras los cuatro primeros tramos y 90 s al final. Máquinas/poleas explícitamente elegibles. RIR 3, carga elegida por usuario. | SCI-14 estudió dos bloques separados por 150 s y flexión de codo. Una vuelta/90 s y uso en otros ejercicios son adaptaciones de producto solicitadas, no réplica ni resultados demostrados. |
+| Bilbo adaptado | Sólo press de pecho en máquina. Reemplaza la primera serie por 15–50 reps, RIR 3, intención concéntrica rápida con control y 180 s después; el resto conserva metas tradicionales. | PRACT-01 describe un ciclo y accesorios más extensos; SCI-13 usa otro RIR y una población pequeña y específica. FORJA no reproduce ese ciclo, sus porcentajes de 1RM ni aumentos fijos.     |
+
+Metas visibles, nunca resultados prellenados. Se puede terminar antes de la meta y guardar una sesión parcial. Dolor o pérdida de control implican interrumpir; el fallo no es requisito. Los descansos son orientativos y pueden prolongarse. Bilbo conserva la cantidad original de series; cada miniserie de escalera reserva una unidad directa/0,5 indirecta por precaución, sin afirmar equivalencia fisiológica a series tradicionales. Tonelaje usa sólo kg y repeticiones realmente completadas. La estimación temporal incluye ejecución al techo de la meta, descansos y transiciones.
+
+No hay aumento automático ni sugerencia de kg para métodos especiales. Una última exposición especial tampoco se usa como peso sugerido al volver a tradicionales. Comparaciones de doble progresión exigen el mismo método; gráficos, récords e historial lo identifican. Cluster y rest-pause quedan investigados en SOURCES y pendientes como opciones independientes; no se muestran botones que simulen su implementación. Los límites elegidos no garantizan seguridad ni superioridad del método y requieren revisión profesional del contenido.
 
 ## Cardio
 

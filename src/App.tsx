@@ -549,7 +549,7 @@ export default function App() {
                       ? 'Modo desarrollo: offline se verifica en la compilación de producción.'
                       : 'Preparando recursos offline: mantené la conexión hasta completar la primera carga.'}
                 </p>
-                <p className="fine-print">Versión 0.1.0 · Biblioteca original · Sin APIs pagas</p>
+                <p className="fine-print">Versión 0.2.0 · Biblioteca original · Sin APIs pagas</p>
               </section>
             </div>
             <section className="card stack">

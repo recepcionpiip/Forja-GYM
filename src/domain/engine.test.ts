@@ -4,6 +4,8 @@ import {
   calculatePlanVolume,
   calculateSessionVolume,
   cardioAdvice,
+  compatible,
+  exerciseMinutes,
   generatePlan,
   getAlternatives,
   getProgramReview,
@@ -234,6 +236,138 @@ describe('Generación explicable y restricciones', () => {
     p.equipment.length = 0;
     expect(plan.profileSnapshot.name).toBe('Alex');
     expect(plan.profileSnapshot.equipment.length).toBeGreaterThan(0);
+  });
+});
+
+describe('Variedad y abdomen integrado', () => {
+  const directCore = (plan: ReturnType<typeof generatePlan>) =>
+    plan.days.filter((day) =>
+      day.exercises.some(
+        (p) =>
+          getExercise(p.exerciseId).pattern === 'core' &&
+          getExercise(p.exerciseId).primary.includes('abdominales'),
+      ),
+    );
+
+  it('reserva dos días de abdomen directo separados en todos los niveles y disponibilidades; uno si sólo hay un día', () => {
+    for (const level of ['beginner', 'intermediate', 'advanced'] as const) {
+      for (const days of [1, 2, 3, 4, 5, 6, 7]) {
+        const generated = generatePlan(profile({ level, days, minutes: 75 }));
+        const coreDays = directCore(generated);
+        expect(coreDays, `${level}, ${days} días`).toHaveLength(days === 1 ? 1 : 2);
+        if (coreDays.length === 2) {
+          const distance = Math.abs(coreDays[0].weekday - coreDays[1].weekday);
+          expect(Math.min(distance, 7 - distance)).toBeGreaterThanOrEqual(2);
+        }
+        for (const day of coreDays) {
+          const last = day.exercises.at(-1)!;
+          expect(getExercise(last.exerciseId).pattern).toBe('core');
+          expect(last.sets).toBe(2);
+        }
+        for (const value of Object.values(calculatePlanVolume(generated)))
+          expect(value).toBeLessThanOrEqual(VOLUME_CAPS[level]);
+      }
+    }
+  });
+
+  it('distribuye dosis en 6–8 ejercicios con equipo completo, nivel intermedio y cuatro días de 75 minutos', () => {
+    const generated = generatePlan(profile({ level: 'intermediate', days: 4, minutes: 75 }));
+    for (const day of generated.days) {
+      expect(day.exercises.length).toBeGreaterThanOrEqual(6);
+      expect(day.exercises.length).toBeLessThanOrEqual(8);
+      expect(day.estimatedMinutes).toBeLessThanOrEqual(75);
+      expect(new Set(day.exercises.map((p) => getExercise(p.exerciseId).pattern)).size).toBe(
+        day.exercises.length,
+      );
+      for (const p of day.exercises.filter((p) =>
+        ['curl', 'extension', 'lateral', 'calf', 'core', 'carry'].includes(
+          getExercise(p.exerciseId).pattern,
+        ),
+      )) {
+        expect(p.sets).toBeLessThanOrEqual(2);
+      }
+    }
+    expect(generated.days.flatMap((day) => day.exercises).some((p) => p.sets === 3)).toBe(true);
+  });
+
+  it('principiantes mantienen pocas series y como máximo seis ejercicios cuando hay tiempo', () => {
+    const generated = generatePlan(profile({ minutes: 75 }));
+    expect(generated.days.some((day) => day.exercises.length === 6)).toBe(true);
+    expect(
+      generated.days.every(
+        (day) => day.exercises.length <= 6 && day.exercises.every((p) => p.sets <= 2),
+      ),
+    ).toBe(true);
+  });
+
+  it('integra abdomen con equipo limitado sin añadir equipos ni exceder el volumen indirecto', () => {
+    for (const level of ['beginner', 'intermediate', 'advanced'] as const) {
+      for (const equipment of [
+        ['bodyweight'],
+        ['bands'],
+        ['dumbbells'],
+      ] as Profile['equipment'][]) {
+        const p = profile({ level, equipment, minutes: 75, days: 5 });
+        const generated = generatePlan(p);
+        expect(directCore(generated)).toHaveLength(2);
+        for (const item of generated.days.flatMap((day) => day.exercises))
+          expect(compatible(getExercise(item.exerciseId), p)).toBe(true);
+        for (const value of Object.values(calculatePlanVolume(generated)))
+          expect(value).toBeLessThanOrEqual(VOLUME_CAPS[level]);
+      }
+    }
+  });
+
+  it('explica falta de cobertura abdominal si las limitaciones excluyen los movimientos', () => {
+    const p = profile({
+      level: 'intermediate',
+      days: 4,
+      minutes: 75,
+      limitations: ['back', 'shoulder', 'hip', 'wrist', 'knee'],
+    });
+    const generated = generatePlan(p);
+    expect(
+      generated.days
+        .flatMap((day) => day.exercises)
+        .every((item) => compatible(getExercise(item.exerciseId), p)),
+    ).toBe(true);
+    expect(directCore(generated)).toHaveLength(0);
+    expect(generated.warnings.some((message) => message.includes('Abdomen directo: 0'))).toBe(true);
+  });
+
+  it('poco tiempo conserva los básicos posibles y explica los recortes sin forzar abdomen', () => {
+    const generated = generatePlan(profile({ days: 3, minutes: 15 }));
+    expect(generated.days.every((day) => day.estimatedMinutes <= 15)).toBe(true);
+    expect(generated.warnings.some((message) => message.includes('Abdomen directo:'))).toBe(true);
+    expect(generated.warnings.some((message) => message.includes('se recortaron'))).toBe(true);
+    expect(
+      generated.days[0].exercises.some((p) => getExercise(p.exerciseId).pattern === 'squat'),
+    ).toBe(true);
+    expect(generated.days.flatMap((day) => day.exercises).some((p) => p.reduced)).toBe(true);
+  });
+
+  it('reserva abdomen con menos series en descarga y no crea fuerza con recuperación pobre', () => {
+    const tired = generatePlan(
+      profile({ level: 'intermediate', days: 5, minutes: 75 }),
+      [],
+      'tired',
+    );
+    expect(directCore(tired)).toHaveLength(2);
+    expect(tired.days.flatMap((day) => day.exercises).every((p) => p.sets === 1 && p.reduced)).toBe(
+      true,
+    );
+    expect(directCore(generatePlan(profile({ minutes: 75 }), [], 'poor'))).toHaveLength(0);
+  });
+
+  it('el tiempo declarado incluye cada ejercicio final y la entrada en calor', () => {
+    const generated = generatePlan(profile({ level: 'advanced', days: 6, minutes: 60 }));
+    for (const day of generated.days.filter((day) => day.kind === 'strength')) {
+      const seconds =
+        300 + day.exercises.reduce((sum, p) => sum + Math.round(exerciseMinutes(p) * 60), 0);
+      expect(day.estimatedMinutes).toBe(Math.ceil(seconds / 60));
+      expect(day.estimatedMinutes).toBeLessThanOrEqual(60);
+      expect(day.exercises.length).toBeLessThanOrEqual(8);
+    }
   });
 });
 

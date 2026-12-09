@@ -1,5 +1,16 @@
 # Historial de FORJA GYM
 
+## 0.2.0 — 2026-12-09
+
+Más variedad de ejercicios y métodos optativos, implementados con requisitos y aceptación previos. Publicación en preparación.
+
+- Abdomen directo reservado en hasta dos días separados y colocado al final; distribución de accesorios de dos series con topes de tiempo y volumen intactos.
+- Escalera 3–7 de una vuelta con 15 segundos entre tramos y 90 finales; Bilbo adaptado a una primera serie larga en press de pecho en máquina. Selección explícita, experiencia/historial previos, un ejercicio especial por sesión y motivos de bloqueo visibles.
+- Registro por tramo, descansos reales, pausa, continuidad offline, historial identificado y gráficos/récords separados por método. Ningún aumento de carga cruzado entre métodos.
+- Metadatos opcionales de protocolo y prescripción de origen, compatibles con respaldos anteriores; validación de estructura antes de importar.
+- Investigación de Myprotein, fuente oficial de Bilbo, ensayo de 2025, protocolo 3/7 y revisiones sobre cluster/rest-pause; diferencias entre evidencia y heurísticas documentadas.
+- 200 pruebas unitarias y 24 recorridos funcionales aprobados; verificación PWA y corrección visual de etiquetas de series en móvil. Límites y resultados efectivos en TASKS.md.
+
 ## 0.1.0 — 2026-12-09
 
 Primera implementación funcional, **publicada en GitHub Pages y verificada sobre su URL HTTPS**. La instalación y prueba en iPhone/Android físicos siguen pendientes.

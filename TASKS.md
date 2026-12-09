@@ -1,4 +1,16 @@
-# Tareas y estado — FORJA GYM 0.1.0
+# Tareas y estado — FORJA GYM 0.2.0
+
+## Ampliación 0.2.0 — 2026-12-09
+
+Implementados: reserva abdominal directa al final de hasta dos sesiones separadas, accesorios de dos series y mayor variedad según tiempo/nivel, métodos optativos Escalera 3–7 y Bilbo adaptado, metas/cronómetro por tramo, protección de registros y de volumen, historial y gráficos por método. Actualizados los nueve documentos SDD; fuentes oficiales y estudios diferenciados de las adaptaciones. La publicación de esta ampliación está en preparación; abajo se conserva la evidencia de la entrega inicial.
+
+- Pruebas unitarias: **200/200** aprobadas en seis archivos (motor 36, métodos 63, sesiones 24, presupuesto 16, métricas 18, repositorio 43).
+- TypeScript y build de producción correctos, nueve recursos precacheados. PWA local: manifest, iconos, scope, offline, biblioteca y viewport de 320 px aprobados.
+- Pruebas funcionales: **24/24** aprobadas en tres navegadores móviles emulados: 15 recorridos de regresión y nueve de métodos. Escalera con pausa, recarga offline y respaldo; Bilbo con descanso de 180 s y restauración; bloqueo de principiantes. Capturas móviles inspeccionadas; corregido solapamiento de etiqueta de serie en pantalla estrecha.
+- Respaldos anteriores compatibles; métodos desconocidos, sin base, con versión inválida o estructura inconsistente rechazados antes de escribir. Los programas existentes requieren generar una nueva versión para adoptar la distribución, conservando su historial.
+- Pendientes específicos: ciclo Bilbo oficial, protocolos independientes cluster/rest-pause, más de una vuelta de escalera y revisión profesional de estas adaptaciones. No se presentan como opciones disponibles ni superiores a las series tradicionales.
+
+## Entrega inicial 0.1.0
 
 Actualizado: 2026-12-09. Los requisitos y criterios se definieron en SPEC.md antes de implementar. Entrega: primera versión funcional **publicada y verificada en GitHub Pages**. Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). Aplicación HTTPS: [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). La instalación en iPhone/Android físicos sigue pendiente.
 

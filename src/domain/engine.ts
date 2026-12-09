@@ -51,7 +51,7 @@ export function calculateSessionVolume(sessions: Session[]): Volume {
     );
   return volume;
 }
-function compatible(item: Exercise, profile: Profile): boolean {
+export function compatible(item: Exercise, profile: Profile): boolean {
   // The current equipment contract cannot attest rack/safeties. Keep these in the library only.
   return (
     !['barbell-squat', 'barbell-bench'].includes(item.id) &&
@@ -91,18 +91,53 @@ const upper: Pattern[] = [
   'lateral',
   'curl',
   'extension',
+  'carry',
 ];
-const lower: Pattern[] = ['squat', 'hinge', 'knee-flexion', 'hip-extension', 'calf', 'core'];
-const push: Pattern[] = ['horizontal-push', 'vertical-push', 'lateral', 'extension'];
-const pull: Pattern[] = ['vertical-pull', 'horizontal-pull', 'rear-delt', 'curl', 'shrug'];
-function templates(split: Split, index: number): { name: string; patterns: Pattern[] } {
+const lower: Pattern[] = ['squat', 'hinge', 'knee-flexion', 'hip-extension', 'calf', 'carry'];
+const push: Pattern[] = [
+  'horizontal-push',
+  'vertical-push',
+  'lateral',
+  'extension',
+  'calf',
+  'carry',
+];
+const pull: Pattern[] = ['vertical-pull', 'horizontal-pull', 'rear-delt', 'curl', 'shrug', 'wrist'];
+const MAIN_PATTERNS = new Set<Pattern>([
+  'squat',
+  'hinge',
+  'horizontal-push',
+  'vertical-push',
+  'horizontal-pull',
+  'vertical-pull',
+]);
+function templates(
+  split: Split,
+  index: number,
+  level: Level,
+): { name: string; patterns: Pattern[] } {
   if (split === 'full-body')
     return {
       name: `Cuerpo completo ${String.fromCharCode(65 + (index % 2))}`,
       patterns:
         index % 2 === 0
-          ? ['squat', 'horizontal-push', 'horizontal-pull', 'hinge', 'core', 'calf']
-          : ['squat', 'horizontal-push', 'vertical-pull', 'knee-flexion', 'hip-extension', 'core'],
+          ? [
+              'squat',
+              'horizontal-push',
+              'horizontal-pull',
+              'hinge',
+              'calf',
+              ...(level === 'beginner' ? [] : (['lateral', 'curl', 'extension'] as Pattern[])),
+            ]
+          : [
+              'squat',
+              'horizontal-push',
+              'vertical-pull',
+              'knee-flexion',
+              'hip-extension',
+              'calf',
+              ...(level === 'beginner' ? [] : (['curl', 'rear-delt'] as Pattern[])),
+            ],
     };
   if (split === 'upper-lower')
     return {
@@ -119,19 +154,29 @@ function templates(split: Split, index: number): { name: string; patterns: Patte
     ][index % 3];
   }
   return [
-    { name: 'Pecho y tríceps', patterns: ['horizontal-push', 'extension', 'core'] as Pattern[] },
+    {
+      name: 'Pecho y tríceps',
+      patterns: ['horizontal-push', 'extension', 'lateral', 'calf', 'carry'] as Pattern[],
+    },
     {
       name: 'Espalda',
-      patterns: ['vertical-pull', 'horizontal-pull', 'rear-delt', 'shrug'] as Pattern[],
+      patterns: pull,
     },
     { name: 'Piernas', patterns: lower },
     {
       name: 'Hombros y brazos',
-      patterns: ['vertical-push', 'lateral', 'curl', 'extension', 'wrist'] as Pattern[],
+      patterns: [
+        'vertical-push',
+        'lateral',
+        'curl',
+        'extension',
+        'wrist',
+        'rear-delt',
+      ] as Pattern[],
     },
     {
       name: 'Cadena posterior y abdomen',
-      patterns: ['hip-extension', 'knee-flexion', 'calf', 'core', 'carry'] as Pattern[],
+      patterns: ['hinge', 'hip-extension', 'knee-flexion', 'calf', 'carry'] as Pattern[],
     },
   ][index % 5];
 }
@@ -204,14 +249,15 @@ function prescription(item: Exercise, profile: Profile, deload: boolean): Prescr
   const endurance = profile.goal === 'endurance';
   return {
     exerciseId: item.id,
-    sets: deload ? 1 : profile.level === 'beginner' ? 2 : 3,
+    sets: deload ? 1 : profile.level === 'beginner' || !MAIN_PATTERNS.has(item.pattern) ? 2 : 3,
     repsMin: item.unit === 'seconds' ? 20 : strength ? 5 : endurance ? 12 : 8,
     repsMax: item.unit === 'seconds' ? 40 : strength ? 8 : endurance ? 18 : 12,
     rir: deload ? 4 : profile.level === 'beginner' ? 3 : 2,
     restSeconds: strength ? 150 : item.pattern === 'core' || item.pattern === 'calf' ? 60 : 90,
+    ...(deload ? { reduced: true } : {}),
   };
 }
-function exerciseMinutes(p: Prescription): number {
+export function exerciseMinutes(p: Prescription): number {
   const item = getExercise(p.exerciseId);
   const workingSeconds = item.unit === 'seconds' ? p.repsMax : Math.max(40, p.repsMax * 3);
   // Includes rest after each set, setup and transitions; bilateral exercises are deliberately conservative.
@@ -290,76 +336,164 @@ export function generatePlan(
     warnings.push(
       'Se propone una semana de menor volumen y más repeticiones en reserva por señales de fatiga. Revisá la propuesta: no se cambiaron cargas.',
     );
-  for (let i = 0; i < count; i++) {
-    const template = templates(split, i);
-    let minutes = 5; // General warm-up; loading warm-up may require extra user time.
-    const chosen: Prescription[] = [];
-    const used = new Set<string>();
-    if (readiness !== 'poor') {
-      const patterns = [...template.patterns];
-      // Priorities break ties after the first three foundational patterns; never erase balance.
-      const foundation = patterns.splice(0, 3);
-      patterns.sort(
+  const maximumExercises = profile.level === 'beginner' ? (profile.minutes >= 60 ? 6 : 5) : 8;
+  const drafts = Array.from({ length: count }, (_, index) => ({
+    template: templates(split, index, profile.level),
+    minutes: 5,
+    chosen: [] as Prescription[],
+    patterns: new Set<Pattern>(),
+    clipped: false,
+  }));
+  type Draft = (typeof drafts)[number];
+  const candidatesFor = (pattern: Pattern) =>
+    available
+      .filter(
+        (item) =>
+          item.pattern === pattern && (pattern !== 'core' || item.primary.includes('abdominales')),
+      )
+      .sort((a, b) => {
+        const score = (item: Exercise) =>
+          Number(productiveIds.has(item.id)) * 20 +
+          item.primary.filter((muscle) => profile.priorities.includes(muscle)).length * 5 +
+          Number(item.equipment.includes('machine')) * 3 +
+          Number(item.equipment.includes('cable')) * 2 -
+          Number(item.id === 'body-hinge');
+        return score(b) - score(a);
+      });
+  const fit = (
+    draft: Draft,
+    pattern: Pattern,
+    budget: Volume,
+    exactSets?: number,
+  ): Prescription | undefined => {
+    if (draft.chosen.length >= maximumExercises || draft.patterns.has(pattern)) return;
+    for (const item of candidatesFor(pattern)) {
+      const p = prescription(item, profile, deload);
+      if (exactSets !== undefined) p.sets = exactSets;
+      const plannedSets = p.sets;
+      while (p.sets > 0) {
+        const projected = { ...budget };
+        addVolume(projected, item, p.sets);
+        if (
+          MUSCLES.every((muscle) => projected[muscle] <= cap) &&
+          draft.minutes + exerciseMinutes(p) <= profile.minutes + 1e-9
+        ) {
+          if (p.sets < plannedSets) p.reduced = true;
+          return p;
+        }
+        if (exactSets !== undefined) break;
+        p.sets -= 1;
+      }
+    }
+  };
+  const assign = (draft: Draft, p: Prescription) => {
+    draft.chosen.push(p);
+    draft.patterns.add(getExercise(p.exerciseId).pattern);
+    draft.minutes += exerciseMinutes(p);
+    addVolume(volume, getExercise(p.exerciseId), p.sets);
+  };
+  const addPattern = (draft: Draft, pattern: Pattern) => {
+    const selected = fit(draft, pattern, volume);
+    if (selected) {
+      if (selected.sets < prescription(getExercise(selected.exerciseId), profile, deload).sets)
+        draft.clipped = true;
+      assign(draft, selected);
+    } else if (!candidatesFor(pattern).length) {
+      warnings.push(
+        `Sin alternativa compatible para el patrón ${patternLabels[pattern]}. No se reemplazó por un ejercicio de otro patrón.`,
+      );
+    } else draft.clipped = true;
+  };
+
+  let coreExposureCount = 0;
+  if (readiness !== 'poor') {
+    // Secure the main movements across the whole week before accessories consume their budget.
+    for (const draft of drafts) {
+      draft.template.patterns
+        .filter((pattern) => MAIN_PATTERNS.has(pattern))
+        .forEach((pattern) => addPattern(draft, pattern));
+    }
+
+    // Reserve direct abdominal work after the main movements. Try complete separated pairs first.
+    const preferred = (index: number) =>
+      Number(/Piernas|Cadena posterior/.test(drafts[index].template.name));
+    const gap = (a: number, b: number) =>
+      Math.min(Math.abs(schedule[a] - schedule[b]), 7 - Math.abs(schedule[a] - schedule[b]));
+    const pairs: number[][] = [];
+    for (let a = 0; a < count; a++)
+      for (let b = a + 1; b < count; b++) {
+        if (gap(a, b) >= 2) pairs.push([a, b]);
+      }
+    pairs.sort(
+      (a, b) =>
+        preferred(b[0]) + preferred(b[1]) - preferred(a[0]) - preferred(a[1]) ||
+        gap(b[0], b[1]) - gap(a[0], a[1]),
+    );
+    const singles = drafts
+      .map((_, index) => index)
+      .sort((a, b) => preferred(b) - preferred(a))
+      .map((index) => [index]);
+    for (const group of [...pairs, ...singles]) {
+      const projected = { ...volume };
+      const reservations: { index: number; p: Prescription }[] = [];
+      for (const index of group) {
+        const p = fit(drafts[index], 'core', projected, deload ? 1 : 2);
+        if (!p) break;
+        addVolume(projected, getExercise(p.exerciseId), p.sets);
+        reservations.push({ index, p });
+      }
+      if (reservations.length !== group.length) continue;
+      reservations.forEach(({ index, p }) => assign(drafts[index], p));
+      coreExposureCount = reservations.length;
+      break;
+    }
+    const targetCoreExposures = Math.min(count, 2);
+    if (coreExposureCount < targetCoreExposures)
+      warnings.push(
+        `Abdomen directo: ${coreExposureCount} de ${targetCoreExposures} días previstos. El equipo, las limitaciones o el presupuesto de tiempo/volumen no permiten completar la reserva sin desplazar básicos.`,
+      );
+
+    // Accessory variety redistributes the dose into two-set blocks instead of filling a count target.
+    for (const draft of drafts) {
+      const accessoryPatterns = draft.template.patterns.filter(
+        (pattern) => !MAIN_PATTERNS.has(pattern) && pattern !== 'core',
+      );
+      accessoryPatterns.sort(
         (a, b) =>
           Number(
-            available.some(
-              (e) => e.pattern === b && e.primary.some((m) => profile.priorities.includes(m)),
+            candidatesFor(b).some((item) =>
+              item.primary.some((muscle) => profile.priorities.includes(muscle)),
             ),
           ) -
           Number(
-            available.some(
-              (e) => e.pattern === a && e.primary.some((m) => profile.priorities.includes(m)),
+            candidatesFor(a).some((item) =>
+              item.primary.some((muscle) => profile.priorities.includes(muscle)),
             ),
           ),
       );
-      for (const pattern of [...foundation, ...patterns]) {
-        if (profile.level === 'beginner' && chosen.length >= 5) break;
-        const candidates = available
-          .filter((e) => e.pattern === pattern && !used.has(e.id))
-          .sort((a, b) => {
-            const score = (e: Exercise) =>
-              Number(productiveIds.has(e.id)) * 20 +
-              e.primary.filter((m) => profile.priorities.includes(m)).length * 5 +
-              Number(e.equipment.includes('machine')) * 3 +
-              Number(e.equipment.includes('cable')) * 2 -
-              Number(e.id === 'body-hinge');
-            return score(b) - score(a);
-          });
-        let selected: Prescription | undefined;
-        for (const item of candidates) {
-          const p = prescription(item, profile, deload);
-          while (p.sets > 0) {
-            const projected = { ...volume };
-            addVolume(projected, item, p.sets);
-            if (
-              MUSCLES.every((m) => projected[m] <= cap) &&
-              minutes + exerciseMinutes(p) <= profile.minutes
-            ) {
-              selected = p;
-              break;
-            }
-            p.sets--;
-          }
-          if (selected) break;
-        }
-        if (selected) {
-          chosen.push(selected);
-          used.add(selected.exerciseId);
-          minutes += exerciseMinutes(selected);
-          addVolume(volume, getExercise(selected.exerciseId), selected.sets);
-        } else if (!candidates.length)
-          warnings.push(
-            `Sin alternativa compatible para el patrón ${patternLabels[pattern]}. No se reemplazó por un ejercicio de otro patrón.`,
-          );
-      }
+      accessoryPatterns.forEach((pattern) => addPattern(draft, pattern));
     }
+  }
+
+  for (let i = 0; i < count; i++) {
+    const { template, chosen, minutes, clipped } = drafts[i];
+    // Abdomen is reserved earlier for budgeting, but performed after the main and accessory work.
+    chosen.sort(
+      (a, b) =>
+        Number(getExercise(a.exerciseId).pattern === 'core') -
+        Number(getExercise(b.exerciseId).pattern === 'core'),
+    );
+    if (clipped)
+      warnings.push(
+        `${template.name}: se recortaron series o accesorios para respetar tiempo, volumen semanal y cantidad de ejercicios. Más ejercicios no implica necesariamente mejor entrenamiento.`,
+      );
     days.push({
       id: crypto.randomUUID(),
       weekday: schedule[i],
       name: chosen.length ? template.name : 'Recuperación activa',
       kind: chosen.length ? 'strength' : 'recovery',
       exercises: chosen,
-      estimatedMinutes: chosen.length ? Math.ceil(minutes) : Math.min(profile.minutes, 20),
+      estimatedMinutes: chosen.length ? Math.ceil(minutes - 1e-9) : Math.min(profile.minutes, 20),
       note: chosen.length
         ? 'Incluye 5 min de entrada en calor general. Agregá aproximaciones livianas según el ejercicio y ajustá el tiempo real.'
         : 'Caminata suave o movilidad cómoda si te sentís bien. Descanso completo si hay dolor o malestar.',
@@ -417,6 +551,10 @@ export function generatePlan(
       `Límite de planificación: ${cap} series equivalentes por músculo y semana (heurística conservadora, no umbral fisiológico).`,
       'Las series indirectas cuentan 0,5; no equivalen a una medición del estímulo individual.',
       'Las cargas se eligen por técnica y esfuerzo; sexo y peso corporal no determinan la carga inicial.',
+      `Abdomen directo integrado al final en ${coreExposureCount} días, cuando equipo, recuperación y presupuesto lo permiten.`,
+      profile.level === 'beginner'
+        ? 'Hasta cinco ejercicios en sesiones breves o seis con al menos 60 minutos; primero los movimientos fundamentales.'
+        : 'Patrones principales con tres series y accesorios con dos; hasta ocho ejercicios, sin rellenar la sesión ni superar los límites musculares.',
       productiveIds.size
         ? 'Se favorecen ejercicios ya practicados sin molestias.'
         : 'Primera exposición: aprendé el movimiento y elegí una carga cómoda.',
@@ -456,6 +594,7 @@ function completeSession(session: Session): boolean {
 }
 function comparable(item: SessionExercise, p: Prescription): boolean {
   return (
+    (item.prescription.method ?? 'standard') === (p.method ?? 'standard') &&
     item.prescription.sets === p.sets &&
     item.prescription.repsMin === p.repsMin &&
     item.prescription.repsMax === p.repsMax &&
@@ -497,6 +636,15 @@ export function recommendProgression(
       action: 'reduce',
       reason:
         'La última exposición muestra esfuerzo alto o pérdida de técnica. Revisá descanso y carga; considerá reducir volumen. No se aplicó ningún cambio.',
+    };
+  if (
+    (prescription.method ?? 'standard') !== 'standard' ||
+    (item.prescription.method ?? 'standard') !== 'standard'
+  )
+    return {
+      action: 'maintain',
+      reason:
+        'Los métodos tienen esfuerzos y descansos distintos. Elegí una carga cómoda para las metas actuales; no trasladamos ni aumentamos automáticamente pesos entre series tradicionales, escalera y Bilbo.',
     };
   if (exercise.unit === 'seconds' || previousWeight === 0)
     return {

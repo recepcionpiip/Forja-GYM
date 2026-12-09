@@ -5,6 +5,7 @@ React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-fir
 ## Capas y contratos
 
 - `src/domain/types.ts`: contratos serializables versionados.
+- `src/domain/methods.ts`: catálogo de métodos, metas/descansos por tramo, elegibilidad y transformación inmutable de una sesión. Comparte los topes de volumen del motor y conserva la prescripción original. Métodos especiales sólo por elección explícita; versión de protocolo independiente del esquema de almacenamiento.
 - `src/domain/exercises.ts`: biblioteca original y metadatos.
 - `src/domain/engine.ts`: generación, restricciones, volumen y progresión explicables.
 - `src/domain/session.ts` y `set-budget.ts`: preparación con historial reciente y control de series adicionales, sin deshacer recortes de recuperación.

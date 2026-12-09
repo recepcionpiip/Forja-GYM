@@ -133,6 +133,8 @@ export function prepareSession(
       );
     }
     if (!prescription.sets) continue;
+    if (prescription.sets < original.sets || prescription.rir > original.rir)
+      prescription.reduced = true;
     for (const [muscle, factor] of factors) volume[muscle] += prescription.sets * factor;
     prepared.push({
       exerciseId: exercise.id,
