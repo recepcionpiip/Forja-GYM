@@ -2,7 +2,10 @@
 
 ## Ampliación 0.4.0 — 2026-12-09
 
-Implementados WALK-01/05, definidos en SPEC antes de desarrollar asignación de caminata, registro enlazado e interfaz compartida. Objetivos sugeridos separados de minutos realmente realizados; corrección/desmarcado, idempotencia, presupuesto temporal y compatibilidad con datos anteriores. Verificación local completada; publicación HTTPS pendiente.
+Implementados WALK-01/05, definidos en SPEC antes de desarrollar asignación de caminata, registro enlazado e interfaz compartida. Objetivos sugeridos separados de minutos realmente realizados; corrección/desmarcado, idempotencia, presupuesto temporal y compatibilidad con datos anteriores. **Versión 0.4.0 publicada y verificada en HTTPS** el 2026-12-09.
+
+- Commit publicado: [`80e2bb6`](https://github.com/recepcionpiip/Forja-GYM/commit/80e2bb6676401bb7b45bd4b609aca33192ca758a). [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48345692058): 276 unitarias y 36 funcionales, sin reintentos fallidos. [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48346401592).
+- `pnpm test:pwa` sobre [la URL pública](https://recepcionpiip.github.io/Forja-GYM/), exigiendo versión 0.4.0: manifest, iconos PNG, scope, 61 ejercicios, recarga offline y viewport de 320 px correctos; sin errores JavaScript. Los 69 archivos publicados coinciden con la fuente local verificada. La prueba en teléfonos físicos continúa pendiente.
 
 - `pnpm test`: **276/276** unitarias aprobadas; incluye asignación de caminatas, reserva temporal para series/métodos y 77 pruebas de repositorio. `pnpm build` y `pnpm format:check` correctos.
 - **36 recorridos funcionales** verificados localmente en WebKit/iPhone, Chromium/iPhone y Chromium/Android: 27 existentes y nueve nuevos para caminatas. Incluyen minutos reales, corrección, pausa, recarga offline, respaldo, actualización explícita e historial conservado. La captura de página completa usa píxeles CSS para respetar el límite de WebKit.

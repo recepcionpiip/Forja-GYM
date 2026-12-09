@@ -6,7 +6,7 @@ Caminata al final de la rutina, minutos sugeridos incluidos en el presupuesto, r
 
 - Corrección y desmarcado, guardado inmediato offline, recuperación sin sesión de fuerza y reintento visible ante fallos de almacenamiento.
 - Compatibilidad con respaldos anteriores; validación de minutos, enlaces y unicidad por plan/día/fecha. Reserva temporal también al agregar series o cambiar métodos.
-- Verificación local: 276 unitarias y 36 recorridos funcionales móviles, compilación y formato aprobados. Publicación HTTPS pendiente.
+- Publicada y verificada en HTTPS: 276 unitarias y 36 recorridos funcionales móviles aprobados localmente y en CI, junto con compilación y formato. La comprobación pública confirmó versión 0.4.0, manifest, iconos, 61 ejercicios, recarga offline y vista de 320 px sin errores JavaScript.
 
 ## 0.3.0 — 2026-12-09
 
