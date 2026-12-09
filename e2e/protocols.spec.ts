@@ -145,6 +145,9 @@ test('tempo: guía, registro, recarga y separación del historial', async ({ pag
     .screenshot({ path: info.outputPath('tempo-mobile.png') });
   await reps(page, A);
   await complete(page, A);
+  await expect
+    .poll(async () => (await state(page)).draft?.exercises[0].sets[0].completed)
+    .toBe(true);
   await page.reload();
   await page.getByRole('button', { name: 'Continuar entrenamiento', exact: true }).click();
   await expect(
