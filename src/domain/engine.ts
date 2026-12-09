@@ -986,7 +986,7 @@ export function recommendProgression(
     return {
       action: 'maintain',
       reason:
-        'Los métodos tienen esfuerzos y descansos distintos. Elegí una carga cómoda para las metas actuales; no trasladamos ni aumentamos automáticamente pesos entre series tradicionales, escalera y Bilbo.',
+        'Los métodos tienen esfuerzos y descansos distintos. Elegí una carga cómoda para las metas actuales; no trasladamos ni aumentamos automáticamente pesos entre métodos.',
     };
   if (prescription.reduced || item.prescription.reduced)
     return {

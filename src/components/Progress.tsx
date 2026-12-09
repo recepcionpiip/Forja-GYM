@@ -257,7 +257,7 @@ export default function Progress({
               value={method}
               onChange={(event) => setMethod(event.target.value as TrainingMethod)}
             >
-              {(['standard', 'ladder', 'bilbo'] as const).map((value) => (
+              {(['standard', 'ladder', 'bilbo', 'tempo', 'superset'] as const).map((value) => (
                 <option key={value} value={value}>
                   {METHOD_INFO[value].name}
                 </option>
@@ -269,6 +269,12 @@ export default function Progress({
             label={`Mayor carga registrada · ${METHOD_INFO[method].name}`}
             unit="kg"
           />
+          {method === 'superset' && (
+            <p className="fine-print">
+              Las parejas pueden variar entre sesiones. Consultá la pareja en el historial antes de
+              comparar cargas; estos registros no generan aumentos automáticos.
+            </p>
+          )}
           <p className="fine-print">
             Cargas separadas por método; no equivalen a un 1RM ni a masa muscular. Bilbo incluye la
             serie larga y las habituales restantes.
@@ -383,25 +389,27 @@ export default function Progress({
             <p className="muted">Tus primeros récords aparecen al guardar una sesión.</p>
           ) : (
             trained.flatMap((e) =>
-              (['standard', 'ladder', 'bilbo'] as const).map((recordMethod) => {
-                const sets = data.sessions.flatMap((s) =>
-                  s.exercises
-                    .filter(
-                      (x) => x.exerciseId === e.id && methodOf(x.prescription) === recordMethod,
-                    )
-                    .flatMap((x) => x.sets.filter((s) => s.completed)),
-                );
-                if (!sets.length) return null;
-                return (
-                  <div className="record" key={`${e.id}-${recordMethod}`}>
-                    <span>
-                      {e.name}
-                      <small>{METHOD_INFO[recordMethod].name}</small>
-                    </span>
-                    <strong>{Math.max(...sets.map((s) => s.weight))} kg</strong>
-                  </div>
-                );
-              }),
+              (['standard', 'ladder', 'bilbo', 'tempo', 'superset'] as const).map(
+                (recordMethod) => {
+                  const sets = data.sessions.flatMap((s) =>
+                    s.exercises
+                      .filter(
+                        (x) => x.exerciseId === e.id && methodOf(x.prescription) === recordMethod,
+                      )
+                      .flatMap((x) => x.sets.filter((s) => s.completed)),
+                  );
+                  if (!sets.length) return null;
+                  return (
+                    <div className="record" key={`${e.id}-${recordMethod}`}>
+                      <span>
+                        {e.name}
+                        <small>{METHOD_INFO[recordMethod].name}</small>
+                      </span>
+                      <strong>{Math.max(...sets.map((s) => s.weight))} kg</strong>
+                    </div>
+                  );
+                },
+              ),
             )
           )}
         </section>
@@ -482,6 +490,12 @@ export default function Progress({
                     <div key={i}>
                       <h3>{e.exerciseName}</h3>
                       <p className="fine-print">{METHOD_INFO[methodOf(e.prescription)].name}</p>
+                      {e.prescription.supersetPartnerId && (
+                        <p className="fine-print">
+                          Pareja:{' '}
+                          {exercises.find((x) => x.id === e.prescription.supersetPartnerId)?.name}
+                        </p>
+                      )}
                       <p className="muted">
                         {e.sets
                           .map((x, index) => ({

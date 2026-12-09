@@ -186,3 +186,8 @@ La caminata integrada 0.4 aplica GOV-01 y SCI-08 como contexto de actividad aer�
 Las fuentes respaldan principios generales. Los topes por nivel, duración estimada, selección determinista, umbrales de fatiga, dos exposiciones para progresar y revisión a seis semanas son **heurísticas de producto**, documentadas en `TRAINING_ENGINE.md`, pendientes de evaluación prospectiva. La bibliografía no valida automáticamente el catálogo ni el programa generado.
 
 Las instrucciones del catálogo y los gráficos corporales son originales. No se incluyen fotografías ni animaciones de terceros sin una licencia compatible documentada por archivo. Antes de ampliar el catálogo o lanzar prescripción especializada, se requiere revisión de contenido por un profesional competente y pruebas de las reglas asociadas. No existe aún validación clínica de FORJA GYM.
+
+## Métodos 0.5 — consultados 2026-12-09
+
+- Zhang et al. (2025), revisión sistemática/metaanálisis de superseries: https://doi.org/10.1007/s40279-025-02176-8. Menor duración y mayor esfuerzo percibido; adaptaciones crónicas similares en los estudios incluidos. No prueba superioridad universal. Parejas, transición 15 s y límites elegidos en FORJA son heurísticas de producto.
+- Schoenfeld, Ogborn y Krieger (2015), duración de repetición e hipertrofia: https://pubmed.ncbi.nlm.nih.gov/25601394/. No justifica afirmar que un tempo lento específico sea superior. Tempo 3–1–1–0 se incorpora como guía de control, no reproducción de un protocolo clínico.

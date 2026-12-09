@@ -13,6 +13,22 @@ export const METHOD_INFO: Record<
   TrainingMethod,
   { name: string; summary: string; instructions: string[] }
 > = {
+  tempo: {
+    name: 'Tempo 3–1–1–0',
+    summary: 'Retorno controlado 3 s · pausa 1 s · empuje o tirón 1 s · sin pausa final.',
+    instructions: [
+      'Controlá la fase excéntrica durante 3 segundos, pausá 1 segundo y realizá el esfuerzo en 1 segundo. Sin rebotes ni aguantar la respiración.',
+      'Es una guía, no una medición del movimiento. Elegí una carga cómoda con RIR 3; no hace falta llegar al fallo.',
+    ],
+  },
+  superset: {
+    name: 'Superserie A/B',
+    summary: 'Alterná una serie de A y una de B; descansá después de B.',
+    instructions: [
+      'Usá el bloque de superseries para elegir dos ejercicios compatibles.',
+      'Prepará ambos puestos sin bloquear el equipo de otras personas. Podés prolongar la transición o guardar una sesión parcial si lo necesitás.',
+    ],
+  },
   standard: {
     name: 'Series tradicionales',
     summary: 'La base para aprender, registrar y progresar con un esfuerzo controlado.',
@@ -83,6 +99,9 @@ export function getSetTarget(
 
 /** Duration estimate uses the upper target, including the final rest and transition. */
 export function methodMinutes(p: Prescription): number {
+  if (methodOf(p) === 'superset') return exerciseMinutes(p);
+  if (methodOf(p) === 'tempo')
+    return 1 + (p.sets * (Math.max(40, p.repsMax * 5) + p.restSeconds)) / 60;
   if (methodOf(p) === 'standard') return exerciseMinutes(p);
   let seconds = 60;
   for (let i = 0; i < p.sets; i++) {
@@ -139,6 +158,8 @@ export function methodAvailability(
       'Ya ingresaste datos en este ejercicio. Conservá su método para no perder ni reinterpretar registros.',
     );
   if (method === methodOf(entry.prescription)) return deny('Este método ya está seleccionado.');
+  if (methodOf(entry.prescription) === 'superset')
+    return deny('Desarmá la pareja desde el bloque de superseries antes de cambiar el método.');
   if (method === 'standard') {
     const restored = entry.basePrescription ?? entry.prescription;
     const restoredMinutes =
@@ -200,7 +221,7 @@ export function methodAvailability(
     return deny(
       method === 'bilbo'
         ? 'Esta adaptación de Bilbo sólo está disponible para press de pecho en máquina.'
-        : 'Esta escalera sólo se ofrece en los ejercicios compatibles de máquinas o poleas.',
+        : 'Este método sólo se ofrece en los ejercicios compatibles de máquinas o poleas.',
     );
   const past = history.filter(
     (s) =>
@@ -305,6 +326,7 @@ export function applyTrainingMethod(
   now = Date.now(),
   reservedMinutes = 0,
 ): Session {
+  if (method === 'superset') throw new Error('Elegí la pareja desde el bloque de superseries.');
   const eligibility = methodAvailability(
     method,
     session,

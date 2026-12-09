@@ -35,6 +35,8 @@ import {
 } from '../domain/types';
 import { localDate } from '../domain/metrics';
 import WalkCard from './WalkCard';
+import SupersetControls from './SupersetControls';
+import { nextSupersetSet, supersetRest } from '../domain/supersets';
 
 interface Props {
   session: Session;
@@ -147,6 +149,13 @@ export default function Workout({
     setError('');
     const exercise = session.exercises[exerciseIndex];
     const set = exercise.sets[setIndex];
+    if (!set.completed && exercise.prescription.method === 'superset') {
+      const next = nextSupersetSet(session);
+      if (next?.exerciseIndex !== exerciseIndex || next.setIndex !== setIndex) {
+        setError('Seguí la ronda A → B. Consultá el siguiente paso en Superseries.');
+        return;
+      }
+    }
     if (
       !set.completed &&
       (!Number.isFinite(set.reps) ||
@@ -175,10 +184,33 @@ export default function Workout({
       {
         restEndsAt: set.completed
           ? session.restEndsAt
-          : Date.now() + getSetTarget(exercise.prescription, setIndex).restSeconds * 1000,
+          : Date.now() +
+            (exercise.prescription.method === 'superset'
+              ? supersetRest(session, exerciseIndex)
+              : getSetTarget(exercise.prescription, setIndex).restSeconds) *
+              1000,
       },
     );
     setNow(Date.now());
+    if (!set.completed && exercise.prescription.method === 'superset') {
+      const updated = {
+        ...session,
+        exercises: session.exercises.map((e, i) =>
+          i !== exerciseIndex
+            ? e
+            : {
+                ...e,
+                sets: e.sets.map((s, j) => (j !== setIndex ? s : { ...s, completed: true })),
+              },
+        ),
+      };
+      const next = nextSupersetSet(updated);
+      if (next) {
+        const heading = document.getElementById(`exercise-${next.exerciseIndex}`);
+        heading?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        heading?.focus({ preventScroll: true });
+      }
+    }
   }
   function pauseResume() {
     const timestamp = Date.now();
@@ -364,6 +396,13 @@ export default function Workout({
         no ingreses tu peso corporal.
       </div>
 
+      <SupersetControls
+        session={session}
+        profile={profile}
+        history={history}
+        reserved={reservedWalkMinutes}
+        onChange={onChange}
+      />
       {session.exercises.map((entry, exerciseIndex) => {
         const exercise = getExercise(entry.exerciseId);
         const prescription = entry.prescription;
@@ -435,7 +474,9 @@ export default function Workout({
             <div className="section-heading">
               <div>
                 <p className="eyebrow">EJERCICIO {String(exerciseIndex + 1).padStart(2, '0')}</p>
-                <h2 id={`exercise-${exerciseIndex}`}>{exercise.name}</h2>
+                <h2 id={`exercise-${exerciseIndex}`} tabIndex={-1}>
+                  {exercise.name}
+                </h2>
                 <p className="muted">
                   {exercise.primary.map((muscle) => MUSCLE_LABELS[muscle]).join(' · ')}
                   {exercise.secondary.length > 0 &&
@@ -470,102 +511,109 @@ export default function Workout({
                 {specialMethod ? 'Descanso por tramo' : `${prescription.restSeconds}s descanso`}
               </span>
             </div>
-            <details className="method-selector" open={specialMethod || undefined}>
-              <summary className="method-selector-summary">
-                <span>
-                  <span className="eyebrow">ELEGIR MÉTODO OPCIONAL</span>
-                  <strong>Métodos · {METHOD_INFO[currentMethod].name}</strong>
-                </span>
-                <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              <div className="stack method-selector-content">
-                <label className="field">
-                  Método para {exercise.name}
-                  <select
-                    value={desiredMethod}
-                    disabled={paused}
-                    onChange={(event) => {
-                      setPendingMethods((previous) => ({
-                        ...previous,
-                        [entry.exerciseId]: event.target.value as TrainingMethod,
-                      }));
-                      setMethodStatus('');
-                    }}
+            {currentMethod === 'superset' ? (
+              <p className="notice">
+                Superserie con {getExercise(prescription.supersetPartnerId!).name}. Seguí el orden
+                del bloque Superseries; cambiá la pareja sólo desde ese bloque.
+              </p>
+            ) : (
+              <details className="method-selector" open={specialMethod || undefined}>
+                <summary className="method-selector-summary">
+                  <span>
+                    <span className="eyebrow">ELEGIR MÉTODO OPCIONAL</span>
+                    <strong>Métodos · {METHOD_INFO[currentMethod].name}</strong>
+                  </span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <div className="stack method-selector-content">
+                  <label className="field">
+                    Método para {exercise.name}
+                    <select
+                      value={desiredMethod}
+                      disabled={paused}
+                      onChange={(event) => {
+                        setPendingMethods((previous) => ({
+                          ...previous,
+                          [entry.exerciseId]: event.target.value as TrainingMethod,
+                        }));
+                        setMethodStatus('');
+                      }}
+                    >
+                      {(['standard', 'ladder', 'bilbo', 'tempo'] as const).map((method) => (
+                        <option value={method} key={method}>
+                          {METHOD_INFO[method].name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <p className="muted">{METHOD_INFO[desiredMethod].summary}</p>
+                  <div
+                    className="method-preview"
+                    aria-label={`Vista previa de ${METHOD_INFO[desiredMethod].name}`}
                   >
-                    {(['standard', 'ladder', 'bilbo'] as const).map((method) => (
-                      <option value={method} key={method}>
-                        {METHOD_INFO[method].name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <p className="muted">{METHOD_INFO[desiredMethod].summary}</p>
-                <div
-                  className="method-preview"
-                  aria-label={`Vista previa de ${METHOD_INFO[desiredMethod].name}`}
-                >
-                  {Array.from({ length: previewPrescription.sets }, (_, index) => {
-                    const target = getSetTarget(previewPrescription, index);
-                    return (
-                      <div className="method-step" key={index}>
-                        <span>{target.label}</span>
-                        <strong>
-                          {target.repsMin === target.repsMax
-                            ? target.repsMin
-                            : `${target.repsMin}–${target.repsMax}`}{' '}
-                          <small>{exercise.unit === 'seconds' ? 's' : 'rep'}</small>
-                        </strong>
-                        <small>{target.restSeconds}s descanso</small>
-                      </div>
-                    );
-                  })}
+                    {Array.from({ length: previewPrescription.sets }, (_, index) => {
+                      const target = getSetTarget(previewPrescription, index);
+                      return (
+                        <div className="method-step" key={index}>
+                          <span>{target.label}</span>
+                          <strong>
+                            {target.repsMin === target.repsMax
+                              ? target.repsMin
+                              : `${target.repsMin}–${target.repsMax}`}{' '}
+                            <small>{exercise.unit === 'seconds' ? 's' : 'rep'}</small>
+                          </strong>
+                          <small>{target.restSeconds}s descanso</small>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <details className="technique-details">
+                    <summary>
+                      Cómo usar este método
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </summary>
+                    <ol>
+                      {METHOD_INFO[desiredMethod].instructions.map((instruction) => (
+                        <li key={instruction}>{instruction}</li>
+                      ))}
+                    </ol>
+                  </details>
+                  <p
+                    id={`method-availability-${exerciseIndex}`}
+                    className={
+                      desiredMethod !== currentMethod && !availability.allowed
+                        ? 'notice'
+                        : 'fine-print'
+                    }
+                  >
+                    {desiredMethod === currentMethod
+                      ? `En uso: ${METHOD_INFO[currentMethod].name}. Cambiar un método sólo es posible antes de ingresar datos del ejercicio.`
+                      : availability.reason}
+                  </p>
+                  {desiredMethod !== currentMethod && (
+                    <p className="fine-print">
+                      Vista previa: se reemplazarán las series de este ejercicio por{' '}
+                      {previewPrescription.sets} tramos, sin añadirlas a las anteriores. No se
+                      calcula ni se aumenta la carga.
+                    </p>
+                  )}
+                  <button
+                    className="button secondary"
+                    aria-describedby={`method-availability-${exerciseIndex}`}
+                    disabled={paused || desiredMethod === currentMethod || !availability.allowed}
+                    onClick={() => selectMethod(exerciseIndex, desiredMethod)}
+                  >
+                    Aplicar método
+                  </button>
+                  {specialMethod && (
+                    <p className="fine-print">
+                      Para sustituir el ejercicio, primero volvé a Tradicional mientras no haya
+                      datos ingresados. Las metas no son repeticiones registradas.
+                    </p>
+                  )}
                 </div>
-                <details className="technique-details">
-                  <summary>
-                    Cómo usar este método
-                    <ChevronDown size={16} aria-hidden="true" />
-                  </summary>
-                  <ol>
-                    {METHOD_INFO[desiredMethod].instructions.map((instruction) => (
-                      <li key={instruction}>{instruction}</li>
-                    ))}
-                  </ol>
-                </details>
-                <p
-                  id={`method-availability-${exerciseIndex}`}
-                  className={
-                    desiredMethod !== currentMethod && !availability.allowed
-                      ? 'notice'
-                      : 'fine-print'
-                  }
-                >
-                  {desiredMethod === currentMethod
-                    ? `En uso: ${METHOD_INFO[currentMethod].name}. Cambiar un método sólo es posible antes de ingresar datos del ejercicio.`
-                    : availability.reason}
-                </p>
-                {desiredMethod !== currentMethod && (
-                  <p className="fine-print">
-                    Vista previa: se reemplazarán las series de este ejercicio por{' '}
-                    {previewPrescription.sets} tramos, sin añadirlas a las anteriores. No se calcula
-                    ni se aumenta la carga.
-                  </p>
-                )}
-                <button
-                  className="button secondary"
-                  aria-describedby={`method-availability-${exerciseIndex}`}
-                  disabled={paused || desiredMethod === currentMethod || !availability.allowed}
-                  onClick={() => selectMethod(exerciseIndex, desiredMethod)}
-                >
-                  Aplicar método
-                </button>
-                {specialMethod && (
-                  <p className="fine-print">
-                    Para sustituir el ejercicio, primero volvé a Tradicional mientras no haya datos
-                    ingresados. Las metas no son repeticiones registradas.
-                  </p>
-                )}
-              </div>
-            </details>
+              </details>
+            )}
             {substituting === entry.exerciseId && (
               <label className="field">
                 Alternativa compatible
@@ -670,6 +718,8 @@ export default function Workout({
             <div className="stack set-list">
               {entry.sets.map((set, setIndex) => {
                 const target = getSetTarget(prescription, setIndex);
+                if (currentMethod === 'superset')
+                  target.restSeconds = supersetRest(session, exerciseIndex);
                 return (
                   <div key={set.id} className={`workout-set ${set.completed ? 'completed' : ''}`}>
                     <div className={`set-target ${specialMethod ? 'special' : ''}`}>

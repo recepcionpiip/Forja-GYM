@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.5.0 — 2026-12-09
+
+Superseries guiadas y tempo 3–1–1–0 implementados tras definir requisitos. Pareja opcional A/B, transición/descanso, registro individual, pausa, historial y respaldos. Tempo explícito con reserva temporal y cargas revisables. Sin combinar métodos ni sumar series; 295 unitarias y 45 recorridos móviles aprobados localmente. Publicación final pendiente.
+
 ## 0.4.0 — 2026-12-09
 
 Caminata al final de la rutina, minutos sugeridos incluidos en el presupuesto, registro real de duración/intensidad y confirmación compartida entre Rutinas, entrenamiento y Progreso. Requisitos WALK-01/05 definidos previamente. No se crean series de fuerza ni registros duplicados. La revisión de planes anteriores conserva el historial.

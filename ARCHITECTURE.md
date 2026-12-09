@@ -34,3 +34,5 @@ Importación validada íntegramente antes del reemplazo. React escapa texto; sin
 ## Verificación
 
 Vitest para dominio y repositorio con fake-indexeddb; Playwright para recorrido de alta, entrenamiento, persistencia y offline en build servido localmente. Emulación iPhone y Android no sustituye validación física. CI GitHub Actions: instalación reproducible, tests y build; publicación GitHub Pages separada y manual.
+
+Superseries: módulo de dominio `supersets.ts` valida pareja, transformación atómica y secuencia. `methods.ts` incluye tempo y su duración. UI aplica cambios explícitos al borrador; repositorio valida estructura y conserva historial/respaldos. No hay automatización por sexo ni nuevos servicios externos.

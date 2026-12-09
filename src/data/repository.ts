@@ -3,6 +3,7 @@ import { EQUIPMENT, GOALS, MUSCLES, type AppData } from '../domain/types';
 import { exercises } from '../domain/exercises';
 import { focusFamily, lookupFocus } from '../domain/focus';
 import { LADDER_EXERCISES } from '../domain/methods';
+import { oppositePair } from '../domain/supersets';
 
 const finite = z.number().finite();
 const id = z.string().min(1).max(100);
@@ -45,7 +46,8 @@ const prescriptionSchema = z
     repsMax: finite.int().min(1).max(180),
     rir: finite.int().min(0).max(10),
     restSeconds: finite.int().min(15).max(600),
-    method: z.enum(['standard', 'ladder', 'bilbo']).optional(),
+    method: z.enum(['standard', 'ladder', 'bilbo', 'tempo', 'superset']).optional(),
+    supersetPartnerId: exerciseId.optional(),
     methodVersion: z.literal(1).optional(),
     reduced: z.boolean().optional(),
   })
@@ -189,7 +191,11 @@ export const dataSchema = z
     for (const plan of data.plans) {
       if (new Set(plan.days.map((d) => d.id)).size !== plan.days.length)
         add('Días con identificadores duplicados');
-      if (plan.days.some((d) => d.exercises.some((p) => p.method && p.method !== 'standard')))
+      if (
+        plan.days.some((d) =>
+          d.exercises.some((p) => p.supersetPartnerId || (p.method && p.method !== 'standard')),
+        )
+      )
         add('Los métodos especiales se eligen en la sesión, no en el programa base');
       for (const day of plan.days) {
         if (day.walk && plan.walkingVersion !== 1)
@@ -262,6 +268,9 @@ export const dataSchema = z
         const p = entry.prescription;
         const method = p.method ?? 'standard';
         const base = entry.basePrescription;
+        if (method !== 'superset' && p.supersetPartnerId)
+          add('Enlace de pareja fuera de superserie');
+        if (base?.supersetPartnerId) add('La base no puede contener una pareja');
         if (method === 'standard') {
           if (base || p.methodVersion) add('Una serie tradicional no requiere metadatos de método');
           continue;
@@ -289,11 +298,30 @@ export const dataSchema = z
           add('La escalera necesita cinco tramos en un ejercicio compatible');
         if (method === 'bilbo' && (entry.exerciseId !== 'chest-press' || p.sets !== base?.sets))
           add('Bilbo adaptado conserva las series del press de pecho en máquina');
+        if (
+          ['tempo', 'superset'].includes(method) &&
+          (p.sets !== base?.sets || !LADDER_EXERCISES.includes(entry.exerciseId))
+        )
+          add('Tempo o superserie incompatible');
+        if (method === 'superset') {
+          const partner = session.exercises.find((e) => e.exerciseId === p.supersetPartnerId);
+          if (
+            !partner ||
+            partner === entry ||
+            partner.prescription.method !== 'superset' ||
+            partner.prescription.supersetPartnerId !== entry.exerciseId ||
+            partner.sets.length !== entry.sets.length ||
+            !oppositePair(entry.exerciseId, partner.exerciseId) ||
+            p.restSeconds < 60
+          )
+            add('Pareja de superserie inválida');
+        }
       }
       if (
         session.exercises.filter(
           (e) => e.prescription.method && e.prescription.method !== 'standard',
-        ).length > 1
+        ).length >
+        (session.exercises.filter((e) => e.prescription.method === 'superset').length === 2 ? 2 : 1)
       )
         add('Sólo se permite un ejercicio con método especial por sesión');
       if (new Set(session.exercises.map((e) => e.exerciseId)).size !== session.exercises.length)

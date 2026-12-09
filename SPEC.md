@@ -87,3 +87,13 @@ Aceptación: planes de niveles/objetivos/tiempos diferentes, recuperación y res
 ## Límites y siguientes entregas
 
 Biblioteca semilla menor a 200 ejercicios, ampliable; contenido redactado originalmente, sin medios externos de licencia incierta. Revisión por profesional del ejercicio pendiente. Sin backend, sincronización, diagnóstico, nutrición prescriptiva, wearables ni IA generativa. El estado exacto de las funciones y pruebas se mantiene en TASKS.md.
+
+## Ampliación 0.5 — superseries y tempo (requisitos previos)
+
+- SUP-01: una pareja opcional por sesión, sólo ejercicios opuestos compatibles (empuje horizontal/remo o curl/extensión), máquinas/poleas conocidas, igual cantidad de series. Intermedio/avanzado con dos exposiciones limpias, buena recuperación y sin limitaciones; no combinar con otros métodos. No agrega ejercicios ni series.
+- SUP-02: recorrido A1 → B1 → descanso → A2 → B2. Transición orientativa de 15 s tras A y descanso máximo de ambas prescripciones (mínimo 90 s) tras B. Registro individual; orden de confirmación guiado, pausa, sesiones parciales y correcciones preservadas. Desarmar sólo antes de registrar datos en ambos ejercicios.
+- TMP-01: tempo opcional fijo 3–1–1–0 (retorno excéntrico, pausa, esfuerzo concéntrico, pausa), en ejercicios de máquina/polea elegibles con experiencia/historial. Guía escrita, sin afirmar medición automática ni metrónomo. Reemplaza método, conserva series y requiere revisar carga.
+- TMP-02: contabilizar cinco segundos por repetición, descansos y caminata. Superseries mantienen reserva conservadora de descansos completos para no gastar ahorro teórico en más series. Sin recomendaciones automáticas de kilos especiales.
+- DATA-04: respaldo schema 1 compatible, métodos versionados y pareja recíproca validada. Historial identifica pareja/tempo; gráficos separados de tradicionales.
+
+Aceptación: elegibilidad y rechazo por nivel/dolor/historial/equipo/tiempo, pareja sin aumento de volumen, orden A/B, restauración atómica, tempo en presupuesto, importación inválida sin reemplazo, persistencia offline, registros parciales y recorridos móviles. No se modifican automáticamente programas existentes.

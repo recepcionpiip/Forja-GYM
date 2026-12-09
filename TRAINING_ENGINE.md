@@ -188,3 +188,7 @@ El entrenamiento concurrente puede coexistir con fuerza e hipertrofia [SCI-08]. 
 - Dos sesiones válidas: sugerencia revisable; dolor, incompletos, cambio de peso o RIR insuficiente impiden aumento.
 - Regeneración: historial anterior preservado; progreso de variantes independientes.
 - Contabilidad: series indirectas fraccionadas, duplicados evitados y sesiones no finalizadas separadas de los totales confirmados.
+
+## Reglas 0.5 — superset y tempo
+
+SUP-01/02 y TMP-01/02: optativos durante la sesión, antes de ingresar datos. Comparten controles de métodos especiales (dos exposiciones limpias, 48 h, topes móviles, recuperación, experiencia). Una superserie enlaza dos ejercicios ya presentes con iguales series y patrones horizontal-push/horizontal-pull o curl/extension, de máquinas/poleas admitidas. RIR 3, sin exigir fallo. A tiene transición orientativa 15 s; B descanso máximo de ambos, mínimo 90 s. No obliga a completar ante molestias. El presupuesto conserva descansos tradicionales completos; es un límite conservador, no duración exacta. Tempo 3–1–1–0 fija cinco segundos por repetición, sin sobrecarga excéntrica, sensores ni promesa de hipertrofia superior. No se combina con otros métodos. Pesos siempre elegidos por el usuario; no se transfieren recomendaciones desde tradicionales.

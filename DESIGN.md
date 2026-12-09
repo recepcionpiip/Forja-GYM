@@ -23,3 +23,5 @@ Los programas anteriores reciben un aviso visible para revisar/generar una versi
 ## Métodos optativos 0.2
 
 Catálogo contextual en Rutinas y elección por ejercicio en Modo entrenamiento. Cada método muestra descripción, nivel, metas, descansos y motivos de elegibilidad antes del botón Aplicar. Las metas no se precargan como repeticiones realizadas. Los tramos de escalera y la primera serie larga se distinguen por texto, no sólo color. El temporizador usa el descanso del tramo registrado; los bloques fijos impiden agregar series accidentales. El historial, los récords y el filtro del gráfico de carga identifican el método. Controles accesibles y foco visible conservan el sistema visual existente.
+
+Superseries: bloque opcional antes de ejercicios, nombres A/B y próximo paso accesible con acceso al ejercicio. Explicar bloqueos y desarmado; nunca prellenar resultados. Tempo: nombre 3–1–1–0 y explicación de cada fase visible en ejercicio. Conservar botones grandes, pausa y registro individual. Instrucción temporal declarada, sin afirmar seguimiento de movimiento.

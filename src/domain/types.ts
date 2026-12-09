@@ -130,7 +130,7 @@ export interface Exercise {
   unit: 'reps' | 'seconds';
   media?: { url: string; license: string; attribution: string };
 }
-export type TrainingMethod = 'standard' | 'ladder' | 'bilbo';
+export type TrainingMethod = 'standard' | 'ladder' | 'bilbo' | 'tempo' | 'superset';
 export interface Prescription {
   exerciseId: string;
   sets: number;
@@ -140,6 +140,7 @@ export interface Prescription {
   restSeconds: number;
   method?: TrainingMethod;
   methodVersion?: 1;
+  supersetPartnerId?: string;
   reduced?: boolean;
 }
 export interface PlanDay {

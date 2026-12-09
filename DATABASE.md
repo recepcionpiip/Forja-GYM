@@ -38,3 +38,7 @@ Antes de importar, validar énfasis conocido y coherente con el tipo de día, ID
 Importación: tamaño máximo 50 MB, esquema completo, rangos, referencias a ejercicios/planes/días, IDs únicos, estados y coherencia de fechas. Versión desconocida rechazada sin modificar datos. Reemplazo confirmado por usuario y escrito en una única transacción. Exportar antes de cambiar de dispositivo/origen. Fotos ≤2 MB por carga (data URL ≤3 millones de caracteres); respaldos contienen datos personales y no están cifrados.
 
 No hay claves de API ni backend. Datos aislados por origen/navegador; Safari y PWA instalada pueden tener almacenamiento separado. No existe garantía frente a borrado del navegador o pérdida del dispositivo. Se solicita persistencia si la plataforma lo admite. Mantener sólo una pestaña editando: la v1 evita edición concurrente con Web Locks cuando está disponible; sin API no ofrece resolución de conflictos. Evolución futura: migraciones explícitas de versión, stores por entidad, outbox y sincronización opt-in.
+
+## Ampliación 0.5
+
+`TrainingMethod` agrega `tempo` y `superset`, versión 1. `Prescription.supersetPartnerId?: string` identifica el otro ejercicio de la pareja; enlaces recíprocos, dos entradas, igual cantidad de series, patrones compatibles y bases tradicionales obligatorias. Tempo fijo queda definido por método/versión. Las bases no contienen enlaces. Planes base siguen tradicionales; no cambia schemaVersion 1. Importaciones antiguas siguen válidas; métodos desconocidos y parejas huérfanas se rechazan.
