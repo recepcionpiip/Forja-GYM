@@ -2,12 +2,13 @@
 
 ## 0.1.0 — 2026-12-09
 
-Primera implementación funcional, preparada para revisión y pruebas de uso. Publicación inicial en GitHub Pages autorizada y **en curso**; todavía no se afirma disponibilidad ni verificación del sitio publicado.
+Primera implementación funcional, **publicada en GitHub Pages y verificada sobre su URL HTTPS**. La instalación y prueba en iPhone/Android físicos siguen pendientes.
 
-### Publicación inicial en curso
+### Publicación inicial completada
 
 - Creado el repositorio público [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM), rama `main`, commit inicial `322c3b2e0bb06948614dd6b0aa9c5ac40edb3568`.
-- Configurado GitHub Pages con GitHub Actions como origen. Dirección prevista: [https://recepcionpiip.github.io/Forja-GYM/](https://recepcionpiip.github.io/Forja-GYM/). Verificación final pendiente.
+- Publicada la aplicación en [https://recepcionpiip.github.io/Forja-GYM/](https://recepcionpiip.github.io/Forja-GYM/), con GitHub Actions como origen de Pages. Commit de aplicación [`af0cd43`](https://github.com/recepcionpiip/Forja-GYM/commit/af0cd43e0595d39c98c013b1e390bd595e9a1aaf); [despliegue aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48322738309).
+- [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48322193389) con 123 pruebas unitarias y 15 funcionales. Verificación PWA de la URL pública aprobada: manifest, PNG, scope, recarga offline, 55 ejercicios y viewport de 320 px, sin errores JavaScript.
 - Documentadas la instalación PWA en Safari para iPhone y la transferencia de datos locales mediante exportación/importación de respaldos; no se envían ni migran datos personales automáticamente.
 
 ### Incorporado

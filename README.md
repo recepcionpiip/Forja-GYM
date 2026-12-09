@@ -4,7 +4,7 @@ Aplicación de entrenamiento para adultos, pensada para usar desde el celular. R
 
 Primera versión funcional **0.1.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
 
-Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). La publicación inicial en GitHub Pages está **en curso**. Dirección HTTPS prevista: [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). La disponibilidad pública y la verificación del despliegue todavía no están confirmadas en este estado de la documentación.
+**Publicada:** [Abrir FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). El despliegue HTTPS y la comprobación PWA sobre la dirección pública finalizaron correctamente el 2026-12-09. La instalación y prueba en iPhone/Android físicos siguen pendientes.
 
 ## Ejecutar el proyecto
 
@@ -50,7 +50,7 @@ Ante dolor, mareo o una contraindicación, detené la actividad y buscá orienta
 
 La primera apertura debe completarse **con conexión** para descargar todos los archivos. Volvé a abrir desde el icono instalado y verificá que cargue antes de salir sin conexión.
 
-En **iPhone**, una vez confirmado el despliegue, abrí [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/) en Safari, tocá **Compartir → Agregar a inicio** y confirmá. En versiones que muestran la opción, mantené **Abrir como app web** activada. Si no aparece la acción, revisá la lista de acciones de Compartir. Abrí el nuevo icono con conexión y esperá que la app indique que está lista para offline. [Instrucciones de Apple](https://support.apple.com/guide/iphone/iphea86e5236/ios).
+En **iPhone**, abrí [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/) en Safari, tocá **Compartir → Agregar a inicio** y confirmá. En versiones que muestran la opción, mantené **Abrir como app web** activada. Si no aparece la acción, revisá la lista de acciones de Compartir. Abrí el nuevo icono con conexión y esperá que la app indique que está lista para offline. [Instrucciones de Apple](https://support.apple.com/guide/iphone/iphea86e5236/ios).
 
 En **Android**, abrí la dirección en Chrome y usá el menú **Instalar y crear acceso directo → Instalar**, o el aviso equivalente disponible en tu versión. [Instrucciones de Google](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=es).
 
@@ -78,15 +78,19 @@ Usá una sola pestaña/instancia activa. Cuando está disponible Web Locks, FORJ
 
 ## Publicación gratuita mediante HTTPS
 
-Se incluye `.github/workflows/pages.yml` con activación **manual**. El repositorio [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM) ya fue creado con rama `main`, y Pages está configurado con **GitHub Actions** como origen. La publicación inicial está en curso; revisar el resultado en [Actions](https://github.com/recepcionpiip/Forja-GYM/actions) antes de darla por disponible. GitHub Pages está disponible para repositorios públicos con GitHub Free. [Condiciones y configuración oficial](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+Se incluye `.github/workflows/pages.yml` con activación **manual**. El repositorio [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM) utiliza rama `main`, y Pages está configurado con **GitHub Actions** como origen. La [publicación inicial](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48322738309) terminó correctamente para el commit [`af0cd43`](https://github.com/recepcionpiip/Forja-GYM/commit/af0cd43e0595d39c98c013b1e390bd595e9a1aaf). La [ejecución de CI](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48322193389) también pasó: 123 pruebas unitarias y 15 funcionales. GitHub Pages está disponible para repositorios públicos con GitHub Free. [Condiciones y configuración oficial](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-1. Subí el proyecto a un repositorio de GitHub junto con `pnpm-lock.yaml`; no subas `node_modules`, `dist` ni respaldos personales.
-2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions**.
+`pnpm test:pwa` se ejecutó contra la URL HTTPS pública y verificó manifest, iconos PNG, scope, recarga sin conexión, biblioteca de 55 ejercicios y vista de 320 px, sin errores JavaScript. Esta comprobación de navegador no sustituye la instalación en un teléfono físico.
+
+Para publicar próximas versiones:
+
+1. Subí los cambios al repositorio junto con `pnpm-lock.yaml`; no subas `node_modules`, `dist` ni respaldos personales.
+2. Conservá **GitHub Actions** en **Settings → Pages → Build and deployment**.
 3. Ejecutá primero el workflow **Verificar FORJA GYM** y revisá el resultado.
 4. En **Actions → Publicar FORJA GYM en Pages → Run workflow**, elegí la rama a publicar. La ruta vacía usa `/<nombre-del-repositorio>/`. Para un repositorio de sitio raíz `usuario.github.io` o un dominio propio de raíz, ingresá `/`.
 5. Abrí la dirección HTTPS informada por el despliegue y verificá instalación, carga y funcionamiento sin conexión en ambos sistemas móviles.
 
-Vite recibe la ruta mediante `VITE_BASE_PATH`; la publicación prevista en `https://recepcionpiip.github.io/Forja-GYM/` necesita `/Forja-GYM/`. [Guía oficial de Vite](https://vite.dev/guide/static-deploy.html#github-pages). Para reproducirla localmente en PowerShell:
+Vite recibe la ruta mediante `VITE_BASE_PATH`; la publicación en `https://recepcionpiip.github.io/Forja-GYM/` necesita `/Forja-GYM/`. [Guía oficial de Vite](https://vite.dev/guide/static-deploy.html#github-pages). Para reproducirla localmente en PowerShell:
 
 ```powershell
 $env:VITE_BASE_PATH = '/Forja-GYM/'
