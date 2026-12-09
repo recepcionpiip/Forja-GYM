@@ -2,7 +2,7 @@
 
 ## 0.2.0 — 2026-12-09
 
-Más variedad de ejercicios y métodos optativos, implementados con requisitos y aceptación previos. Publicación en preparación.
+Más variedad de ejercicios y métodos optativos, implementados con requisitos y aceptación previos. Publicada en GitHub Pages y verificada como versión 0.2.0 en la URL HTTPS, incluyendo recarga offline. CI aprobó 200 pruebas unitarias y 24 funcionales. Publicación manual o con marca `publish:` sólo después de CI exitoso para el SHA exacto de main.
 
 - Abdomen directo reservado en hasta dos días separados y colocado al final; distribución de accesorios de dos series con topes de tiempo y volumen intactos.
 - Escalera 3–7 de una vuelta con 15 segundos entre tramos y 90 finales; Bilbo adaptado a una primera serie larga en press de pecho en máquina. Selección explícita, experiencia/historial previos, un ejercicio especial por sesión y motivos de bloqueo visibles.

@@ -2,7 +2,7 @@
 
 ## Ampliación 0.2.0 — 2026-12-09
 
-Implementados: reserva abdominal directa al final de hasta dos sesiones separadas, accesorios de dos series y mayor variedad según tiempo/nivel, métodos optativos Escalera 3–7 y Bilbo adaptado, metas/cronómetro por tramo, protección de registros y de volumen, historial y gráficos por método. Actualizados los nueve documentos SDD; fuentes oficiales y estudios diferenciados de las adaptaciones. La publicación de esta ampliación está en preparación; abajo se conserva la evidencia de la entrega inicial.
+Implementados: reserva abdominal directa al final de hasta dos sesiones separadas, accesorios de dos series y mayor variedad según tiempo/nivel, métodos optativos Escalera 3–7 y Bilbo adaptado, metas/cronómetro por tramo, protección de registros y de volumen, historial y gráficos por método. Actualizados los nueve documentos SDD; fuentes oficiales y estudios diferenciados de las adaptaciones. Ampliación publicada y verificada en HTTPS: commit `00d7cdf28fda92a1f2acc42e2f222da11b95babf`, [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48327825483) con 200 pruebas unitarias y 24 funcionales, [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48328329847). Se ejecutó `pnpm test:pwa` contra la URL pública con `FORJA_EXPECT_VERSION=0.2.0`: versión, manifest, PNG, scope, offline, biblioteca y vista de 320 px correctos. Abajo se conserva la evidencia de la entrega inicial.
 
 - Pruebas unitarias: **200/200** aprobadas en seis archivos (motor 36, métodos 63, sesiones 24, presupuesto 16, métricas 18, repositorio 43).
 - TypeScript y build de producción correctos, nueve recursos precacheados. PWA local: manifest, iconos, scope, offline, biblioteca y viewport de 320 px aprobados.
