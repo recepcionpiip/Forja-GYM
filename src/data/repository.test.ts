@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { AppData, Profile, Session } from '../domain/types';
+import { EQUIPMENT, type AppData, type Profile, type Session } from '../domain/types';
 import { exercises } from '../domain/exercises';
+import { generatePlan } from '../domain/engine';
 import {
   deleteData,
   emptyData,
@@ -209,6 +210,95 @@ async function removeDatabase() {
 }
 
 beforeEach(removeDatabase);
+
+describe('Énfasis y focos musculares compatibles con respaldos anteriores', () => {
+  it('todos los planes generados de la matriz admiten respaldo sin perder los focos', () => {
+    for (const level of ['beginner', 'intermediate', 'advanced'] as const)
+      for (const days of [1, 2, 3, 4, 5, 6, 7])
+        for (const minutes of [15, 45, 60])
+          for (const equipment of [[...EQUIPMENT], ['bodyweight']] as Profile['equipment'][])
+            for (const readiness of ['good', 'tired', 'poor'] as const) {
+              const data = emptyData();
+              data.profile = { ...fixture().profile!, level, days, minutes, equipment };
+              const plan = generatePlan(data.profile, [], readiness);
+              data.plans = [plan];
+              data.activePlanId = plan.id;
+              expect(parseBackup(serializeBackup(data)).plans[0].days).toEqual(plan.days);
+            }
+  });
+
+  function focusedFixture(): AppData {
+    const data = fixture();
+    const day = data.plans[0].days[0];
+    day.emphasis = 'strong';
+    day.focus = [
+      {
+        name: 'Cuádriceps',
+        muscles: ['cuadriceps'],
+        targetExercises: 3,
+        exerciseIds: [day.exercises[0].exerciseId],
+        note: 'Cobertura parcial por tiempo disponible.',
+      },
+    ];
+    return data;
+  }
+
+  it('conserva énfasis, cobertura parcial y notas en IndexedDB y JSON', async () => {
+    const data = focusedFixture();
+    await saveData(data);
+    const loaded = await loadData();
+    expect(loaded.plans[0].days).toEqual(data.plans[0].days);
+    expect(parseBackup(serializeBackup(loaded))).toEqual(loaded);
+  });
+
+  it('no inventa énfasis ni focos al abrir un programa anterior', () => {
+    const old = parseBackup(serializeBackup(fixture())).plans[0].days[0];
+    expect(old.emphasis).toBeUndefined();
+    expect(old.focus).toBeUndefined();
+  });
+
+  it('rechaza tres variantes redundantes presentadas como foco completo', () => {
+    const data = focusedFixture();
+    const day = data.plans[0].days[0];
+    const ids = ['chest-press', 'dumbbell-bench', 'floor-press'];
+    day.exercises = ids.map((exerciseId) => ({ ...day.exercises[0], exerciseId }));
+    day.focus = [{ name: 'Pecho', muscles: ['pecho'], targetExercises: 3, exerciseIds: ids }];
+    expect(() => validateData(data)).toThrow('complementarias');
+    day.focus[0].muscles = ['pecho', 'biceps', 'cuadriceps'];
+    expect(() => validateData(data)).toThrow();
+  });
+
+  it('rechaza metadatos incoherentes sin reemplazar datos guardados', async () => {
+    const previous = fixture();
+    await saveData(previous);
+    const cases = [
+      (day: AppData['plans'][number]['days'][number]) => {
+        day.emphasis = 'recovery';
+      },
+      (day: AppData['plans'][number]['days'][number]) => {
+        day.focus![0].exerciseIds = ['cable-curl'];
+      },
+      (day: AppData['plans'][number]['days'][number]) => {
+        day.focus![0].muscles = ['biceps'];
+      },
+      (day: AppData['plans'][number]['days'][number]) => {
+        day.focus![0].exerciseIds.push(day.exercises[0].exerciseId);
+      },
+      (day: AppData['plans'][number]['days'][number]) => {
+        day.focus![0].targetExercises = 4;
+      },
+    ];
+    for (const change of cases) {
+      const data = focusedFixture();
+      change(data.plans[0].days[0]);
+      await expect(saveData(data)).rejects.toThrow();
+      expect(await loadData()).toEqual(previous);
+    }
+    const unknown = JSON.parse(serializeBackup(focusedFixture()));
+    unknown.plans[0].days[0].emphasis = 'maximal';
+    expect(() => parseBackup(JSON.stringify(unknown))).toThrow();
+  });
+});
 
 describe('persistencia IndexedDB', () => {
   it('crea un estado vacío válido en una instalación nueva', async () => {

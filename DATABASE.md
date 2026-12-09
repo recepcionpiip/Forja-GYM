@@ -21,6 +21,12 @@ En versión de método 1, escalera conserva cinco `LoggedSet` (metas 3/4/5/6/7 y
 
 Aceptación: cargar respaldos anteriores sin campos nuevos, roundtrip IndexedDB/JSON de ambos métodos y borradores con temporizador, rechazo atómico de metadatos incoherentes. Gráficos, récords de carga e historial identifican el método; la doble progresión no mezcla protocolos.
 
+## Foco muscular — ampliación compatible 0.3
+
+`PlanDay.emphasis?` distingue `adaptation`, `strong`, `light` y `recovery`. `PlanDay.focus?` contiene hasta tres bloques, con nombre, músculos principales, objetivo de hasta tres ejercicios, IDs realmente incluidos y nota opcional sobre recortes. Son campos opcionales del esquema 1: los programas previos se muestran como fuerza/recuperación sin inventar focos ni recalcular su historial.
+
+Antes de importar, validar énfasis conocido y coherente con el tipo de día, IDs únicos incluidos en la sesión planificada y un músculo principal compatible; la cantidad real no supera el objetivo. El nombre y los músculos deben identificar un grupo canónico de `focus.ts`, con una familia distinta por variante. Tres presses equivalentes no se admiten como tres variantes complementarias. Las preferencias de todo el cuerpo o piernas/glúteos usan `Profile.priorities`, sin campo nuevo. El desglose directo/indirecto es derivado, no persistido como medición.
+
 ## Garantías
 
 Importación: tamaño máximo 50 MB, esquema completo, rangos, referencias a ejercicios/planes/días, IDs únicos, estados y coherencia de fechas. Versión desconocida rechazada sin modificar datos. Reemplazo confirmado por usuario y escrito en una única transacción. Exportar antes de cambiar de dispositivo/origen. Fotos ≤2 MB por carga (data URL ≤3 millones de caracteres); respaldos contienen datos personales y no están cifrados.

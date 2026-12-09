@@ -1,5 +1,16 @@
 # Historial de FORJA GYM
 
+## 0.3.0 — 2026-12-09
+
+Implementados y verificados localmente: focos musculares y reparto semanal, definidos en SPEC antes de implementar. Días fuertes buscan tres variantes complementarias por grupo protagonista dentro del presupuesto; livianos y adaptación usan menos dosis. Se conserva recuperación y no se prescriben kilos por nivel ni sexo. Publicación HTTPS de esta versión pendiente en este punto del historial.
+
+- Revisión del presupuesto de accesorios para no desplazar bíceps u otros grupos por transportes/muñecas tempranos.
+- Preferencias explícitas de todo el cuerpo o piernas/glúteos; aviso persistente de perfil distinto al plan y nueva versión con historial conservado.
+- Desglose semanal directo/indirecto de los 14 músculos y cobertura real de los bloques protagonistas.
+- Biblioteca ampliada a 61 ejercicios originales; metadatos opcionales de día y foco validados, compatibles con respaldos anteriores.
+- Fuentes de variedad y respuesta por sexo incorporadas; tres variantes es una preferencia de organización, no un mínimo universal científico. Resultados de pruebas y publicación se registran en TASKS.
+- 227 unitarias, 27 recorridos móviles y build aprobados. Corregida la adición de series normales de dos y el presupuesto de duración con métodos especiales; recortes y días livianos siguen protegidos.
+
 ## 0.2.0 — 2026-12-09
 
 Más variedad de ejercicios y métodos optativos, implementados con requisitos y aceptación previos. Publicada en GitHub Pages y verificada como versión 0.2.0 en la URL HTTPS, incluyendo recarga offline. CI aprobó 200 pruebas unitarias y 24 funcionales. Publicación manual o con marca `publish:` sólo después de CI exitoso para el SHA exacto de main.

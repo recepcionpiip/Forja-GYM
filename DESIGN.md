@@ -8,6 +8,12 @@ Navegación inferior persistente de cinco destinos; máximo ancho 1180px en escr
 
 Durante entrenamiento: controles grandes de kg/repeticiones/RIR, técnica visible, temporizador anclado; confirmar acciones destructivas, conservar borradores. Perfil progresivo por secciones, unidades explícitas, opción de omitir sexo/peso objetivo. Sugerencias de carga requieren una acción explícita.
 
+## Foco y transparencia 0.3
+
+Rutinas identifica con texto días fuertes, livianos, adaptación o recuperación. Muestra la cantidad real de variantes de cada grupo protagonista y explica coberturas parciales, sin prometer tres cuando no caben. La ficha del plan muestra el nivel y horario que lo generaron; un perfil editado conserva un aviso y una acción para actualizar el programa, incluso después de recargar. La tabla de los 14 músculos separa series directas, aporte indirecto ponderado y total estimado, con ceros visibles.
+
+Perfil ofrece presets de trabajo equilibrado o piernas/glúteos y mantiene selección individual. Es una preferencia explícita; no se asigna por sexo. Principiante/intermedio/avanzado describe experiencia declarada, no una acreditación profesional ni kilos sugeridos.
+
 ## Métodos optativos 0.2
 
 Catálogo contextual en Rutinas y elección por ejercicio en Modo entrenamiento. Cada método muestra descripción, nivel, metas, descansos y motivos de elegibilidad antes del botón Aplicar. Las metas no se precargan como repeticiones realizadas. Los tramos de escalera y la primera serie larga se distinguen por texto, no sólo color. El temporizador usa el descanso del tramo registrado; los bloques fijos impiden agregar series accidentales. El historial, los récords y el filtro del gráfico de carga identifican el método. Controles accesibles y foco visible conservan el sistema visual existente.

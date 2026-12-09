@@ -1,9 +1,11 @@
 import { exercises, getExercise } from './exercises';
+import { describeFocus, focusFamily, type FocusKey } from './focus';
 import {
   MUSCLES,
   MUSCLE_LABELS,
   type Exercise,
   type Level,
+  type Muscle,
   type Pattern,
   type Plan,
   type PlanDay,
@@ -31,6 +33,23 @@ export function calculatePlanVolume(plan: Plan): Volume {
     day.exercises.forEach((p) => addVolume(volume, getExercise(p.exerciseId), p.sets)),
   );
   return volume;
+}
+export function calculatePlanVolumeBreakdown(
+  plan: Plan,
+): Record<Muscle, { direct: number; indirect: number; total: number }> {
+  const result = Object.fromEntries(
+    MUSCLES.map((m) => [m, { direct: 0, indirect: 0, total: 0 }]),
+  ) as Record<Muscle, { direct: number; indirect: number; total: number }>;
+  for (const day of plan.days)
+    for (const p of day.exercises) {
+      const item = getExercise(p.exerciseId);
+      for (const muscle of item.primary) result[muscle].direct += p.sets;
+      for (const muscle of item.secondary.filter((m) => !item.primary.includes(m)))
+        result[muscle].indirect += p.sets * 0.5;
+    }
+  for (const muscle of MUSCLES)
+    result[muscle].total = result[muscle].direct + result[muscle].indirect;
+  return result;
 }
 export function calculateSessionVolume(sessions: Session[]): Volume {
   const volume = emptyVolume();
@@ -186,7 +205,7 @@ function chooseSplit(profile: Profile, warnings: string[]): { split: Split; coun
       ? 'full-body'
       : profile.days === 4
         ? 'upper-lower'
-        : profile.days >= 6 && profile.level === 'advanced'
+        : profile.days >= 6
           ? 'ppl'
           : 'hybrid';
   let split: Split = automatic;
@@ -212,11 +231,78 @@ function chooseSplit(profile: Profile, warnings: string[]): { split: Split; coun
       : split === 'upper-lower'
         ? 4
         : split === 'ppl'
-          ? profile.level === 'advanced' && profile.days >= 6
+          ? profile.days >= 6
             ? 6
             : 3
           : 5;
   return { split, count };
+}
+function blueprint(split: Split, index: number, profile: Profile, deload: boolean) {
+  const template = templates(split, index, profile.level);
+  if (profile.level === 'beginner')
+    return {
+      ...template,
+      base: template.patterns.filter((p) => MAIN_PATTERNS.has(p)),
+      emphasis: (deload ? 'light' : 'adaptation') as NonNullable<PlanDay['emphasis']>,
+      blocks: [] as { key: FocusKey; target: number }[],
+    };
+  let emphasis: NonNullable<PlanDay['emphasis']> = 'strong';
+  let keys: FocusKey[];
+  let base: Pattern[];
+  if (split === 'full-body') {
+    emphasis = index % 2 === 0 ? 'strong' : 'light';
+    keys = [
+      profile.priorities[Math.floor(index / 2) % Math.max(1, profile.priorities.length)] ??
+        (index === 2 ? 'back' : 'pecho'),
+    ];
+    base = template.patterns.filter((p) => MAIN_PATTERNS.has(p));
+  } else if (split === 'upper-lower') {
+    emphasis = index < 2 ? 'strong' : 'light';
+    keys = index % 2 === 0 ? ['pecho', 'back'] : ['cuadriceps', 'femorales'];
+    base =
+      index % 2 === 0
+        ? index < 2
+          ? ['horizontal-push', 'horizontal-pull']
+          : ['horizontal-push', 'horizontal-pull', 'vertical-pull', 'vertical-push']
+        : ['squat', 'hinge'];
+  } else if (split === 'body-part') {
+    emphasis = index === 4 ? 'light' : 'strong';
+    keys = [
+      ['pecho', 'triceps'],
+      ['back', 'biceps'],
+      ['cuadriceps', 'femorales'],
+      ['hombros'],
+      ['gluteos', 'femorales'],
+    ][index] as FocusKey[];
+    base = [
+      ['horizontal-push', 'extension'],
+      ['vertical-pull', 'horizontal-pull', 'curl'],
+      ['squat', 'hinge'],
+      ['vertical-push', 'curl', 'extension'],
+      ['hinge', 'hip-extension'],
+    ][index] as Pattern[];
+  } else {
+    emphasis = index < 3 ? 'strong' : 'light';
+    if (split === 'hybrid' && index === 3) {
+      keys = ['pecho', 'back'];
+      base = ['horizontal-push', 'horizontal-pull', 'vertical-pull', 'vertical-push'];
+    } else if ((split === 'hybrid' && index === 4) || index % 3 === 2) {
+      keys = ['cuadriceps', 'femorales'];
+      base = ['squat', 'hinge'];
+    } else if (index % 3 === 0) {
+      keys = ['pecho', 'triceps'];
+      base = ['horizontal-push', 'extension'];
+    } else {
+      keys = ['back', 'biceps'];
+      base = ['vertical-pull', 'horizontal-pull', 'curl'];
+    }
+  }
+  if (deload) emphasis = 'light';
+  const blocks = keys.map((key) => ({
+    key,
+    target: emphasis === 'strong' ? 3 : key === 'back' || key === 'gluteos' ? 2 : 1,
+  }));
+  return { ...template, base, emphasis, blocks };
 }
 function strengthWeekdays(count: number): number[] {
   return count === 1
@@ -235,6 +321,7 @@ function prescription(item: Exercise, profile: Profile, deload: boolean): Prescr
   const strength =
     profile.goal === 'strength' &&
     profile.level !== 'beginner' &&
+    MAIN_PATTERNS.has(item.pattern) &&
     ![
       'core',
       'calf',
@@ -301,6 +388,7 @@ export function generatePlan(
     .filter(
       (s) =>
         s.status === 'finished' &&
+        now.getTime() - Date.parse(s.startedAt) >= 0 &&
         now.getTime() - Date.parse(s.startedAt) < 14 * 24 * 60 * 60 * 1000,
     )
     .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
@@ -338,52 +426,108 @@ export function generatePlan(
     );
   const maximumExercises = profile.level === 'beginner' ? (profile.minutes >= 60 ? 6 : 5) : 8;
   const drafts = Array.from({ length: count }, (_, index) => ({
-    template: templates(split, index, profile.level),
+    template: blueprint(split, index, profile, deload),
     minutes: 5,
     chosen: [] as Prescription[],
     patterns: new Set<Pattern>(),
     clipped: false,
   }));
   type Draft = (typeof drafts)[number];
+  const maximumFor = (draft: Draft) =>
+    Math.min(
+      maximumExercises,
+      deload ? 5 : draft.template.emphasis === 'light' ? 6 : maximumExercises,
+    );
+  const candidateScore = (item: Exercise) =>
+    Number(productiveIds.has(item.id)) * 20 +
+    item.primary.filter((muscle) => profile.priorities.includes(muscle)).length * 5 +
+    Number(item.equipment.includes('machine')) * 3 +
+    Number(item.equipment.includes('cable')) * 2 +
+    levelRank[item.difficulty] * 0.2 -
+    Number(item.id === 'body-hinge');
   const candidatesFor = (pattern: Pattern) =>
     available
       .filter(
         (item) =>
           item.pattern === pattern && (pattern !== 'core' || item.primary.includes('abdominales')),
       )
-      .sort((a, b) => {
-        const score = (item: Exercise) =>
-          Number(productiveIds.has(item.id)) * 20 +
-          item.primary.filter((muscle) => profile.priorities.includes(muscle)).length * 5 +
-          Number(item.equipment.includes('machine')) * 3 +
-          Number(item.equipment.includes('cable')) * 2 -
-          Number(item.id === 'body-hinge');
-        return score(b) - score(a);
-      });
-  const fit = (
+      .sort((a, b) => candidateScore(b) - candidateScore(a));
+  const familyIds = (draft: Draft, key: FocusKey) =>
+    draft.chosen.map((p) => p.exerciseId).filter((id) => focusFamily(id, key) !== undefined);
+  const canUse = (draft: Draft, item: Exercise): boolean => {
+    if (draft.chosen.some((p) => p.exerciseId === item.id)) return false;
+    for (const block of draft.template.blocks) {
+      const definition = describeFocus(block.key);
+      const family = focusFamily(item.id, block.key);
+      // A generic curl/press cannot count as an extra independent focus variant.
+      if (item.primary.some((m) => definition.muscles.includes(m)) && family === undefined)
+        return false;
+      if (!family) continue;
+      const existing = familyIds(draft, block.key);
+      if (
+        existing.length >= block.target ||
+        existing.some((id) => focusFamily(id, block.key) === family)
+      )
+        return false;
+    }
+    if (!draft.patterns.has(item.pattern)) return true;
+    // Repeating a pattern is permitted only inside a complementary, explicitly named focus.
+    const samePattern = draft.chosen.filter(
+      (p) => getExercise(p.exerciseId).pattern === item.pattern,
+    );
+    return draft.template.blocks.some((block) => {
+      const family = focusFamily(item.id, block.key);
+      return (
+        family !== undefined &&
+        samePattern.every((p) => {
+          const other = focusFamily(p.exerciseId, block.key);
+          return other !== undefined && other !== family;
+        })
+      );
+    });
+  };
+  const dose = (draft: Draft, item: Exercise): Prescription => {
+    const p = prescription(item, profile, deload);
+    if (deload) return p;
+    if (draft.template.emphasis === 'light')
+      return {
+        ...p,
+        sets: MAIN_PATTERNS.has(item.pattern) ? 2 : 1,
+        rir: Math.max(p.rir, 3),
+        reduced: true,
+      };
+    if (profile.level !== 'beginner')
+      p.sets = profile.level === 'advanced' && MAIN_PATTERNS.has(item.pattern) ? 3 : 2;
+    return p;
+  };
+  const fitItem = (
     draft: Draft,
-    pattern: Pattern,
+    item: Exercise,
     budget: Volume,
     exactSets?: number,
   ): Prescription | undefined => {
-    if (draft.chosen.length >= maximumExercises || draft.patterns.has(pattern)) return;
-    for (const item of candidatesFor(pattern)) {
-      const p = prescription(item, profile, deload);
-      if (exactSets !== undefined) p.sets = exactSets;
-      const plannedSets = p.sets;
-      while (p.sets > 0) {
-        const projected = { ...budget };
-        addVolume(projected, item, p.sets);
-        if (
-          MUSCLES.every((muscle) => projected[muscle] <= cap) &&
-          draft.minutes + exerciseMinutes(p) <= profile.minutes + 1e-9
-        ) {
-          if (p.sets < plannedSets) p.reduced = true;
-          return p;
-        }
-        if (exactSets !== undefined) break;
-        p.sets -= 1;
+    if (draft.chosen.length >= maximumFor(draft) || !canUse(draft, item)) return;
+    const p = dose(draft, item);
+    if (exactSets !== undefined) p.sets = exactSets;
+    const plannedSets = p.sets;
+    while (p.sets > 0) {
+      const projected = { ...budget };
+      addVolume(projected, item, p.sets);
+      if (
+        MUSCLES.every((m) => projected[m] <= cap) &&
+        draft.minutes + exerciseMinutes(p) <= profile.minutes + 1e-9
+      ) {
+        if (p.sets < plannedSets) p.reduced = true;
+        return p;
       }
+      if (exactSets !== undefined) break;
+      p.sets -= 1;
+    }
+  };
+  const fit = (draft: Draft, pattern: Pattern, budget: Volume, exactSets?: number) => {
+    for (const item of candidatesFor(pattern)) {
+      const p = fitItem(draft, item, budget, exactSets);
+      if (p) return p;
     }
   };
   const assign = (draft: Draft, p: Prescription) => {
@@ -393,37 +537,34 @@ export function generatePlan(
     addVolume(volume, getExercise(p.exerciseId), p.sets);
   };
   const addPattern = (draft: Draft, pattern: Pattern) => {
+    if (draft.patterns.has(pattern)) return;
     const selected = fit(draft, pattern, volume);
     if (selected) {
-      if (selected.sets < prescription(getExercise(selected.exerciseId), profile, deload).sets)
-        draft.clipped = true;
+      if (selected.sets < dose(draft, getExercise(selected.exerciseId)).sets) draft.clipped = true;
       assign(draft, selected);
     } else if (!candidatesFor(pattern).length) {
       warnings.push(
-        `Sin alternativa compatible para el patrón ${patternLabels[pattern]}. No se reemplazó por un ejercicio de otro patrón.`,
+        'Sin alternativa compatible para el patrón ' +
+          patternLabels[pattern] +
+          '. No se reemplazó por un ejercicio de otro patrón.',
       );
     } else draft.clipped = true;
   };
 
   let coreExposureCount = 0;
+  let prioritySets = 0;
   if (readiness !== 'poor') {
-    // Secure the main movements across the whole week before accessories consume their budget.
-    for (const draft of drafts) {
-      draft.template.patterns
-        .filter((pattern) => MAIN_PATTERNS.has(pattern))
-        .forEach((pattern) => addPattern(draft, pattern));
-    }
+    // Reserve balanced foundations for every day before filling any day's accessory list.
+    for (const draft of drafts)
+      draft.template.base.forEach((pattern) => addPattern(draft, pattern));
 
-    // Reserve direct abdominal work after the main movements. Try complete separated pairs first.
     const preferred = (index: number) =>
       Number(/Piernas|Cadena posterior/.test(drafts[index].template.name));
     const gap = (a: number, b: number) =>
       Math.min(Math.abs(schedule[a] - schedule[b]), 7 - Math.abs(schedule[a] - schedule[b]));
     const pairs: number[][] = [];
     for (let a = 0; a < count; a++)
-      for (let b = a + 1; b < count; b++) {
-        if (gap(a, b) >= 2) pairs.push([a, b]);
-      }
+      for (let b = a + 1; b < count; b++) if (gap(a, b) >= 2) pairs.push([a, b]);
     pairs.sort(
       (a, b) =>
         preferred(b[0]) + preferred(b[1]) - preferred(a[0]) - preferred(a[1]) ||
@@ -450,33 +591,199 @@ export function generatePlan(
     const targetCoreExposures = Math.min(count, 2);
     if (coreExposureCount < targetCoreExposures)
       warnings.push(
-        `Abdomen directo: ${coreExposureCount} de ${targetCoreExposures} días previstos. El equipo, las limitaciones o el presupuesto de tiempo/volumen no permiten completar la reserva sin desplazar básicos.`,
+        'Abdomen directo: ' +
+          coreExposureCount +
+          ' de ' +
+          targetCoreExposures +
+          ' días previstos. El equipo, las limitaciones o el presupuesto de tiempo/volumen no permiten completar la reserva sin desplazar básicos.',
       );
 
-    // Accessory variety redistributes the dose into two-set blocks instead of filling a count target.
-    for (const draft of drafts) {
-      const accessoryPatterns = draft.template.patterns.filter(
-        (pattern) => !MAIN_PATTERNS.has(pattern) && pattern !== 'core',
-      );
-      accessoryPatterns.sort(
-        (a, b) =>
-          Number(
-            candidatesFor(b).some((item) =>
-              item.primary.some((muscle) => profile.priorities.includes(muscle)),
-            ),
-          ) -
-          Number(
-            candidatesFor(a).some((item) =>
-              item.primary.some((muscle) => profile.priorities.includes(muscle)),
-            ),
-          ),
-      );
-      accessoryPatterns.forEach((pattern) => addPattern(draft, pattern));
+    // Coverage is global: e.g. back/arm work is reserved before carries consume forearm capacity.
+    for (const muscle of [...new Set([...profile.priorities, ...MUSCLES])]) {
+      if (volume[muscle] > 0) continue;
+      const placements = drafts
+        .flatMap((draft, index) =>
+          available
+            .filter((item) => item.primary.includes(muscle) || item.secondary.includes(muscle))
+            .map((item) => ({
+              draft,
+              item,
+              index,
+              score:
+                Number(
+                  draft.template.blocks.some((b) => focusFamily(item.id, b.key) !== undefined),
+                ) *
+                  100 +
+                Number(item.primary.includes(muscle)) * 20 +
+                Number(
+                  ['cuadriceps', 'femorales', 'gluteos', 'gemelos'].includes(muscle) &&
+                    /Piernas|Cadena posterior/.test(draft.template.name),
+                ) *
+                  30 +
+                Number(draft.template.patterns.includes(item.pattern)) * 10 +
+                candidateScore(item) -
+                draft.minutes / 100,
+            })),
+        )
+        .sort((a, b) => b.score - a.score || a.index - b.index);
+      for (const placement of placements) {
+        const p = fitItem(placement.draft, placement.item, volume);
+        if (!p) continue;
+        assign(placement.draft, p);
+        break;
+      }
     }
+
+    // A preference changes real dose, not only labels. Reserve at most two additional sets,
+    // spread over priority movements, before optional focus variants and carry/wrist work.
+    if (profile.priorities.length && !deload && profile.level !== 'beginner') {
+      const additions = new Map<Prescription, number>();
+      for (let extra = 0; extra < 2; extra++) {
+        const candidates = drafts
+          .flatMap((draft, dayIndex) =>
+            draft.chosen.map((p) => ({
+              draft,
+              p,
+              dayIndex,
+              item: getExercise(p.exerciseId),
+            })),
+          )
+          .filter(
+            (x) =>
+              x.draft.template.emphasis === 'strong' &&
+              !x.p.reduced &&
+              x.item.primary.some((m) => profile.priorities.includes(m)) &&
+              x.p.sets < 4,
+          )
+          .sort(
+            (a, b) =>
+              (additions.get(a.p) ?? 0) - (additions.get(b.p) ?? 0) ||
+              Number(b.draft.template.emphasis === 'strong') -
+                Number(a.draft.template.emphasis === 'strong') ||
+              Math.min(
+                ...a.item.primary.map((m) => {
+                  const i = profile.priorities.indexOf(m);
+                  return i < 0 ? 99 : i;
+                }),
+              ) -
+                Math.min(
+                  ...b.item.primary.map((m) => {
+                    const i = profile.priorities.indexOf(m);
+                    return i < 0 ? 99 : i;
+                  }),
+                ) ||
+              a.dayIndex - b.dayIndex,
+          );
+        let added = false;
+        for (const candidate of candidates) {
+          const projected = { ...volume };
+          addVolume(projected, candidate.item, 1);
+          const more = { ...candidate.p, sets: candidate.p.sets + 1 };
+          const minutes = exerciseMinutes(more) - exerciseMinutes(candidate.p);
+          if (
+            MUSCLES.some((m) => projected[m] > cap) ||
+            candidate.draft.minutes + minutes > profile.minutes + 1e-9
+          )
+            continue;
+          candidate.p.sets += 1;
+          candidate.draft.minutes += minutes;
+          addVolume(volume, candidate.item, 1);
+          additions.set(candidate.p, (additions.get(candidate.p) ?? 0) + 1);
+          prioritySets++;
+          added = true;
+          break;
+        }
+        if (!added) break;
+      }
+      if (prioritySets < 2)
+        warnings.push(
+          'Prioridades musculares: se reservaron ' +
+            prioritySets +
+            ' de 2 series adicionales posibles. El presupuesto de tiempo o volumen impide agregar más sin desplazar la base equilibrada.',
+        );
+    }
+
+    // Three complementary families for protagonists on strong days; fewer on light days.
+    // Different equipment alone never creates another family.
+    for (let round = 0; round < 3; round++)
+      for (const draft of drafts)
+        for (const block of draft.template.blocks) {
+          if (familyIds(draft, block.key).length >= block.target) continue;
+          const definition = describeFocus(block.key);
+          for (const family of definition.families) {
+            if (
+              familyIds(draft, block.key).some((id) => focusFamily(id, block.key) === family.name)
+            )
+              continue;
+            const candidates = family.ids
+              .map((id) => available.find((item) => item.id === id))
+              .filter((item): item is Exercise => !!item)
+              .sort((a, b) => candidateScore(b) - candidateScore(a));
+            let selected: Prescription | undefined;
+            for (const item of candidates) {
+              selected = fitItem(draft, item, volume);
+              if (selected) break;
+            }
+            if (selected) {
+              assign(draft, selected);
+              break;
+            }
+          }
+        }
+
+    // Fill useful support patterns only after weekly coverage, priorities and focus allocation.
+    for (const late of [false, true])
+      for (const draft of drafts) {
+        const patterns = draft.template.patterns.filter(
+          (pattern) =>
+            pattern !== 'core' &&
+            !draft.template.base.includes(pattern) &&
+            (pattern === 'carry' || pattern === 'wrist') === late,
+        );
+        patterns.forEach((pattern) => addPattern(draft, pattern));
+      }
   }
 
   for (let i = 0; i < count; i++) {
     const { template, chosen, minutes, clipped } = drafts[i];
+    const focus = chosen.length
+      ? template.blocks.map((block) => {
+          const definition = describeFocus(block.key);
+          const exerciseIds = familyIds(drafts[i], block.key);
+          const availableFamilies = definition.families.filter((family) =>
+            family.ids.some((id) => available.some((item) => item.id === id)),
+          ).length;
+          let note: string | undefined;
+          if (exerciseIds.length < block.target) {
+            note =
+              availableFamilies < block.target
+                ? 'Hay ' +
+                  availableFamilies +
+                  ' variantes complementarias compatibles con tu equipo, nivel y limitaciones; el tiempo y volumen pueden reducirlas aún más.'
+                : 'El tiempo disponible, el volumen semanal o el límite de ' +
+                  maximumFor(drafts[i]) +
+                  ' ejercicios impide completar el bloque sin desplazar la base equilibrada.';
+            warnings.push(
+              template.name +
+                ' · ' +
+                definition.name +
+                ': ' +
+                exerciseIds.length +
+                '/' +
+                block.target +
+                ' ejercicios de foco. ' +
+                note,
+            );
+          }
+          return {
+            name: definition.name,
+            muscles: [...definition.muscles],
+            targetExercises: block.target,
+            exerciseIds,
+            ...(note ? { note } : {}),
+          };
+        })
+      : [];
     // Abdomen is reserved earlier for budgeting, but performed after the main and accessory work.
     chosen.sort(
       (a, b) =>
@@ -492,6 +799,8 @@ export function generatePlan(
       weekday: schedule[i],
       name: chosen.length ? template.name : 'Recuperación activa',
       kind: chosen.length ? 'strength' : 'recovery',
+      emphasis: chosen.length ? template.emphasis : 'recovery',
+      focus,
       exercises: chosen,
       estimatedMinutes: chosen.length ? Math.ceil(minutes - 1e-9) : Math.min(profile.minutes, 20),
       note: chosen.length
@@ -506,6 +815,8 @@ export function generatePlan(
       weekday: free[i],
       name: 'Recuperación activa',
       kind: 'recovery',
+      emphasis: 'recovery',
+      focus: [],
       exercises: [],
       estimatedMinutes: Math.min(20, profile.minutes),
       note: 'Caminata tranquila, movilidad sin dolor o descanso. No suma series de fuerza.',
@@ -554,7 +865,19 @@ export function generatePlan(
       `Abdomen directo integrado al final en ${coreExposureCount} días, cuando equipo, recuperación y presupuesto lo permiten.`,
       profile.level === 'beginner'
         ? 'Hasta cinco ejercicios en sesiones breves o seis con al menos 60 minutos; primero los movimientos fundamentales.'
-        : 'Patrones principales con tres series y accesorios con dos; hasta ocho ejercicios, sin rellenar la sesión ni superar los límites musculares.',
+        : 'Días fuertes: objetivo de tres variantes complementarias por protagonista, con dosis distribuida y hasta ocho ejercicios. Días livianos: uno o dos ejercicios por foco, menos series, al menos RIR 3 y hasta seis ejercicios. No son categorías de carga absoluta.',
+      profile.level === 'advanced'
+        ? 'Base avanzada: hasta tres series en los movimientos principales fuertes y dos en complementos, dentro del presupuesto. La experiencia no garantiza tolerar más carga.'
+        : profile.level === 'intermediate'
+          ? 'Base intermedia: dos series por variante fuerte; los bloques livianos reducen variedad y series antes de añadir complejidad.'
+          : 'La adaptación inicial prioriza aprendizaje y constancia sobre tres variantes por músculo.',
+      profile.priorities.length
+        ? 'Énfasis personal: ' +
+          profile.priorities.map((m) => MUSCLE_LABELS[m]).join(', ') +
+          '. Se reservaron ' +
+          prioritySets +
+          ' series adicionales dentro del presupuesto; la base equilibrada tiene prioridad. Revisá los avisos de cobertura.'
+        : 'Sin prioridad regional: se reserva una distribución equilibrada antes de los accesorios.',
       productiveIds.size
         ? 'Se favorecen ejercicios ya practicados sin molestias.'
         : 'Primera exposición: aprendé el movimiento y elegí una carga cómoda.',
@@ -573,6 +896,8 @@ const patternLabels: Record<Pattern, string> = {
   'horizontal-pull': 'tirón horizontal',
   'vertical-pull': 'tirón vertical',
   'knee-flexion': 'flexión de rodilla',
+  'knee-extension': 'extensión de rodilla',
+  'chest-adduction': 'aducción de hombro',
   calf: 'gemelos',
   core: 'estabilidad del tronco',
   curl: 'flexión de codo',
@@ -645,6 +970,12 @@ export function recommendProgression(
       action: 'maintain',
       reason:
         'Los métodos tienen esfuerzos y descansos distintos. Elegí una carga cómoda para las metas actuales; no trasladamos ni aumentamos automáticamente pesos entre series tradicionales, escalera y Bilbo.',
+    };
+  if (prescription.reduced || item.prescription.reduced)
+    return {
+      action: 'maintain',
+      reason:
+        'La prescripción actual o la última exposición tiene dosis reducida. Conservá el propósito liviano o de recuperación; no trasladamos aumentos ni cargas de una sesión fuerte.',
     };
   if (exercise.unit === 'seconds' || previousWeight === 0)
     return {

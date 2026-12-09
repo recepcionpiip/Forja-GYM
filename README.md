@@ -2,7 +2,11 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.2.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.3.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Rutinas distingue adaptación, días fuertes, livianos y recuperación. Los días fuertes de usuarios con experiencia buscan tres variantes complementarias para los grupos protagonistas, cuando caben en tiempo, equipo y presupuesto semanal. Se muestran los recortes y las series directas/indirectas de todos los músculos. Perfil permite elegir trabajo equilibrado o prioridad piernas/glúteos, además de preferencias individuales. El sexo no asigna dificultad ni cargas.
+
+Después de editar el perfil o actualizar la app, entrá en **Rutinas → Revisar y generar versión** para adoptar la nueva distribución. Si hay cambios de perfil pendientes, también aparece **Actualizar rutina con mi perfil**. La aplicación conserva el programa anterior y las sesiones; no modifica un entrenamiento en curso ni recalcula tus registros.
 
 **Publicada:** [Abrir FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). El despliegue HTTPS y la comprobación PWA sobre la dirección pública finalizaron correctamente el 2026-12-09. La instalación y prueba en iPhone/Android físicos siguen pendientes.
 

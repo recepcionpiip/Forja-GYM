@@ -1,6 +1,6 @@
 # FORJA GYM — especificación funcional
 
-Versión objetivo: 0.1.0, 2026-12-09. Estado: implementación inicial. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
+Versión objetivo: 0.3.0, 2026-12-09. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
 
 ## M1. Perfil y privacidad
 
@@ -55,6 +55,22 @@ Requisitos definidos antes de implementar (2026-12-09): integrar abdomen al fina
 Criterios de aceptación: tests de abdomen y variedad por nivel/tiempo/equipo; topes 10/16/20 intactos; elegibilidad, sustituciones y recuperación; escalera con cinco metas y descansos correctos; Bilbo con primera serie diferenciada; cero aumentos cruzados; ida y vuelta IndexedDB/JSON y respaldos antiguos; recorrido móvil de selección, registro, pausa, recarga y cronómetro. Verificación del build PWA y publicación de la versión comprobada.
 
 DEP-02: permitir publicar sin depender de una sesión del navegador. Un commit en `main` cuyo mensaje comience con `publish:` solicita despliegue sólo después de CI exitoso. Se conserva ejecución manual. Aceptación: rechazar eventos de PR, forks, otras ramas o verificaciones fallidas; checkout del SHA exacto aprobado; commits ordinarios o documentales no publican automáticamente.
+
+## Ampliación 0.3 — foco muscular, días livianos y perfil vigente
+
+Requisitos definidos antes de implementar (2026-12-09), ampliados con las preferencias expresadas por el usuario:
+
+- BAL-01: revisar los 14 grupos musculares sobre la semana completa y reservar accesorios prioritarios/de cobertura antes de transportes, encogimientos y muñecas no prioritarios. Impedir que esos accesorios tempranos eliminen innecesariamente el trabajo directo de bíceps previsto después.
+- FOC-01: para intermedios/avanzados, los días fuertes buscan tres ejercicios distintos y complementarios de cada grupo protagonista, dentro del presupuesto. No exigir tres para cada músculo secundario ni para todos los grupos en una única sesión. Mantener máximo ocho ejercicios, topes 10/16/20 y tiempo disponible. Mostrar cobertura real y motivos de recorte; nunca inventar equipo ni forzar una variante incompatible.
+- FOC-02: permitir repetir un patrón únicamente para variantes complementarias de un bloque protagonista; nunca repetir el mismo ejercicio dentro de un día. Repartir series entre variantes en vez de sumar tres ejercicios de muchas series indiscriminadamente. Las tres variantes son una preferencia de organización, no un mínimo científico universal.
+- FOC-03: distinguir días fuertes, livianos, adaptación y recuperación. Los livianos reducen series y aumentan RIR; la recuperación no se convierte en entrenamiento fuerte. Principiantes mantienen una rutina simple de técnica, intermedios usan una dosis inicial moderada y avanzados pueden tener mayor dosis sólo dentro de sus límites y recuperación. Ningún nivel asigna kilos ni exige fallo.
+- FOC-04: preferencias explícitas de todo el cuerpo o prioridad piernas/glúteos, además de selección muscular individual. Los presets usan el campo existente de prioridades; deben modificar el reparto real sin excluir sistemáticamente el tren superior. Sexo, nombre y peso corporal por sí solos no modifican dificultad, ejercicios ni cargas. No se considera "profesional" una evaluación deportiva acreditada.
+- BAL-03: Rutinas muestra el desglose semanal de todos los músculos: series directas, aporte indirecto ponderado y total estimado, incluyendo ceros. No confundir estimación con estímulo fisiológico exacto ni con masa muscular.
+- BAL-04: si el perfil guardado difiere de la copia usada por el plan activo, mostrar aviso persistente junto a la estructura y botón para generar una versión. Mostrar nivel, días y minutos de ese plan. Guardar perfil no reescribe el programa; regenerar conserva el anterior y elimina el aviso.
+- DATA-03: metadatos opcionales de esfuerzo/foco del día compatibles con respaldos anteriores. Validar valores, estructura y coherencia antes de reemplazar los datos. Los programas existentes no se transforman silenciosamente.
+- SET-03: al agregar una serie, admitir las dosis normales de dos series de usuarios experimentados y conservar los bloqueos de reducción/recuperación. Reservar también la duración de todo el borrador, incluidos métodos especiales y calentamiento, para no superar los minutos del perfil. Aceptación: una dosis normal de dos admite ampliación con presupuesto; una marcada reducida no; una adición que exceda duración se bloquea sin modificar datos.
+
+Aceptación: matriz de niveles, días, objetivos, minutos, equipo y limitaciones; tres variantes en protagonistas de días fuertes cuando existe presupuesto/equipo, menos dosis en livianos/descarga; ningún duplicado de ejercicio; topes e indirectas intactos; prioridades de piernas reflejadas; misma generación al cambiar sólo sexo; pruebas de persistencia de metadatos y respaldos antiguos; flujo móvil de editar preferencias, aviso persistente, regenerar e historial conservado. Nuevas rutinas verificadas en iPhone/Android emulados y offline antes de publicar.
 
 ## Límites y siguientes entregas
 

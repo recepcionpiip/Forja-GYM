@@ -1,5 +1,6 @@
 import { calculateSessionVolume, VOLUME_CAPS } from './engine';
 import { getExercise } from './exercises';
+import { methodMinutes } from './methods';
 import { MUSCLES, MUSCLE_LABELS, type Profile, type Session, type Volume } from './types';
 
 const HOUR = 60 * 60 * 1000;
@@ -44,7 +45,9 @@ export function checkAdditionalSet(
       'Registraste molestias. No agregues trabajo; detené el ejercicio doloroso y revisá cómo te sentís.',
     );
 
-  const baseline = profile.level === 'beginner' ? 2 : 3;
+  // Two sets are a normal dose for intermediate focus work and advanced accessories.
+  // Explicit reduction metadata, recovery effort and one-set prescriptions remain protected.
+  const baseline = 2;
   if (
     candidate.prescription.reduced ||
     candidate.prescription.sets < baseline ||
@@ -104,6 +107,21 @@ export function checkAdditionalSet(
   if (over.length)
     return deny(
       `La serie superaría el presupuesto de ${cap} series equivalentes en siete días para ${over.map((muscle) => MUSCLE_LABELS[muscle]).join(', ')}. También reservamos el trabajo pendiente de esta sesión.`,
+    );
+  const estimatedMinutes =
+    5 +
+    session.exercises.reduce(
+      (minutes, entry, index) =>
+        minutes +
+        methodMinutes({
+          ...entry.prescription,
+          sets: entry.sets.length + (index === exerciseIndex ? 1 : 0),
+        }),
+      0,
+    );
+  if (estimatedMinutes > profile.minutes + 1e-9)
+    return deny(
+      `La serie superaría los ${profile.minutes} minutos disponibles. La estimación incluye calentamiento, descansos y todos los ejercicios del borrador.`,
     );
   return {
     allowed: true,

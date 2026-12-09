@@ -1,4 +1,17 @@
-# Tareas y estado — FORJA GYM 0.2.0
+# Tareas y estado — FORJA GYM 0.3.0
+
+## Ampliación 0.3.0 — 2026-12-09
+
+Implementados los requisitos FOC-01/04, BAL-01/03/04, DATA-03 y SET-03 definidos antes de sus cambios: reparto semanal, tres variantes de grupos protagonistas en días fuertes, reducción liviana, niveles diferenciados, prioridades explícitas y ninguna asignación por sexo. Catálogo de 61 ejercicios. Publicación y verificación HTTPS de esta versión pendientes en este punto del historial.
+
+- `pnpm test`: **227/227** unitarias aprobadas: motor 52, familias complementarias 2, métodos 63, preparación 24, series adicionales 20, métricas 18 y repositorio 48.
+- `pnpm build`: TypeScript y PWA de producción correctos. `pnpm test:e2e`: **27/27** flujos locales aprobados en WebKit/iPhone, Chromium/iPhone y Chromium/Android. Incluyen edición de prioridades/perfil, aviso tras recarga, actualización explícita, historial y desglose semanal. CI repetirá la suite sobre el SHA exacto antes de publicar.
+- Pruebas de respaldos de 378 combinaciones de nivel, días, minutos, equipo y preparación: preservan énfasis/focos; planes anteriores siguen admitidos. Se rechazan variantes redundantes presentadas como cobertura completa.
+- Intermedio, cinco días automáticos, equipo completo y 60 minutos: bloques fuertes de pecho/tríceps, espalda/bíceps y cuádriceps/femorales cumplen 3/3 variantes; días fuertes 49/49/49 min y livianos 34/31. Bíceps: 7 series directas + 4 indirectas ponderadas. Los 14 grupos tienen aporte estimado, sin afirmar trabajo directo lumbar donde sólo hay indirecto.
+- En ese perfil, prioridad piernas/glúteos suma una serie directa de cuádriceps y una de femorales; glúteos aumenta por la contribución de ambos movimientos. Conserva torso y abdomen, tiempo ≤60 y topes semanales. También verificados avanzado por grupos, PPL de seis días, equipo limitado y limitaciones.
+- Revisión independiente completada. Corregidos focos redundantes al importar, bloqueo incorrecto de dosis normales de dos series y control de duración al agregar una serie, incluyendo descansos de métodos especiales.
+
+Límite explícito: tres variantes se aplica a protagonistas de días fuertes cuando existe biblioteca compatible y presupuesto. No obliga tres ejercicios de cada músculo secundario, no modifica planes antiguos y no sustituye revisión profesional. Grupos con pocas familias disponibles muestran cobertura parcial. Instalar/probar en teléfonos físicos sigue siendo necesario.
 
 ## Ampliación 0.2.0 — 2026-12-09
 

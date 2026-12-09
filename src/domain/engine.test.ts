@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { exercises, getExercise } from './exercises';
 import {
   calculatePlanVolume,
+  calculatePlanVolumeBreakdown,
   calculateSessionVolume,
   cardioAdvice,
   compatible,
@@ -12,7 +13,36 @@ import {
   recommendProgression,
   VOLUME_CAPS,
 } from './engine';
-import { EQUIPMENT, GOALS, MUSCLES, type Profile, type Prescription, type Session } from './types';
+import { focusFamily, lookupFocus } from './focus';
+import { emptyData, validateData } from '../data/repository';
+import {
+  EQUIPMENT,
+  GOALS,
+  MUSCLES,
+  type Profile,
+  type Prescription,
+  type Session,
+  type PlanDay,
+} from './types';
+
+function expectNonRedundant(day: PlanDay) {
+  const patterns = [...new Set(day.exercises.map((p) => getExercise(p.exerciseId).pattern))];
+  for (const pattern of patterns) {
+    const ids = day.exercises
+      .filter((p) => getExercise(p.exerciseId).pattern === pattern)
+      .map((p) => p.exerciseId);
+    if (ids.length === 1) continue;
+    expect(
+      day.focus?.some((block) => {
+        const definition = lookupFocus(block.muscles);
+        if (!definition || !ids.every((id) => block.exerciseIds.includes(id))) return false;
+        const families = ids.map((id) => focusFamily(id, definition.key));
+        return families.every(Boolean) && new Set(families).size === ids.length;
+      }),
+      'Patrón repetido sin variantes complementarias de un foco: ' + pattern,
+    ).toBe(true);
+  }
+}
 
 const profile = (overrides: Partial<Profile> = {}): Profile => ({
   id: 'profile',
@@ -204,9 +234,7 @@ describe('Generación explicable y restricciones', () => {
               expect(new Set(day.exercises.map((e) => e.exerciseId)).size).toBe(
                 day.exercises.length,
               );
-              expect(
-                new Set(day.exercises.map((e) => getExercise(e.exerciseId).pattern)).size,
-              ).toBe(day.exercises.length);
+              expectNonRedundant(day);
             }
           }
   });
@@ -270,15 +298,13 @@ describe('Variedad y abdomen integrado', () => {
     }
   });
 
-  it('distribuye dosis en 6–8 ejercicios con equipo completo, nivel intermedio y cuatro días de 75 minutos', () => {
+  it('distribuye variantes fuertes y menos ejercicios livianos con equipo completo y cuatro días de 75 minutos', () => {
     const generated = generatePlan(profile({ level: 'intermediate', days: 4, minutes: 75 }));
     for (const day of generated.days) {
-      expect(day.exercises.length).toBeGreaterThanOrEqual(6);
-      expect(day.exercises.length).toBeLessThanOrEqual(8);
+      expect(day.exercises.length).toBeGreaterThanOrEqual(day.emphasis === 'strong' ? 6 : 3);
+      expect(day.exercises.length).toBeLessThanOrEqual(day.emphasis === 'strong' ? 8 : 6);
       expect(day.estimatedMinutes).toBeLessThanOrEqual(75);
-      expect(new Set(day.exercises.map((p) => getExercise(p.exerciseId).pattern)).size).toBe(
-        day.exercises.length,
-      );
+      expectNonRedundant(day);
       for (const p of day.exercises.filter((p) =>
         ['curl', 'extension', 'lateral', 'calf', 'core', 'carry'].includes(
           getExercise(p.exerciseId).pattern,
@@ -287,7 +313,12 @@ describe('Variedad y abdomen integrado', () => {
         expect(p.sets).toBeLessThanOrEqual(2);
       }
     }
-    expect(generated.days.flatMap((day) => day.exercises).some((p) => p.sets === 3)).toBe(true);
+    expect(generated.days.flatMap((day) => day.exercises).every((p) => p.sets <= 2)).toBe(true);
+    expect(
+      generated.days
+        .filter((day) => day.emphasis === 'light')
+        .every((day) => day.exercises.every((p) => p.reduced && p.rir >= 3)),
+    ).toBe(true);
   });
 
   it('principiantes mantienen pocas series y como máximo seis ejercicios cuando hay tiempo', () => {
@@ -371,6 +402,273 @@ describe('Variedad y abdomen integrado', () => {
   });
 });
 
+describe('Bloques de foco y equilibrio semanal', () => {
+  const cases: Partial<Profile>[] = [
+    { level: 'intermediate', days: 4 },
+    { level: 'intermediate', days: 5 },
+    { level: 'intermediate', days: 6 },
+    { level: 'advanced', days: 4 },
+    { level: 'advanced', days: 5 },
+    { level: 'advanced', days: 6 },
+    { level: 'advanced', days: 5, preferredSplit: 'body-part' },
+  ];
+
+  it('completa tres familias por protagonista fuerte con equipo completo y 60 minutos', () => {
+    for (const config of cases) {
+      const generated = generatePlan(profile({ ...config, minutes: 60 }));
+      for (const day of generated.days.filter((d) => d.emphasis === 'strong')) {
+        expect(day.focus?.length).toBeGreaterThan(0);
+        for (const block of day.focus ?? []) {
+          expect(block.targetExercises).toBe(3);
+          expect(
+            block.exerciseIds,
+            JSON.stringify(config) + ' / ' + day.name + ' / ' + block.name,
+          ).toHaveLength(3);
+          const definition = lookupFocus(block.muscles)!;
+          expect(new Set(block.exerciseIds.map((id) => focusFamily(id, definition.key))).size).toBe(
+            3,
+          );
+          expect(block.note).toBeUndefined();
+        }
+        expect(day.exercises.length).toBeLessThanOrEqual(8);
+        expect(day.estimatedMinutes).toBeLessThanOrEqual(60);
+        expectNonRedundant(day);
+      }
+    }
+  });
+
+  it('separa días fuertes/livianos y conserva recuperación adicional', () => {
+    expect(
+      generatePlan(profile({ level: 'intermediate', days: 5, minutes: 60 })).days.map(
+        (d) => d.emphasis,
+      ),
+    ).toEqual(['strong', 'strong', 'strong', 'light', 'light']);
+    for (const level of ['intermediate', 'advanced'] as const) {
+      const six = generatePlan(profile({ level, days: 6, minutes: 60 }));
+      expect(six.split).toBe('Push / Pull / Legs');
+      expect(six.days.map((d) => d.emphasis)).toEqual([
+        'strong',
+        'strong',
+        'strong',
+        'light',
+        'light',
+        'light',
+      ]);
+      const seven = generatePlan(profile({ level, days: 7, minutes: 60 }));
+      expect(seven.days.filter((d) => d.emphasis === 'recovery')).toHaveLength(1);
+      expect(seven.days.filter((d) => d.emphasis === 'recovery')[0].exercises).toHaveLength(0);
+    }
+  });
+
+  it('los bloques livianos tienen menos variantes y series; no añaden carga por llamarse fuertes', () => {
+    const plan = generatePlan(profile({ level: 'advanced', days: 6, minutes: 60 }));
+    for (let index = 0; index < 3; index++) {
+      const strong = plan.days[index],
+        light = plan.days[index + 3];
+      expect(light.exercises.length).toBeLessThan(strong.exercises.length);
+      expect(light.exercises.reduce((n, p) => n + p.sets, 0)).toBeLessThan(
+        strong.exercises.reduce((n, p) => n + p.sets, 0),
+      );
+      expect(light.exercises.every((p) => p.reduced && p.rir >= 3)).toBe(true);
+      expect(
+        light.focus?.every(
+          (f) => f.targetExercises < 3 && f.exerciseIds.length <= f.targetExercises,
+        ),
+      ).toBe(true);
+      expect(light.exercises.every((p) => !('weight' in p))).toBe(true);
+    }
+  });
+
+  it('mantiene la adaptación simple y aumenta la dosis fuerte sólo por experiencia', () => {
+    const beginner = generatePlan(profile({ days: 6, minutes: 60 }));
+    expect(beginner.days.filter((d) => d.emphasis === 'adaptation')).toHaveLength(3);
+    expect(
+      beginner.days.every(
+        (d) => !d.focus?.length && d.exercises.length <= 6 && d.exercises.every((p) => p.sets <= 2),
+      ),
+    ).toBe(true);
+    const intermediate = generatePlan(profile({ level: 'intermediate', days: 5, minutes: 60 }));
+    const advanced = generatePlan(profile({ level: 'advanced', days: 5, minutes: 60 }));
+    expect(
+      intermediate.days
+        .filter((d) => d.emphasis === 'strong')
+        .flatMap((d) => d.exercises)
+        .every((p) => p.sets <= 2),
+    ).toBe(true);
+    expect(
+      advanced.days
+        .filter((d) => d.emphasis === 'strong')
+        .flatMap((d) => d.exercises)
+        .some((p) => p.sets === 3),
+    ).toBe(true);
+  });
+
+  it('reserva bíceps antes de consumir antebrazos con carries o muñeca', () => {
+    for (const config of cases) {
+      const plan = generatePlan(profile({ ...config, minutes: 60 }));
+      const volume = calculatePlanVolumeBreakdown(plan);
+      if (config.days !== 4) {
+        const pull = plan.days.find((d) =>
+          d.focus?.some((f) => f.name === 'Bíceps' && f.targetExercises === 3),
+        )!;
+        expect(pull.focus!.find((f) => f.name === 'Bíceps')!.exerciseIds).toHaveLength(3);
+        expect(volume.biceps.direct).toBeGreaterThanOrEqual(6);
+      } else expect(volume.biceps.direct).toBeGreaterThan(0);
+      expect(volume.antebrazos.total).toBeLessThanOrEqual(VOLUME_CAPS[plan.profileSnapshot.level]);
+    }
+  });
+
+  it('audita los 14 músculos y separa series directas de indirectas ponderadas', () => {
+    for (const config of cases) {
+      const plan = generatePlan(profile({ ...config, minutes: 60 }));
+      const breakdown = calculatePlanVolumeBreakdown(plan);
+      const total = calculatePlanVolume(plan);
+      expect(Object.keys(breakdown)).toHaveLength(14);
+      for (const muscle of MUSCLES) {
+        expect(breakdown[muscle].total, JSON.stringify(config) + ':' + muscle).toBeGreaterThan(0);
+        expect(breakdown[muscle].total).toBe(total[muscle]);
+        expect(breakdown[muscle].direct + breakdown[muscle].indirect).toBe(total[muscle]);
+        expect(total[muscle]).toBeLessThanOrEqual(VOLUME_CAPS[plan.profileSnapshot.level]);
+      }
+      // Lumbar stabilization may be indirect; the interface must not invent direct work.
+      expect(breakdown.lumbar.direct).toBe(0);
+      expect(breakdown.lumbar.indirect).toBeGreaterThan(0);
+    }
+  });
+
+  it('el énfasis de piernas cambia dosis real sin perder torso, focos fuertes ni abdomen', () => {
+    for (const config of cases.filter((c) => c.days !== 4)) {
+      const balanced = generatePlan(profile({ ...config, minutes: 60 }));
+      const legs = generatePlan(
+        profile({
+          ...config,
+          minutes: 60,
+          priorities: ['cuadriceps', 'femorales', 'gluteos', 'gemelos'],
+        }),
+      );
+      const original = calculatePlanVolumeBreakdown(balanced),
+        prioritized = calculatePlanVolumeBreakdown(legs);
+      expect(prioritized.cuadriceps.direct + prioritized.femorales.direct).toBeGreaterThanOrEqual(
+        original.cuadriceps.direct + original.femorales.direct + 2,
+      );
+      expect(prioritized.pecho.direct).toBe(original.pecho.direct);
+      expect(prioritized.biceps.direct).toBe(original.biceps.direct);
+      expect(prioritized.abdominales.direct).toBe(4);
+      for (const day of legs.days.filter((d) => d.emphasis === 'strong'))
+        for (const block of day.focus ?? []) expect(block.exerciseIds).toHaveLength(3);
+      for (const day of legs.days.filter((d) => d.emphasis === 'light'))
+        expect(day.exercises.every((p) => p.reduced && p.rir >= 3 && p.sets <= 2)).toBe(true);
+      expect(legs.days.every((d) => d.estimatedMinutes <= 60 && d.exercises.length <= 8)).toBe(
+        true,
+      );
+    }
+  });
+
+  it('no cambia clasificación ni distribución de foco según sexo', () => {
+    const summary = (sex: string) =>
+      generatePlan(profile({ level: 'intermediate', days: 5, minutes: 60, sex })).days.map((d) => ({
+        emphasis: d.emphasis,
+        focus: d.focus,
+        exercises: d.exercises,
+      }));
+    expect(summary('female')).toEqual(summary('male'));
+    expect(summary('female')).toEqual(summary(''));
+  });
+
+  it('no cuenta cambios de equipo redundantes como tres variantes', () => {
+    const plan = generatePlan(profile({ level: 'intermediate', days: 5, minutes: 60 }));
+    const biceps = plan.days.flatMap((d) => d.focus ?? []).find((f) => f.name === 'Bíceps')!;
+    expect(biceps.exerciseIds).toContain('hammer-curl');
+    expect(biceps.exerciseIds).toContain('machine-preacher-curl');
+    expect(
+      biceps.exerciseIds.filter((id) => ['cable-curl', 'dumbbell-curl', 'band-curl'].includes(id)),
+    ).toHaveLength(1);
+    const chest = plan.days[0].focus!.find((f) => f.name === 'Pecho')!;
+    expect(chest.exerciseIds).toContain('pec-deck');
+    expect(chest.exerciseIds).toContain('pushup');
+    expect(chest.exerciseIds).not.toContain('wall-pushup');
+  });
+
+  it('femorales usa bisagra, curl sentado y acostado, sin agregar un cuarto curl genérico', () => {
+    const day = generatePlan(profile({ level: 'intermediate', days: 5, minutes: 60 })).days[2];
+    const hamstrings = day.focus!.find((f) => f.name === 'Femorales')!;
+    expect(hamstrings.exerciseIds).toContain('lying-leg-curl');
+    expect(hamstrings.exerciseIds).toContain('seated-leg-curl');
+    expect(day.exercises.map((p) => p.exerciseId)).not.toContain('leg-curl');
+    expect(hamstrings.exerciseIds.some((id) => getExercise(id).pattern === 'hinge')).toBe(true);
+  });
+
+  it('explica cuándo el equipo o los límites hacen imposible tres variantes', () => {
+    const plan = generatePlan(
+      profile({ level: 'intermediate', days: 5, minutes: 30, equipment: ['dumbbells'] }),
+    );
+    const missing = plan.days
+      .flatMap((d) => d.focus ?? [])
+      .filter((f) => f.exerciseIds.length < f.targetExercises);
+    expect(missing.length).toBeGreaterThan(0);
+    expect(missing.every((f) => !!f.note)).toBe(true);
+    expect(plan.warnings.some((w) => w.includes('ejercicios de foco'))).toBe(true);
+    for (const day of plan.days) {
+      expect(day.estimatedMinutes).toBeLessThanOrEqual(30);
+      expect(
+        day.exercises.every((p) => compatible(getExercise(p.exerciseId), plan.profileSnapshot)),
+      ).toBe(true);
+      expectNonRedundant(day);
+    }
+  });
+
+  it('no exige tres variantes para secundarios ni promete tres para un catálogo que no las tiene', () => {
+    const standard = generatePlan(profile({ level: 'intermediate', days: 5, minutes: 60 }));
+    expect(standard.days[0].focus?.map((f) => f.name)).toEqual(['Pecho', 'Tríceps']);
+    const calf = generatePlan(
+      profile({ level: 'intermediate', days: 3, minutes: 75, priorities: ['gemelos'] }),
+    );
+    const block = calf.days.find((d) => d.emphasis === 'strong')!.focus![0];
+    expect(block.name).toBe('Gemelos');
+    expect(block.exerciseIds).toHaveLength(1);
+    expect(block.note).toContain('1 variantes');
+  });
+
+  it('la descarga reduce cantidad, RIR y series sin mantener objetivos fuertes de tres', () => {
+    const plan = generatePlan(profile({ level: 'advanced', days: 6, minutes: 75 }), [], 'tired');
+    for (const day of plan.days) {
+      expect(day.emphasis).toBe('light');
+      expect(day.exercises.length).toBeLessThanOrEqual(5);
+      expect(day.exercises.every((p) => p.reduced && p.rir >= 4 && p.sets === 1)).toBe(true);
+      expect(day.focus?.every((f) => f.targetExercises < 3)).toBe(true);
+    }
+  });
+
+  it('las nuevas aislaciones usan rangos generales también con objetivo fuerza', () => {
+    const plan = generatePlan(
+      profile({ level: 'advanced', days: 5, minutes: 90, goal: 'strength' }),
+    );
+    for (const p of plan.days
+      .flatMap((d) => d.exercises)
+      .filter((p) => ['pec-deck', 'leg-extension'].includes(p.exerciseId))) {
+      expect(p.repsMin).toBe(8);
+      expect(p.repsMax).toBe(12);
+    }
+    expect(plan.days.flatMap((d) => d.exercises).some((p) => p.exerciseId === 'pec-deck')).toBe(
+      true,
+    );
+    expect(
+      plan.days.flatMap((d) => d.exercises).some((p) => p.exerciseId === 'leg-extension'),
+    ).toBe(true);
+  });
+
+  it('los planes nuevos atraviesan el validador real de respaldos y metadatos', () => {
+    for (const config of cases)
+      for (const minutes of [15, 30, 60]) {
+        const p = profile({ ...config, minutes });
+        const plan = generatePlan(p);
+        expect(() =>
+          validateData({ ...emptyData(), profile: p, plans: [plan], activePlanId: plan.id }),
+        ).not.toThrow();
+      }
+  });
+});
+
 describe('Volumen y sustitución', () => {
   it('cuenta sólo series completadas y pondera músculos secundarios una vez', () => {
     const s = session('1');
@@ -407,6 +705,26 @@ describe('Volumen y sustitución', () => {
 });
 
 describe('Doble progresión y revisión', () => {
+  it('no traslada ni aumenta cargas en prescripciones livianas o tras dosis reducidas', () => {
+    const history = [session('1'), session('2')];
+    const light = recommendProgression(
+      'dumbbell-bench',
+      { ...prescription, reduced: true },
+      history,
+    );
+    expect(light.action).toBe('maintain');
+    expect(light.suggestedWeight).toBeUndefined();
+    history.forEach((s) => {
+      s.exercises[0].prescription.reduced = true;
+    });
+    const afterReduced = recommendProgression('dumbbell-bench', prescription, history);
+    expect(afterReduced.action).toBe('maintain');
+    expect(afterReduced.suggestedWeight).toBeUndefined();
+    history[1].exercises[0].sets[0].pain = true;
+    expect(
+      recommendProgression('dumbbell-bench', { ...prescription, reduced: true }, history).action,
+    ).toBe('reduce');
+  });
   it('no inventa cargas iniciales ni progresa con una sola exposición', () => {
     expect(recommendProgression('dumbbell-bench', prescription, []).action).toBe('learn');
     expect(

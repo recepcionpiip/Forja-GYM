@@ -31,7 +31,7 @@ try {
     .getByRole('navigation')
     .getByRole('button', { name: 'Ejercicios', exact: true })
     .click();
-  await expect(page.locator('.exercise-card')).toHaveCount(55);
+  await expect(page.locator('.exercise-card')).toHaveCount(61);
   await context.setOffline(false);
   if (process.env.FORJA_EXPECT_VERSION) {
     await page.getByRole('navigation').getByRole('button', { name: 'Perfil', exact: true }).click();

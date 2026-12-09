@@ -78,6 +78,8 @@ export type Pattern =
   | 'horizontal-pull'
   | 'vertical-pull'
   | 'knee-flexion'
+  | 'knee-extension'
+  | 'chest-adduction'
   | 'calf'
   | 'core'
   | 'curl'
@@ -148,6 +150,14 @@ export interface PlanDay {
   exercises: Prescription[];
   estimatedMinutes: number;
   note: string;
+  emphasis?: 'adaptation' | 'strong' | 'light' | 'recovery';
+  focus?: {
+    name: string;
+    muscles: Muscle[];
+    targetExercises: number;
+    exerciseIds: string[];
+    note?: string;
+  }[];
 }
 export interface Plan {
   id: string;

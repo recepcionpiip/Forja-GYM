@@ -7,7 +7,9 @@ React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-fir
 - `src/domain/types.ts`: contratos serializables versionados.
 - `src/domain/methods.ts`: catálogo de métodos, metas/descansos por tramo, elegibilidad y transformación inmutable de una sesión. Comparte los topes de volumen del motor y conserva la prescripción original. Métodos especiales sólo por elección explícita; versión de protocolo independiente del esquema de almacenamiento.
 - `src/domain/exercises.ts`: biblioteca original y metadatos.
+- `src/domain/focus.ts`: grupos protagonistas y familias complementarias, compartidos entre generación y validación de respaldos para impedir coberturas falsas.
 - `src/domain/engine.ts`: generación, restricciones, volumen y progresión explicables.
+- La generación 0.3 reserva el trabajo sobre toda la semana y produce metadatos de énfasis/foco para la UI. El desglose directo/indirecto se calcula en el dominio; la interfaz no inventa cuotas ni decide cargas. Las preferencias de piernas/todo el cuerpo reutilizan el contrato de prioridades.
 - `src/domain/session.ts` y `set-budget.ts`: preparación con historial reciente y control de series adicionales, sin deshacer recortes de recuperación.
 - `src/domain/metrics.ts`: fechas locales, duración y métricas sin confundir repeticiones con segundos.
 - `src/data/repository.ts`: IndexedDB, validación y respaldos atómicos. No almacenar información clínica en logs.

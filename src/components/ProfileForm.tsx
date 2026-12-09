@@ -27,6 +27,7 @@ const LIMITATIONS: { id: Limitation; label: string }[] = [
   { id: 'wrist', label: 'Muñecas' },
   { id: 'hip', label: 'Caderas' },
 ];
+const LOWER_BODY_PRIORITY: Muscle[] = ['cuadriceps', 'femorales', 'gluteos', 'gemelos'];
 const toggle = <T,>(values: T[], item: T): T[] =>
   values.includes(item) ? values.filter((value) => value !== item) : [...values, item];
 
@@ -324,6 +325,31 @@ export default function ProfileForm({ initial, onSave, onCancel }: Props) {
           <legend>
             Músculos que querés priorizar <span className="muted">Opcional</span>
           </legend>
+          <div className="priority-presets" role="group" aria-label="Prioridades rápidas">
+            <button
+              type="button"
+              className={`chip ${priorities.length === 0 ? 'active' : ''}`}
+              aria-pressed={priorities.length === 0}
+              onClick={() => setPriorities([])}
+            >
+              Todo el cuerpo
+            </button>
+            <button
+              type="button"
+              className={`chip ${priorities.length === LOWER_BODY_PRIORITY.length && LOWER_BODY_PRIORITY.every((item) => priorities.includes(item)) ? 'active' : ''}`}
+              aria-pressed={
+                priorities.length === LOWER_BODY_PRIORITY.length &&
+                LOWER_BODY_PRIORITY.every((item) => priorities.includes(item))
+              }
+              onClick={() => setPriorities([...LOWER_BODY_PRIORITY])}
+            >
+              Piernas y glúteos
+            </button>
+          </div>
+          <p className="fine-print">
+            Estas opciones reemplazan la selección de músculos. Podés ajustarla debajo y usar el
+            botón de guardar para aplicar la preferencia a tu perfil.
+          </p>
           <div className="chip-group">
             {MUSCLES.map((item) => (
               <button

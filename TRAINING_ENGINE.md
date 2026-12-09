@@ -1,6 +1,6 @@
 # Motor de entrenamiento — FORJA GYM
 
-Versión de reglas: 0.2. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
+Versión de reglas: 0.3. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
 
 ## Propósito y límites
 
@@ -92,6 +92,26 @@ Ejemplos propios de contabilidad: tres series de press de banca suman tres al pe
 Topes de generación por semana y músculo: **10** en principiante, **16** en intermedio y **20** en avanzado. Son barandas de producto, no recomendaciones para alcanzar esos números ni límites biológicos. Se puede progresar con menos. Las prioridades y días adicionales no anulan los topes. Los cambios manuales deben volver a calcular volumen y avisar si exceden el límite.
 
 Mostrar por separado el volumen planificado del programa y el volumen realizado durante el período seleccionado. El volumen de carga `Σ kg × repeticiones` es una métrica externa dependiente del ejercicio: no comparar indiscriminadamente máquinas, variantes o ejercicio corporal con kilos cero.
+
+## Ampliación 0.3: presupuesto de accesorios y foco muscular
+
+Requisito BAL-01 definido antes de implementar: después de básicos y reserva abdominal, reunir el trabajo de todas las sesiones. Reservar cobertura y prioridades antes de completar variantes y accesorios menores. Así el consumo de antebrazos de un día temprano no elimina innecesariamente bíceps de un día posterior. Una prioridad explícita de antebrazos o trapecios sí puede dar preferencia a esos accesorios, siempre dentro del presupuesto.
+
+Los requisitos FOC-01/04 de SPEC amplían esta corrección: para usuarios con experiencia, buscar tres variantes complementarias de los grupos protagonistas en días fuertes. Esta excepción reemplaza la prohibición absoluta de repetir patrones de GEN-13; sigue prohibido repetir un ejercicio o rellenar con variantes redundantes sólo para alcanzar una cifra. Comprobar semana completa, equipo, tiempo y recuperación. Días livianos reducen dosis; principiantes conservan adaptación simple. Las prioridades son preferencias explícitas, nunca inferidas del sexo. El orden de reserva decide qué cabe; abdomen se realiza al final.
+
+Aceptación: intermedio, cinco días automáticos y equipo completo no pierde bíceps por priorizar transportes o muñecas. Matriz de cinco/seis días y niveles intermedio/avanzado, incluyendo división por grupos, respeta todos los topes. Prioridades operan sobre toda la semana; descarga mantiene dosis reducida. El desglose mostrado suma directas + aporte indirecto ponderado = total; no equivale a medir crecimiento muscular. Las tres variantes son una preferencia de producto solicitada, no una exigencia derivada de ACSM ni garantía de mayor hipertrofia.
+
+Contrato del programa: cada día nuevo declara `emphasis` (adaptación/fuerte/liviano/recuperación) y bloques `focus` con grupo protagonista, objetivo de ejercicios y IDs efectivamente asignados. Espalda agrupa dorsales y espalda alta para tres variantes en conjunto, no seis. Falta de equipo, incompatibilidad, tiempo o volumen deja una cobertura parcial con nota; no se inventan variantes. Un mismo ejercicio no se duplica dentro de una sesión.
+
+Distribución prevista: cinco días automáticos usan híbrida con tres días fuertes y dos livianos; seis usan dos ciclos PPL, primero fuerte y segundo liviano, también en intermedios. Siete agrega recuperación. Torso/piernas alterna primera pareja fuerte y segunda liviana. El nivel principiante conserva hasta tres días simples. La preferencia de piernas/glúteos usa las prioridades musculares y debe reflejarse en el presupuesto, conservando patrones del torso. El sexo opcional no modifica estas reglas.
+
+Los días livianos aumentan las repeticiones en reserva y reducen series; sus prescripciones llevan `reduced` para impedir recuperar esa dosis mediante series extras o métodos especiales. Las exposiciones reducidas no habilitan aumentos por doble progresión. Recuperación muy baja mantiene sólo actividad suave, sin entrenamiento fuerte ni cargas automáticas.
+
+Agregar una serie distingue dosis normales de dos series (también intermedios y accesorios avanzados) de prescripciones reducidas. La marca `reduced`, una sola serie, RIR 4 o mayor, preparación insuficiente, molestias, trabajo principal reciente o exceso de presupuesto siguen bloqueando la adición; dos series por sí solas no significan fatiga.
+
+La adición reserva además cinco minutos de calentamiento más duración estimada de todos los ejercicios del borrador (series registradas y pendientes), usando las metas/descansos de cada método. Si una serie supera los minutos del perfil, se informa y no se agrega. No se acortan descansos para hacerla caber ni se garantiza la duración real.
+
+Dosis 0.3: en días fuertes intermedios, dos series por variante; en avanzados, tres en patrones básicos y dos en accesorios. Livianos: hasta dos en básicos y una en accesorios, RIR al menos 3 y máximo seis ejercicios; descarga: una serie, RIR 4 y hasta cinco ejercicios. Principiantes conservan dos series y RIR 3. La reserva abdominal mantiene dos series en hasta dos días (una en descarga), dentro del mismo presupuesto. Al elegir prioridades, se pueden reservar hasta dos series adicionales sobre la semana, repartidas en movimientos prioritarios fuertes no recortados y sin superar cuatro series por ejercicio, tiempo o topes; es una preferencia revisable al generar, no progresión automática por calendario. Si no cabe, informar.
 
 ## Doble progresión
 

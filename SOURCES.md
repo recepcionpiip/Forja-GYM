@@ -150,6 +150,24 @@ Vispute SS, Smith JD, LeCheminant JD, Hurley KS. _The effect of abdominal exerci
 
 Ensayo con 24 adultos sedentarios: seis semanas de ejercicios abdominales mejoraron resistencia abdominal, sin cambios significativos en grasa abdominal o las medidas de composición corporal estudiadas. No se usa para fijar el volumen óptimo. La app programa abdomen para función y entrenamiento muscular; no promete reducción localizada de grasa ni interpreta rendimiento o cintura como medición directa de músculo/grasa.
 
+### SCI-19 — Variedad de ejercicios, 2022
+
+Kassiano W, Nunes JP, Costa B, Ribeiro AS, Schoenfeld BJ, Cyrino ES. _Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review._ Journal of Strength and Conditioning Research. 2022;36(6):1753–1762. [Resumen indexado](https://pubmed.ncbi.nlm.nih.gov/35438660/).
+
+Revisión de ocho estudios con 241 participantes, todos varones jóvenes. La variación sistemática puede favorecer adaptaciones regionales y de fuerza; cambios excesivos, aleatorios o redundantes pueden perjudicar el progreso. La población limita la generalización. No establece que tres ejercicios por músculo y sesión sean necesarios ni óptimos. Se verificó el resumen indexado mediante búsqueda; la apertura directa presentó una comprobación de navegador.
+
+### SCI-20 — Sexo y respuesta a la fuerza, 2025
+
+Refalo MC, Nuckols G, Galpin AJ, Gallagher IJ, Hamilton DL, Fyfe JJ. _Sex differences in absolute and relative changes in muscle size following resistance training in healthy adults: a systematic review with Bayesian meta-analysis._ PeerJ. 2025;13:e19042. [Resumen](https://pubmed.ncbi.nlm.nih.gov/40028215/). [Texto completo](https://pmc.ncbi.nlm.nih.gov/articles/PMC11869894/). DOI: `10.7717/peerj.19042`.
+
+Incluye 29 estudios de adultos sanos de 18–45 años que realizaron los mismos programas. Los cambios absolutos favorecieron ligeramente a los varones; los cambios relativos de tamaño muscular fueron similares entre sexos. No demuestra capacidades individuales idénticas ni justifica asignar automáticamente menos exigencia a las mujeres. FORJA adapta por experiencia, rendimiento, recuperación, preferencias y limitaciones; el sexo opcional no determina cargas, ejercicios ni una rutina más suave.
+
+### Aplicación a días fuertes y variantes complementarias
+
+El objetivo de ofrecer hasta tres ejercicios distintos para el músculo principal de un día fuerte es una **preferencia de producto solicitada**, no una dosis validada por SCI-01 o SCI-19. Se aplica dentro del tiempo, el volumen total y la recuperación disponibles; los días livianos y la adaptación inicial no deben llenar esa cuota. Experiencia y respuesta individual determinan la complejidad. Una etiqueta de nivel tampoco acredita por sí sola dominio técnico.
+
+La ampliación del catálogo incorpora aperturas en máquina, extensión de rodillas, curl femoral sentado y acostado, extensión de tríceps sobre la cabeza y curl predicador en máquina, con textos originales. Permite variar función o posición del segmento cuando corresponde, sin prometer aislamiento exacto ni superioridad. El curl femoral genérico no representa una tercera variante complementaria adicional a los dos curls descritos. Los patrones de aducción del hombro y extensión de rodilla se distinguen de empujes y sentadillas; compartir músculo no los vuelve sustitutos del mismo patrón. No se incorpora press inclinado sin poder confirmar un banco ajustable. Esta ampliación tiene revisión estructural, no validación clínica ni revisión profesional del contenido.
+
 ### Criterios propuestos de aplicación: hechos frente a heurísticas
 
 Las fuentes anteriores permiten describir protocolos y sus límites. Las siguientes son **heurísticas conservadoras de producto propuestas**, cuya versión implementada y aceptación deben constar en `TRAINING_ENGINE.md` y `SPEC.md`:

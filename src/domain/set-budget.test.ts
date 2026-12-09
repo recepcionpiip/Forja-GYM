@@ -74,6 +74,19 @@ function previous(
 }
 
 describe('presupuesto para una serie adicional', () => {
+  it.each(['intermediate', 'advanced'] as const)(
+    'permite dos series normales de %s sin confundirlas con un recorte',
+    (level) => {
+      const current = draft([entry('cable-curl', 2)]);
+      expect(checkAdditionalSet(current, 0, { ...profile, level }, [], NOW).allowed).toBe(true);
+      current.exercises[0].prescription.reduced = true;
+      expect(checkAdditionalSet(current, 0, { ...profile, level }, [], NOW)).toMatchObject({
+        allowed: false,
+        reason: expect.stringContaining('prescripción reducida'),
+      });
+    },
+  );
+
   it('permite agregar con presupuesto sin inventar datos ni mutar el borrador', () => {
     const current = draft();
     const before = structuredClone(current);
@@ -87,6 +100,29 @@ describe('presupuesto para una serie adicional', () => {
     expect(result.allowed).toBe(false);
     expect(result.reason).toContain('Pecho');
     expect(result.reason).toContain('pendiente');
+  });
+  it('bloquea una serie que excede el tiempo sin agotar el volumen muscular', () => {
+    const current = draft([entry('floor-press', 4)]);
+    const before = structuredClone(current);
+    expect(checkAdditionalSet(current, 0, { ...profile, minutes: 15 }, [], NOW)).toMatchObject({
+      allowed: false,
+      reason: expect.stringContaining('15 minutos'),
+    });
+    expect(current).toEqual(before);
+    expect(checkAdditionalSet(current, 0, { ...profile, minutes: 20 }, [], NOW).allowed).toBe(true);
+  });
+  it('incluye el descanso y la serie larga de otro ejercicio Bilbo en el tiempo', () => {
+    const special = entry('chest-press', 2);
+    special.prescription.method = 'bilbo';
+    special.prescription.methodVersion = 1;
+    const current = draft([entry('cable-curl', 2), special]);
+    const p = { ...profile, level: 'intermediate' as const, minutes: 20 };
+    expect(checkAdditionalSet(current, 0, p, [], NOW)).toMatchObject({
+      allowed: false,
+      reason: expect.stringContaining('20 minutos'),
+    });
+    special.prescription.method = 'standard';
+    expect(checkAdditionalSet(current, 0, p, [], NOW).allowed).toBe(true);
   });
   it('cuenta el trabajo secundario incluso si el principal tiene presupuesto', () => {
     const current = draft();

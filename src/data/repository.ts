@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { EQUIPMENT, GOALS, MUSCLES, type AppData } from '../domain/types';
 import { exercises } from '../domain/exercises';
+import { focusFamily, lookupFocus } from '../domain/focus';
 import { LADDER_EXERCISES } from '../domain/methods';
 
 const finite = z.number().finite();
@@ -65,6 +66,19 @@ const planSchema = z.object({
         exercises: z.array(prescriptionSchema).max(20),
         estimatedMinutes: finite.min(0).max(120),
         note: z.string().max(3000),
+        emphasis: z.enum(['adaptation', 'strong', 'light', 'recovery']).optional(),
+        focus: z
+          .array(
+            z.object({
+              name: z.string().min(1).max(100),
+              muscles: z.array(z.enum(MUSCLES)).min(1).max(14),
+              targetExercises: finite.int().min(1).max(3),
+              exerciseIds: z.array(exerciseId).max(3),
+              note: z.string().max(1000).optional(),
+            }),
+          )
+          .max(3)
+          .optional(),
       }),
     )
     .min(1)
@@ -167,6 +181,43 @@ export const dataSchema = z
         add('Días con identificadores duplicados');
       if (plan.days.some((d) => d.exercises.some((p) => p.method && p.method !== 'standard')))
         add('Los métodos especiales se eligen en la sesión, no en el programa base');
+      for (const day of plan.days) {
+        if (new Set(day.exercises.map((p) => p.exerciseId)).size !== day.exercises.length)
+          add('Ejercicios duplicados en el día');
+        if (day.emphasis && (day.emphasis === 'recovery') !== (day.kind === 'recovery'))
+          add('El énfasis del día no coincide con su tipo');
+        if (day.focus?.length && (!day.emphasis || day.kind === 'recovery'))
+          add('Un foco muscular requiere un día de fuerza identificado');
+        for (const focus of day.focus ?? []) {
+          const definition = lookupFocus(focus.muscles);
+          const families = definition
+            ? focus.exerciseIds.map((id) => focusFamily(id, definition.key))
+            : [];
+          if (
+            !definition ||
+            focus.name !== definition.name ||
+            families.some((family) => family === undefined) ||
+            new Set(families).size !== focus.exerciseIds.length
+          )
+            add('El foco debe identificar un grupo y variantes complementarias reconocidas');
+          if (
+            new Set(focus.muscles).size !== focus.muscles.length ||
+            new Set(focus.exerciseIds).size !== focus.exerciseIds.length ||
+            focus.exerciseIds.length > focus.targetExercises
+          )
+            add('Foco muscular duplicado o con cantidad inconsistente');
+          if (
+            focus.exerciseIds.some((exerciseId) => {
+              const exercise = exercises.find((e) => e.id === exerciseId);
+              return (
+                !day.exercises.some((p) => p.exerciseId === exerciseId) ||
+                !exercise?.primary.some((muscle) => focus.muscles.includes(muscle))
+              );
+            })
+          )
+            add('El foco contiene ejercicios ajenos al día o al músculo principal');
+        }
+      }
     }
     for (const session of [...data.sessions, ...(data.draft ? [data.draft] : [])]) {
       const plan = data.plans.find((p) => p.id === session.planId);
