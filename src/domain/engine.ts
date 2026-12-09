@@ -1,5 +1,6 @@
 import { exercises, getExercise } from './exercises';
 import { describeFocus, focusFamily, type FocusKey } from './focus';
+import { allocateWalk } from './walking';
 import {
   MUSCLES,
   MUSCLE_LABELS,
@@ -821,6 +822,21 @@ export function generatePlan(
       estimatedMinutes: Math.min(20, profile.minutes),
       note: 'Caminata tranquila, movilidad sin dolor o descanso. No suma series de fuerza.',
     });
+  for (const day of days) {
+    const allocation = allocateWalk(
+      profile,
+      day,
+      day.kind === 'strength' ? day.estimatedMinutes : 0,
+      readiness,
+      deload,
+    );
+    if (allocation.walk) day.walk = allocation.walk;
+    else if (day.kind === 'recovery')
+      day.note =
+        'Día de recuperación sin caminata programada. Revisá el motivo en los avisos; no fuerces actividad ante dolor o malestar.';
+    day.estimatedMinutes = allocation.estimatedMinutes;
+    if (allocation.warning) warnings.push(day.name + ': ' + allocation.warning);
+  }
   if (profile.days > count)
     warnings.push(
       'Los días adicionales se destinan a recuperación activa para controlar frecuencia y fatiga.',
@@ -885,6 +901,7 @@ export function generatePlan(
     ],
     reviewAt: reviewAt.toISOString(),
     deload,
+    walkingVersion: 1,
   };
 }
 

@@ -181,6 +181,8 @@ Las fuentes anteriores permiten describir protocolos y sus límites. Las siguien
 
 ## Política de traducción a reglas
 
+La caminata integrada 0.4 aplica GOV-01 y SCI-08 como contexto de actividad aeróbica progresiva y compatibilidad con fuerza. Las metas de 10–15 minutos, mínimo programable de cinco y exclusiones conservadoras por limitaciones son reglas del producto; no se derivan como prescripción individual de las guías poblacionales. Registrar minutos no mide gasto calórico ni composición corporal.
+
 Las fuentes respaldan principios generales. Los topes por nivel, duración estimada, selección determinista, umbrales de fatiga, dos exposiciones para progresar y revisión a seis semanas son **heurísticas de producto**, documentadas en `TRAINING_ENGINE.md`, pendientes de evaluación prospectiva. La bibliografía no valida automáticamente el catálogo ni el programa generado.
 
 Las instrucciones del catálogo y los gráficos corporales son originales. No se incluyen fotografías ni animaciones de terceros sin una licencia compatible documentada por archivo. Antes de ampliar el catálogo o lanzar prescripción especializada, se requiere revisión de contenido por un profesional competente y pruebas de las reglas asociadas. No existe aún validación clínica de FORJA GYM.

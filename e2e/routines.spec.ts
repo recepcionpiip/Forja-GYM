@@ -202,6 +202,7 @@ test('editar prioridad y disponibilidad conserva el plan hasta regenerar una ver
   await page.screenshot({
     path: testInfo.outputPath('rutinas-actualizadas-mobile.png'),
     fullPage: true,
+    scale: 'css',
   });
   await page.reload();
   await navigate(page, 'Rutinas');

@@ -21,10 +21,17 @@ export function checkAdditionalSet(
   profile: Profile,
   history: Session[],
   now = Date.now(),
+  reservedMinutes = 0,
 ): SetBudget {
   const deny = (reason: string): SetBudget => ({ allowed: false, reason });
   const candidate = session.exercises[exerciseIndex];
-  if (!candidate || !Number.isFinite(now))
+  if (
+    !candidate ||
+    !Number.isFinite(now) ||
+    !Number.isFinite(reservedMinutes) ||
+    reservedMinutes < 0 ||
+    reservedMinutes > profile.minutes
+  )
     return deny('No se pudo verificar el presupuesto de este ejercicio.');
   if (candidate.prescription.method && candidate.prescription.method !== 'standard')
     return deny(
@@ -110,6 +117,7 @@ export function checkAdditionalSet(
     );
   const estimatedMinutes =
     5 +
+    reservedMinutes +
     session.exercises.reduce(
       (minutes, entry, index) =>
         minutes +
@@ -121,7 +129,7 @@ export function checkAdditionalSet(
     );
   if (estimatedMinutes > profile.minutes + 1e-9)
     return deny(
-      `La serie superaría los ${profile.minutes} minutos disponibles. La estimación incluye calentamiento, descansos y todos los ejercicios del borrador.`,
+      `La serie superaría los ${profile.minutes} minutos disponibles. La estimación incluye calentamiento, descansos, todos los ejercicios del borrador y ${reservedMinutes} min reservados para la caminata.`,
     );
   return {
     allowed: true,

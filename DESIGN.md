@@ -14,6 +14,12 @@ Rutinas identifica con texto días fuertes, livianos, adaptación o recuperació
 
 Perfil ofrece presets de trabajo equilibrado o piernas/glúteos y mantiene selección individual. Es una preferencia explícita; no se asigna por sexo. Principiante/intermedio/avanzado describe experiencia declarada, no una acreditación profesional ni kilos sugeridos.
 
+## Caminata diaria 0.4
+
+Tarjeta al final de Rutinas y del modo entrenamiento, después de fuerza/abdomen, con meta de minutos e intensidad suave. Minutos realizados e intensidad real se ingresan antes de confirmar; no se precargan como cumplimiento. El estado completado muestra el valor real y la fecha, con acciones para corregir o desmarcar. Ambos lugares muestran un único registro, también visible en Progreso. La actividad de recuperación se registra sin crear un entrenamiento de fuerza vacío.
+
+Los programas anteriores reciben un aviso visible para revisar/generar una versión; actualizar la aplicación no reemplaza el plan guardado. Si no se asignó caminata por tiempo o limitaciones, las razones del programa explican el recorte. Los controles se deshabilitan durante el guardado y una sesión pausada mantiene su estado; un error de almacenamiento no se anuncia como guardado exitoso.
+
 ## Métodos optativos 0.2
 
 Catálogo contextual en Rutinas y elección por ejercicio en Modo entrenamiento. Cada método muestra descripción, nivel, metas, descansos y motivos de elegibilidad antes del botón Aplicar. Las metas no se precargan como repeticiones realizadas. Los tramos de escalera y la primera serie larga se distinguen por texto, no sólo color. El temporizador usa el descanso del tramo registrado; los bloques fijos impiden agregar series accidentales. El historial, los récords y el filtro del gráfico de carga identifican el método. Controles accesibles y foco visible conservan el sistema visual existente.

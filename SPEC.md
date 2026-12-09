@@ -1,6 +1,6 @@
 # FORJA GYM — especificación funcional
 
-Versión objetivo: 0.3.0, 2026-12-09. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
+Versión objetivo: 0.4.0, 2026-12-09. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
 
 ## M1. Perfil y privacidad
 
@@ -71,6 +71,18 @@ Requisitos definidos antes de implementar (2026-12-09), ampliados con las prefer
 - SET-03: al agregar una serie, admitir las dosis normales de dos series de usuarios experimentados y conservar los bloqueos de reducción/recuperación. Reservar también la duración de todo el borrador, incluidos métodos especiales y calentamiento, para no superar los minutos del perfil. Aceptación: una dosis normal de dos admite ampliación con presupuesto; una marcada reducida no; una adición que exceda duración se bloquea sin modificar datos.
 
 Aceptación: matriz de niveles, días, objetivos, minutos, equipo y limitaciones; tres variantes en protagonistas de días fuertes cuando existe presupuesto/equipo, menos dosis en livianos/descarga; ningún duplicado de ejercicio; topes e indirectas intactos; prioridades de piernas reflejadas; misma generación al cambiar sólo sexo; pruebas de persistencia de metadatos y respaldos antiguos; flujo móvil de editar preferencias, aviso persistente, regenerar e historial conservado. Nuevas rutinas verificadas en iPhone/Android emulados y offline antes de publicar.
+
+## Ampliación 0.4 — caminata integrada al día
+
+Requisitos y aceptación previos (2026-12-09):
+
+- WALK-01: mostrar un bloque de caminata después de fuerza y abdomen, también en días de recuperación compatibles. Sugerir minutos e intensidad suave según objetivo y preparación. El total estimado del día incluye caminata y no excede el tiempo del perfil; si no caben al menos cinco minutos o existen limitaciones incompatibles, explicar la omisión sin desplazar los bloques fuertes ni inventar tiempo extra.
+- WALK-02: separar objetivo de minutos realmente realizados. El usuario debe ingresar duración válida e intensidad real antes de marcar completada. Se puede registrar menos que la meta sin fingir cumplimiento de minutos no realizados. Guardar de inmediato en IndexedDB, visible desde Rutinas, entrenamiento y Progreso; permitir corregir o desmarcar el registro.
+- WALK-03: un único registro enlazado por plan/día/fecha local. Repetir una confirmación o finalizar la sesión de fuerza no duplica minutos. Desmarcar elimina sólo esa caminata enlazada, conservando cardio manual y otras fechas. La caminata no suma series musculares ni sesiones de fuerza, ni habilita progresión de cargas.
+- WALK-04: la duración reservada para caminar también se considera al agregar series y cambiar métodos; usar el mayor entre minutos planificados y ya registrados para ese día. Una caminata completada no libera tiempo ficticio para más fuerza. El registro no es un cronómetro ni una medición de distancia/calorías. Pausa y recarga conservan lo ya guardado; el estado sin guardar no se presenta como completado.
+- WALK-05: campos opcionales compatibles con respaldos existentes: `Plan.walkingVersion: 1`, `PlanDay.walk` y enlaces de `CardioLog` a plan/día. Validar rangos, vínculos, pares completos y unicidad antes de importar. Un aviso visible ofrece generar una versión cuando el plan es anterior a caminatas integradas; conservar planes y sesiones previos y bloquear regeneración con entrenamiento en curso.
+
+Aceptación: planes de niveles/objetivos/tiempos diferentes, recuperación y restricciones; suma fuerza+caminata dentro del presupuesto; adiciones/métodos respetan reserva; minutos reales inválidos no guardan; completar/corregir/desmarcar y doble envío sin duplicación; persistencia offline y exportación/importación; registro de un día de recuperación sin sesión de fuerza; historial anterior intacto y aviso de actualización que desaparece al regenerar.
 
 ## Límites y siguientes entregas
 

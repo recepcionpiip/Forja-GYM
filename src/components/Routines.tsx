@@ -8,9 +8,17 @@ import {
 } from '../domain/engine';
 import { getExercise } from '../domain/exercises';
 import { METHOD_INFO } from '../domain/methods';
-import { MUSCLES, MUSCLE_LABELS, type AppData, type PlanDay, type Profile } from '../domain/types';
-import { formatDate } from '../domain/metrics';
+import {
+  MUSCLES,
+  MUSCLE_LABELS,
+  type AppData,
+  type CardioLog,
+  type PlanDay,
+  type Profile,
+} from '../domain/types';
+import { formatDate, localDate } from '../domain/metrics';
 import BodyMap from './BodyMap';
+import WalkCard from './WalkCard';
 const weekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const levelNames = { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado' };
 const emphasisNames = {
@@ -35,12 +43,39 @@ export default function Routines({
   data,
   onStart,
   onGenerate,
+  onWalk,
+  onRemoveWalk,
+  walkSaving,
+  walkSaveError,
+  onRetryWalkSave,
 }: {
   data: AppData;
   onStart: (day: PlanDay) => void;
   onGenerate: (deload: boolean) => void;
+  onWalk: (entry: CardioLog) => Promise<boolean>;
+  onRemoveWalk: (id: string) => Promise<boolean>;
+  walkSaving: boolean;
+  walkSaveError: string;
+  onRetryWalkSave: () => Promise<boolean>;
 }) {
   const plan = data.plans.find((p) => p.id === data.activePlanId);
+  const [today, setToday] = useState(() => localDate());
+  useEffect(() => {
+    let timer: number;
+    const refreshDate = () => {
+      setToday(localDate());
+      window.clearTimeout(timer);
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 50);
+      timer = window.setTimeout(refreshDate, Math.max(1000, midnight.getTime() - Date.now()));
+    };
+    refreshDate();
+    document.addEventListener('visibilitychange', refreshDate);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refreshDate);
+    };
+  }, []);
   const [open, setOpen] = useState<string | null>(
     plan?.days.find((day) => day.kind === 'strength')?.id ?? null,
   );
@@ -71,6 +106,7 @@ export default function Routines({
     data.profile && data.profile.updatedAt !== plan.profileSnapshot.updatedAt,
   );
   const volumeBreakdown = calculatePlanVolumeBreakdown(plan);
+  const walkingUpdateAvailable = plan.walkingVersion !== 1;
   return (
     <div className="stack">
       <div className="page-title">
@@ -119,6 +155,44 @@ export default function Routines({
             Crear una nueva versión conserva tus planes y sesiones anteriores.
             {data.draft && ' Finalizá o descartá la sesión en curso antes de actualizar.'}
           </p>
+          {walkingUpdateAvailable && (
+            <p className="fine-print">
+              La nueva versión también revisará si hay tiempo y condiciones para incorporar una
+              caminata al final de cada día.
+            </p>
+          )}
+        </section>
+      )}
+      {!profileChanged && walkingUpdateAvailable && (
+        <section
+          className="profile-plan-notice stack"
+          role="status"
+          aria-labelledby="walking-update-title"
+        >
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">UNA NUEVA OPCIÓN PARA TU DÍA</p>
+              <h2 id="walking-update-title">Tu rutina puede incorporar caminatas</h2>
+            </div>
+            <RefreshCw size={23} aria-hidden="true" />
+          </div>
+          <p>
+            Este plan es anterior a las caminatas integradas. Una nueva versión revisará tu tiempo y
+            limitaciones para proponer minutos al final del día, conservando el historial anterior.
+          </p>
+          <button
+            className="button"
+            disabled={Boolean(data.draft)}
+            onClick={() => onGenerate(false)}
+          >
+            Actualizar rutina con caminata
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+          {data.draft && (
+            <p className="fine-print">
+              Finalizá o descartá la sesión en curso antes de actualizar.
+            </p>
+          )}
         </section>
       )}
       <div className="plan-banner">
@@ -252,6 +326,32 @@ export default function Routines({
                 >
                   Empezar sesión <ArrowRight size={18} />
                 </button>
+              )}
+              {day.walk && (
+                <WalkCard
+                  key={`${plan.id}-${day.id}-${today}`}
+                  walk={day.walk}
+                  planId={plan.id}
+                  dayId={day.id}
+                  date={today}
+                  cardio={data.cardio}
+                  onComplete={onWalk}
+                  onRemove={onRemoveWalk}
+                  disabled={
+                    profileChanged ||
+                    (data.draft?.planId === plan.id &&
+                      data.draft?.dayId === day.id &&
+                      data.draft?.status === 'paused')
+                  }
+                  disabledReason={
+                    profileChanged
+                      ? 'Actualizá la rutina para aplicar tu perfil antes de seguir esta caminata programada.'
+                      : undefined
+                  }
+                  saving={walkSaving}
+                  saveError={walkSaveError}
+                  onRetry={onRetryWalkSave}
+                />
               )}
             </article>
           ))}

@@ -1,4 +1,13 @@
-# Tareas y estado — FORJA GYM 0.3.0
+# Tareas y estado — FORJA GYM 0.4.0
+
+## Ampliación 0.4.0 — 2026-12-09
+
+Implementados WALK-01/05, definidos en SPEC antes de desarrollar asignación de caminata, registro enlazado e interfaz compartida. Objetivos sugeridos separados de minutos realmente realizados; corrección/desmarcado, idempotencia, presupuesto temporal y compatibilidad con datos anteriores. Verificación local completada; publicación HTTPS pendiente.
+
+- `pnpm test`: **276/276** unitarias aprobadas; incluye asignación de caminatas, reserva temporal para series/métodos y 77 pruebas de repositorio. `pnpm build` y `pnpm format:check` correctos.
+- **36 recorridos funcionales** verificados localmente en WebKit/iPhone, Chromium/iPhone y Chromium/Android: 27 existentes y nueve nuevos para caminatas. Incluyen minutos reales, corrección, pausa, recarga offline, respaldo, actualización explícita e historial conservado. La captura de página completa usa píxeles CSS para respetar el límite de WebKit.
+- Fallo de IndexedDB inyectado exclusivamente en pruebas: no se muestra confirmación falsa al navegar o cancelar la edición; reintentos global y contextual guardan el mismo registro. Finalizar fuerza no duplica cardio; desmarcar conserva registros manuales. Captura móvil inspeccionada.
+- Caminata de 5–15 minutos sólo dentro del tiempo disponible, sin desplazar fuerza/abdomen; omisiones explicadas. El mayor entre minutos planificados y reales se reserva al agregar series o cambiar métodos. Los planes anteriores requieren **Actualizar rutina con caminata**, conservando historial. Sin cronómetro de caminata, distancia ni calorías.
 
 ## Ampliación 0.3.0 — 2026-12-09
 

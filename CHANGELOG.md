@@ -1,5 +1,13 @@
 # Historial de FORJA GYM
 
+## 0.4.0 — 2026-12-09
+
+Caminata al final de la rutina, minutos sugeridos incluidos en el presupuesto, registro real de duración/intensidad y confirmación compartida entre Rutinas, entrenamiento y Progreso. Requisitos WALK-01/05 definidos previamente. No se crean series de fuerza ni registros duplicados. La revisión de planes anteriores conserva el historial.
+
+- Corrección y desmarcado, guardado inmediato offline, recuperación sin sesión de fuerza y reintento visible ante fallos de almacenamiento.
+- Compatibilidad con respaldos anteriores; validación de minutos, enlaces y unicidad por plan/día/fecha. Reserva temporal también al agregar series o cambiar métodos.
+- Verificación local: 276 unitarias y 36 recorridos funcionales móviles, compilación y formato aprobados. Publicación HTTPS pendiente.
+
 ## 0.3.0 — 2026-12-09
 
 Publicados y verificados en HTTPS: focos musculares y reparto semanal, definidos en SPEC antes de implementar. Días fuertes buscan tres variantes complementarias por grupo protagonista dentro del presupuesto; livianos y adaptación usan menos dosis. Se conserva recuperación y no se prescriben kilos por nivel ni sexo. CI aprobó 227 unitarias y 27 recorridos; la comprobación pública confirmó la versión 0.3.0, los 61 ejercicios y recarga offline.

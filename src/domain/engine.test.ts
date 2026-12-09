@@ -395,7 +395,7 @@ describe('Variedad y abdomen integrado', () => {
     for (const day of generated.days.filter((day) => day.kind === 'strength')) {
       const seconds =
         300 + day.exercises.reduce((sum, p) => sum + Math.round(exerciseMinutes(p) * 60), 0);
-      expect(day.estimatedMinutes).toBe(Math.ceil(seconds / 60));
+      expect(day.estimatedMinutes).toBe(Math.ceil(seconds / 60) + (day.walk?.minutes ?? 0));
       expect(day.estimatedMinutes).toBeLessThanOrEqual(60);
       expect(day.exercises.length).toBeLessThanOrEqual(8);
     }

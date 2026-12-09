@@ -211,6 +211,258 @@ async function removeDatabase() {
 
 beforeEach(removeDatabase);
 
+function walkingFixture(): AppData {
+  const data = fixture();
+  data.plans[0].walkingVersion = 1;
+  data.plans[0].days[0].walk = {
+    minutes: 10,
+    intensity: 'easy',
+    note: 'Caminata suave al terminar.',
+  };
+  data.cardio.push({
+    id: 'linked-walk-1',
+    date: '2026-12-09',
+    type: 'walk',
+    minutes: 7,
+    intensity: 'moderate',
+    planId: 'plan-1',
+    dayId: 'day-1',
+  });
+  return data;
+}
+
+describe('Caminatas planificadas y cardio enlazado', () => {
+  it('conserva el objetivo y los minutos reales menores en IndexedDB y JSON', async () => {
+    const data = walkingFixture();
+    await saveData(data);
+    expect(await loadData()).toEqual(data);
+    expect(parseBackup(serializeBackup(data))).toEqual(data);
+    expect(data.cardio[1].minutes).toBeLessThan(data.plans[0].days[0].walk!.minutes);
+  });
+
+  it('conserva un día de recuperación con caminata sin crear sesión de fuerza', async () => {
+    const data = walkingFixture();
+    const day = {
+      id: 'recovery-1',
+      name: 'Recuperación',
+      kind: 'recovery' as const,
+      emphasis: 'recovery' as const,
+      weekday: 1,
+      exercises: [],
+      estimatedMinutes: 15,
+      note: 'Recuperación activa.',
+      walk: { minutes: 15, intensity: 'easy' as const, note: 'Según tolerancia.' },
+    };
+    data.plans[0].days.push(day);
+    data.cardio.push({ ...data.cardio[1], id: 'recovery-walk', dayId: day.id });
+    await saveData(data);
+    const saved = await loadData();
+    expect(saved.plans[0].days[1]).toEqual(day);
+    expect(saved.sessions).toEqual(data.sessions);
+    expect(saved.sessions.some((session) => session.dayId === day.id)).toBe(false);
+  });
+
+  it('admite versión uno sin caminatas y conserva los respaldos anteriores sin transformarlos', async () => {
+    const legacy = fixture();
+    await saveData(legacy);
+    expect(await loadData()).toEqual(legacy);
+    const restored = parseBackup(serializeBackup(legacy));
+    expect(restored).toEqual(legacy);
+    expect(restored.plans[0]).not.toHaveProperty('walkingVersion');
+    expect(restored.plans[0].days[0]).not.toHaveProperty('walk');
+    expect(restored.cardio[0]).not.toHaveProperty('planId');
+    expect(restored.cardio[0]).not.toHaveProperty('dayId');
+    restored.plans[0].walkingVersion = 1;
+    await saveData(restored);
+    expect(await loadData()).toEqual(restored);
+  });
+
+  it.each([5, 20])('admite el límite de %i minutos planificados', (minutes) => {
+    const data = walkingFixture();
+    data.plans[0].days[0].walk!.minutes = minutes;
+    expect(parseBackup(serializeBackup(data))).toEqual(data);
+  });
+
+  it.each([1, 300])(
+    'admite %i minutos reales sin convertirlos en minutos planificados',
+    (minutes) => {
+      const data = walkingFixture();
+      data.cardio[1].minutes = minutes;
+      data.cardio[1].intensity = 'hard';
+      const restored = parseBackup(serializeBackup(data));
+      expect(restored.cardio[1]).toEqual(data.cardio[1]);
+      expect(restored.plans[0].days[0].walk!.minutes).toBe(10);
+    },
+  );
+
+  it('permite cardio manual repetido y otras modalidades sin vínculos', async () => {
+    const data = fixture();
+    const modes = ['walk', 'incline', 'bike', 'elliptical', 'moderate', 'intervals'] as const;
+    data.cardio.push(
+      ...modes.map((type, index) => ({
+        ...data.cardio[0],
+        id: `manual-${index}`,
+        type,
+      })),
+    );
+    await saveData(data);
+    expect((await loadData()).cardio).toEqual(data.cardio);
+  });
+
+  it('admite la misma fecha en otros días o planes y otras fechas del mismo día', async () => {
+    const data = walkingFixture();
+    const otherDay = { ...structuredClone(data.plans[0].days[0]), id: 'day-2', weekday: 2 };
+    data.plans[0].days.push(otherDay);
+    data.plans.push({ ...structuredClone(data.plans[0]), id: 'plan-2' });
+    const linked = data.cardio[1];
+    data.cardio.push(
+      { ...linked, id: 'another-date', date: '2026-12-10' },
+      { ...linked, id: 'another-day', dayId: otherDay.id },
+      { ...linked, id: 'another-plan', planId: 'plan-2' },
+    );
+    await saveData(data);
+    expect((await loadData()).cardio).toEqual(data.cardio);
+  });
+
+  it('persiste una corrección y permite quitar sólo su registro enlazado', async () => {
+    const data = walkingFixture();
+    data.cardio.push({ ...data.cardio[1], id: 'previous-walk', date: '2026-12-08' });
+    await saveData(data);
+    const corrected = await loadData();
+    corrected.cardio[1].minutes = 9;
+    corrected.cardio[1].intensity = 'easy';
+    await saveData(corrected);
+    expect((await loadData()).cardio).toEqual(corrected.cardio);
+    corrected.cardio = corrected.cardio.filter((log) => log.id !== 'linked-walk-1');
+    await saveData(corrected);
+    expect((await loadData()).cardio).toEqual([data.cardio[0], data.cardio[2]]);
+    expect((await loadData()).sessions).toEqual(data.sessions);
+  });
+
+  const invalidCases: [string, (data: AppData) => void][] = [
+    ['versión desconocida', (data) => Object.assign(data.plans[0], { walkingVersion: 2 })],
+    [
+      'caminata sin versión',
+      (data) => {
+        delete data.plans[0].walkingVersion;
+      },
+    ],
+    [
+      'minutos planificados negativos',
+      (data) => {
+        data.plans[0].days[0].walk!.minutes = -1;
+      },
+    ],
+    [
+      'menos de cinco minutos planificados',
+      (data) => {
+        data.plans[0].days[0].walk!.minutes = 4;
+      },
+    ],
+    [
+      'más de veinte minutos planificados',
+      (data) => {
+        data.plans[0].days[0].walk!.minutes = 21;
+      },
+    ],
+    [
+      'minutos planificados fraccionarios',
+      (data) => {
+        data.plans[0].days[0].walk!.minutes = 5.5;
+      },
+    ],
+    [
+      'intensidad planificada no suave',
+      (data) => Object.assign(data.plans[0].days[0].walk!, { intensity: 'hard' }),
+    ],
+    [
+      'estimación menor que caminata',
+      (data) => {
+        data.plans[0].days[0].estimatedMinutes = 9;
+      },
+    ],
+    [
+      'estimación mayor que disponibilidad',
+      (data) => {
+        data.plans[0].days[0].estimatedMinutes = 46;
+      },
+    ],
+    [
+      'minutos reales nulos',
+      (data) => {
+        data.cardio[1].minutes = 0;
+      },
+    ],
+    [
+      'minutos reales excesivos',
+      (data) => {
+        data.cardio[1].minutes = 301;
+      },
+    ],
+    [
+      'vínculo sólo a plan',
+      (data) => {
+        delete data.cardio[1].dayId;
+      },
+    ],
+    [
+      'vínculo sólo a día',
+      (data) => {
+        delete data.cardio[1].planId;
+      },
+    ],
+    [
+      'modalidad enlazada distinta de caminata',
+      (data) => {
+        data.cardio[1].type = 'bike';
+      },
+    ],
+    [
+      'plan inexistente',
+      (data) => {
+        data.cardio[1].planId = 'unknown-plan';
+      },
+    ],
+    [
+      'día inexistente',
+      (data) => {
+        data.cardio[1].dayId = 'unknown-day';
+      },
+    ],
+    [
+      'día sin caminata',
+      (data) => {
+        delete data.plans[0].days[0].walk;
+      },
+    ],
+    [
+      'registro duplicado con otro identificador',
+      (data) => {
+        data.cardio.push({ ...data.cardio[1], id: 'duplicate-link' });
+      },
+    ],
+    [
+      'día perteneciente a otro plan',
+      (data) => {
+        const otherPlan = structuredClone(data.plans[0]);
+        otherPlan.id = 'plan-2';
+        otherPlan.days[0].id = 'other-day';
+        data.plans.push(otherPlan);
+        data.cardio[1].dayId = 'other-day';
+      },
+    ],
+  ];
+  it.each(invalidCases)('rechaza %s sin reemplazar datos existentes', async (_, mutate) => {
+    const previous = fixture();
+    await saveData(previous);
+    const invalid = walkingFixture();
+    mutate(invalid);
+    expect(() => parseBackup(JSON.stringify(invalid))).toThrow('Datos no válidos');
+    await expect(saveData(invalid)).rejects.toThrow('Datos no válidos');
+    expect(await loadData()).toEqual(previous);
+  });
+});
+
 describe('Énfasis y focos musculares compatibles con respaldos anteriores', () => {
   it('todos los planes generados de la matriz admiten respaldo sin perder los focos', () => {
     for (const level of ['beginner', 'intermediate', 'advanced'] as const)

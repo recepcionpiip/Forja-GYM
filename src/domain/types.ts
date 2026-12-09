@@ -150,6 +150,11 @@ export interface PlanDay {
   exercises: Prescription[];
   estimatedMinutes: number;
   note: string;
+  walk?: {
+    minutes: number;
+    intensity: 'easy';
+    note: string;
+  };
   emphasis?: 'adaptation' | 'strong' | 'light' | 'recovery';
   focus?: {
     name: string;
@@ -170,6 +175,7 @@ export interface Plan {
   rationale: string[];
   reviewAt: string;
   deload: boolean;
+  walkingVersion?: 1;
 }
 export interface LoggedSet {
   id: string;
@@ -221,6 +227,8 @@ export interface CardioLog {
   type: 'walk' | 'incline' | 'bike' | 'elliptical' | 'moderate' | 'intervals';
   minutes: number;
   intensity: 'easy' | 'moderate' | 'hard';
+  planId?: string;
+  dayId?: string;
 }
 export interface AppData {
   schemaVersion: 1;

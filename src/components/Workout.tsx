@@ -30,7 +30,11 @@ import {
   type Session,
   type SessionExercise,
   type TrainingMethod,
+  type PlanDay,
+  type CardioLog,
 } from '../domain/types';
+import { localDate } from '../domain/metrics';
+import WalkCard from './WalkCard';
 
 interface Props {
   session: Session;
@@ -39,6 +43,13 @@ interface Props {
   onChange: (session: Session) => void;
   onFinish: () => void;
   onClose: () => void;
+  walk?: PlanDay['walk'];
+  cardio: CardioLog[];
+  onWalk: (entry: CardioLog) => Promise<boolean>;
+  onRemoveWalk: (id: string) => Promise<boolean>;
+  walkSaving: boolean;
+  walkSaveError: string;
+  onRetryWalkSave: () => Promise<boolean>;
 }
 const clock = (seconds: number) =>
   `${Math.floor(Math.max(0, seconds) / 60)
@@ -62,7 +73,21 @@ const numeric = (value: string, max: number, integer = false) => {
     : 0;
 };
 
-export default function Workout({ session, profile, history, onChange, onFinish, onClose }: Props) {
+export default function Workout({
+  session,
+  profile,
+  history,
+  onChange,
+  onFinish,
+  onClose,
+  walk,
+  cardio,
+  onWalk,
+  onRemoveWalk,
+  walkSaving,
+  walkSaveError,
+  onRetryWalkSave,
+}: Props) {
   const [now, setNow] = useState(Date.now());
   const [error, setError] = useState('');
   const [substituting, setSubstituting] = useState<string | null>(null);
@@ -82,6 +107,17 @@ export default function Workout({ session, profile, history, onChange, onFinish,
   const sets = session.exercises.flatMap((exercise) => exercise.sets);
   const completed = sets.filter((set) => set.completed).length;
   const hasPain = sets.some((set) => set.pain) || session.discomfort.trim().length > 0;
+  const walkDate = localDate(new Date(now));
+  const reservedWalkMinutes = Math.max(
+    walk?.minutes ?? 0,
+    cardio.find(
+      (entry) =>
+        entry.type === 'walk' &&
+        entry.planId === session.planId &&
+        entry.dayId === session.dayId &&
+        entry.date === walkDate,
+    )?.minutes ?? 0,
+  );
 
   function changeExercise(index: number, value: SessionExercise, extra: Partial<Session> = {}) {
     onChange({
@@ -182,7 +218,14 @@ export default function Workout({ session, profile, history, onChange, onFinish,
       setError('Este método tiene tramos fijos. No se agregan ni se quitan series.');
       return;
     }
-    const budget = checkAdditionalSet(session, exerciseIndex, profile, history);
+    const budget = checkAdditionalSet(
+      session,
+      exerciseIndex,
+      profile,
+      history,
+      Date.now(),
+      reservedWalkMinutes,
+    );
     if (!budget.allowed) {
       setError(budget.reason);
       return;
@@ -233,7 +276,15 @@ export default function Workout({ session, profile, history, onChange, onFinish,
           'Volvé a Tradicional antes de elegir otro método especial, mientras el ejercicio siga sin datos.',
         );
       }
-      const next = applyTrainingMethod(method, session, exerciseIndex, profile, history);
+      const next = applyTrainingMethod(
+        method,
+        session,
+        exerciseIndex,
+        profile,
+        history,
+        Date.now(),
+        reservedWalkMinutes,
+      );
       onChange(next);
       setSubstituting(null);
       setError('');
@@ -327,7 +378,15 @@ export default function Workout({ session, profile, history, onChange, onFinish,
               reason:
                 'Volvé a Tradicional antes de elegir otro método especial, mientras el ejercicio siga sin datos.',
             }
-          : methodAvailability(desiredMethod, session, exerciseIndex, profile, history, now);
+          : methodAvailability(
+              desiredMethod,
+              session,
+              exerciseIndex,
+              profile,
+              history,
+              now,
+              reservedWalkMinutes,
+            );
         const base = entry.basePrescription ?? prescription;
         const previewPrescription = {
           ...base,
@@ -346,7 +405,7 @@ export default function Workout({ session, profile, history, onChange, onFinish,
               reason:
                 'Este método usa tramos fijos. Podés terminar antes si lo necesitás, sin obligación de completar ni llegar al fallo.',
             }
-          : checkAdditionalSet(session, exerciseIndex, profile, history, now);
+          : checkAdditionalSet(session, exerciseIndex, profile, history, now, reservedWalkMinutes);
         const previousSession = [...history]
           .filter(
             (item) =>
@@ -752,6 +811,23 @@ export default function Workout({ session, profile, history, onChange, onFinish,
           </section>
         );
       })}
+
+      {walk && (
+        <WalkCard
+          key={`${session.planId}-${session.dayId}-${walkDate}`}
+          walk={walk}
+          planId={session.planId}
+          dayId={session.dayId}
+          date={walkDate}
+          cardio={cardio}
+          onComplete={onWalk}
+          onRemove={onRemoveWalk}
+          disabled={paused}
+          saving={walkSaving}
+          saveError={walkSaveError}
+          onRetry={onRetryWalkSave}
+        />
+      )}
 
       <section className="card stack">
         <div>

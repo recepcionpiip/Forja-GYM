@@ -66,6 +66,13 @@ const planSchema = z.object({
         exercises: z.array(prescriptionSchema).max(20),
         estimatedMinutes: finite.min(0).max(120),
         note: z.string().max(3000),
+        walk: z
+          .object({
+            minutes: finite.int().min(5).max(20),
+            intensity: z.literal('easy'),
+            note: z.string().max(1000),
+          })
+          .optional(),
         emphasis: z.enum(['adaptation', 'strong', 'light', 'recovery']).optional(),
         focus: z
           .array(
@@ -87,6 +94,7 @@ const planSchema = z.object({
   rationale: z.array(z.string().max(3000)).max(100),
   reviewAt: iso,
   deload: z.boolean(),
+  walkingVersion: z.literal(1).optional(),
 });
 const setSchema = z
   .object({
@@ -165,6 +173,8 @@ export const dataSchema = z
           type: z.enum(['walk', 'incline', 'bike', 'elliptical', 'moderate', 'intervals']),
           minutes: finite.int().min(1).max(300),
           intensity: z.enum(['easy', 'moderate', 'hard']),
+          planId: id.optional(),
+          dayId: id.optional(),
         }),
       )
       .max(50000),
@@ -182,6 +192,12 @@ export const dataSchema = z
       if (plan.days.some((d) => d.exercises.some((p) => p.method && p.method !== 'standard')))
         add('Los métodos especiales se eligen en la sesión, no en el programa base');
       for (const day of plan.days) {
+        if (day.walk && plan.walkingVersion !== 1)
+          add('Una caminata planificada requiere una versión de caminata compatible');
+        if (day.walk && day.estimatedMinutes < day.walk.minutes)
+          add('El tiempo estimado del día debe incluir su caminata');
+        if (plan.walkingVersion === 1 && day.estimatedMinutes > plan.profileSnapshot.minutes)
+          add('El tiempo estimado del día supera la disponibilidad del perfil de origen');
         if (new Set(day.exercises.map((p) => p.exerciseId)).size !== day.exercises.length)
           add('Ejercicios duplicados en el día');
         if (day.emphasis && (day.emphasis === 'recovery') !== (day.kind === 'recovery'))
@@ -218,6 +234,23 @@ export const dataSchema = z
             add('El foco contiene ejercicios ajenos al día o al músculo principal');
         }
       }
+    }
+    const plansById = new Map(data.plans.map((plan) => [plan.id, plan]));
+    const linkedWalks = new Set<string>();
+    for (const cardio of data.cardio) {
+      const hasPlan = cardio.planId !== undefined;
+      const hasDay = cardio.dayId !== undefined;
+      if (hasPlan !== hasDay) {
+        add('El cardio enlazado requiere plan y día de origen juntos');
+        continue;
+      }
+      if (!hasPlan || !hasDay) continue;
+      if (cardio.type !== 'walk') add('Sólo una caminata puede enlazarse a un día del plan');
+      const day = plansById.get(cardio.planId!)?.days.find((item) => item.id === cardio.dayId);
+      if (!day?.walk) add('Caminata enlazada sin plan o día con caminata de origen');
+      const key = JSON.stringify([cardio.planId, cardio.dayId, cardio.date]);
+      if (linkedWalks.has(key)) add('Caminata enlazada duplicada para el mismo plan, día y fecha');
+      linkedWalks.add(key);
     }
     for (const session of [...data.sessions, ...(data.draft ? [data.draft] : [])]) {
       const plan = data.plans.find((p) => p.id === session.planId);

@@ -1,6 +1,6 @@
 # Motor de entrenamiento — FORJA GYM
 
-Versión de reglas: 0.3. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
+Versión de reglas: 0.4. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
 
 ## Propósito y límites
 
@@ -164,6 +164,14 @@ Metas visibles, nunca resultados prellenados. Se puede terminar antes de la meta
 No hay aumento automático ni sugerencia de kg para métodos especiales. Una última exposición especial tampoco se usa como peso sugerido al volver a tradicionales. Comparaciones de doble progresión exigen el mismo método; gráficos, récords e historial lo identifican. Cluster y rest-pause quedan investigados en SOURCES y pendientes como opciones independientes; no se muestran botones que simulen su implementación. Los límites elegidos no garantizan seguridad ni superioridad del método y requieren revisión profesional del contenido.
 
 ## Cardio
+
+### Caminata integrada 0.4
+
+Requisitos WALK-01/05 de SPEC definidos antes de implementar. Reservar caminata después de distribuir fuerza/abdomen, sin retirar variantes protagonistas. Meta inicial suave de 10 minutos en días fuertes/adaptación; en livianos o recuperación, 15 minutos para pérdida de grasa, recomposición, resistencia o salud, y 10 para masa/fuerza. Un objetivo secundario compatible también puede ampliar la sugerencia. Descarga/cansancio limita la meta a 10. Son heurísticas de producto, no una dosis clínica ni una obligación de completar la meta.
+
+Asignar sólo el remanente entero de minutos del día, con mínimo de cinco; si queda menos, explicar la omisión. `estimatedMinutes` incluye fuerza, calentamiento y caminata. En recuperación, la estimación es la caminata programada, sin sumar un bloque ficticio previo. Preparación muy baja o limitaciones declaradas de rodilla/cadera/espalda impiden asignación automática; no se presume que caminar sea rehabilitación. Los minutos pueden reducirse u omitirse según cómo se sienta la persona.
+
+La reserva se mantiene al agregar series o elegir/restaurar métodos, incluso si la caminata ya fue realizada: se utiliza el mayor entre los minutos sugeridos y los registrados ese día. El usuario registra minutos e intensidad reales, pudiendo quedar por debajo de la meta. Guardar o corregir usa la clave plan/día/fecha local; desmarcar sólo borra ese registro. No se crean sesiones de fuerza ni series musculares por caminar. Los registros manuales de cardio permanecen independientes. No hay cronómetro dedicado, distancia medida ni calorías calculadas.
 
 Opciones: caminata, cinta con inclinación, bicicleta, elíptico y actividad moderada. Inicio conservador de 10–20 minutos según tolerancia, con posibilidad de repartirlo fuera de la fuerza. Registrar duración, modalidad e intensidad percibida. Un objetivo poblacional no es una cuota inicial obligatoria [GOV-01].
 

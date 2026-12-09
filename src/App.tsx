@@ -23,6 +23,7 @@ import useAppData from './data/useAppData';
 import { emptyData, parseBackup, serializeBackup } from './data/repository';
 import { generatePlan } from './domain/engine';
 import { prepareSession } from './domain/session';
+import { upsertDayWalk, removeDayWalk } from './domain/day-walk';
 import { localDate, sessionSeconds } from './domain/metrics';
 import {
   GOAL_LABELS,
@@ -31,6 +32,7 @@ import {
   type PlanDay,
   type Profile,
   type Session,
+  type CardioLog,
 } from './domain/types';
 import ProfileForm from './components/ProfileForm';
 import Workout from './components/Workout';
@@ -183,7 +185,7 @@ export default function App() {
       if (
         data.plans.length &&
         !confirm(
-          `${deload ? 'Crear una semana de descarga' : 'Crear una nueva versión del plan'}: ${plan.split}, ${plan.days.filter((d) => d.kind === 'strength').length} sesiones de fuerza. Se conservará el historial. ¿Continuar?`,
+          `${deload ? 'Crear una semana de descarga' : 'Crear una nueva versión del plan'}: ${plan.split}, ${plan.days.filter((d) => d.kind === 'strength').length} sesiones de fuerza y ${plan.days.filter((d) => d.walk).length} bloques de caminata. Se conservará el historial. ¿Continuar?`,
         )
       )
         return;
@@ -247,6 +249,12 @@ export default function App() {
       setMessage('Entrenamiento guardado. Una sesión más para tu historia.');
       window.scrollTo(0, 0);
     }
+  }
+  async function recordWalk(log: CardioLog): Promise<boolean> {
+    return update((d) => upsertDayWalk(d, log));
+  }
+  async function clearWalk(id: string): Promise<boolean> {
+    return update((d) => removeDayWalk(d, id));
   }
   function exportData() {
     if (!data) return;
@@ -391,6 +399,17 @@ export default function App() {
             session={data.draft}
             profile={data.profile}
             history={data.sessions}
+            walk={
+              data.plans
+                .find((p) => p.id === data.draft!.planId)
+                ?.days.find((d) => d.id === data.draft!.dayId)?.walk
+            }
+            cardio={data.cardio}
+            onWalk={recordWalk}
+            onRemoveWalk={clearWalk}
+            walkSaving={saving}
+            walkSaveError={error}
+            onRetryWalkSave={retry}
             onChange={(session) => {
               void update((d) => ({ ...d, draft: session }));
             }}
@@ -414,7 +433,16 @@ export default function App() {
             onProgress={() => go('progress')}
           />
         ) : tab === 'routines' ? (
-          <Routines data={data} onStart={askStart} onGenerate={(d) => void generate(d)} />
+          <Routines
+            data={data}
+            onStart={askStart}
+            onGenerate={(d) => void generate(d)}
+            onWalk={recordWalk}
+            onRemoveWalk={clearWalk}
+            walkSaving={saving}
+            walkSaveError={error}
+            onRetryWalkSave={retry}
+          />
         ) : tab === 'exercises' ? (
           <Library />
         ) : tab === 'progress' ? (
@@ -549,7 +577,7 @@ export default function App() {
                       ? 'Modo desarrollo: offline se verifica en la compilación de producción.'
                       : 'Preparando recursos offline: mantené la conexión hasta completar la primera carga.'}
                 </p>
-                <p className="fine-print">Versión 0.3.0 · Biblioteca original · Sin APIs pagas</p>
+                <p className="fine-print">Versión 0.4.0 · Biblioteca original · Sin APIs pagas</p>
               </section>
             </div>
             <section className="card stack">

@@ -74,6 +74,20 @@ function previous(
 }
 
 describe('presupuesto para una serie adicional', () => {
+  it('protege los minutos de caminata incluso si el resto de la sesión permite otra serie', () => {
+    const current = draft();
+    const p = { ...profile, minutes: 20 };
+    expect(checkAdditionalSet(current, 0, p, [], NOW, 0).allowed).toBe(true);
+    expect(checkAdditionalSet(current, 0, p, [], NOW, 10)).toMatchObject({
+      allowed: false,
+      reason: expect.stringContaining('10 min reservados'),
+    });
+    expect(checkAdditionalSet(current, 0, p, [], NOW, 7.5).allowed).toBe(true);
+  });
+  it('rechaza reservas de caminata inválidas', () => {
+    for (const reserved of [-1, Number.NaN, Number.POSITIVE_INFINITY, profile.minutes + 1])
+      expect(checkAdditionalSet(draft(), 0, profile, [], NOW, reserved).allowed).toBe(false);
+  });
   it.each(['intermediate', 'advanced'] as const)(
     'permite dos series normales de %s sin confundirlas con un recorte',
     (level) => {

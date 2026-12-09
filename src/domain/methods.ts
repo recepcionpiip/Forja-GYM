@@ -110,10 +110,18 @@ export function methodAvailability(
   profile: Profile,
   history: Session[],
   now = Date.now(),
+  reservedMinutes = 0,
 ): { allowed: boolean; reason: string } {
   const deny = (reason: string) => ({ allowed: false, reason });
   const entry = session.exercises[exerciseIndex];
-  if (!entry || !Number.isFinite(now) || !(method in METHOD_INFO))
+  if (
+    !entry ||
+    !Number.isFinite(now) ||
+    !(method in METHOD_INFO) ||
+    !Number.isFinite(reservedMinutes) ||
+    reservedMinutes < 0 ||
+    reservedMinutes > profile.minutes
+  )
     return deny('No se pudo verificar este método.');
   if (session.status !== 'active') return deny('Continuá la sesión para elegir un método.');
   if (
@@ -131,11 +139,30 @@ export function methodAvailability(
       'Ya ingresaste datos en este ejercicio. Conservá su método para no perder ni reinterpretar registros.',
     );
   if (method === methodOf(entry.prescription)) return deny('Este método ya está seleccionado.');
-  if (method === 'standard')
+  if (method === 'standard') {
+    const restored = entry.basePrescription ?? entry.prescription;
+    const restoredMinutes =
+      5 +
+      reservedMinutes +
+      session.exercises.reduce(
+        (sum, item, index) =>
+          sum +
+          methodMinutes(
+            index === exerciseIndex
+              ? { ...restored, method: 'standard' }
+              : { ...item.prescription, sets: item.sets.length },
+          ),
+        0,
+      );
+    if (restoredMinutes > profile.minutes + 1e-9)
+      return deny(
+        'Restaurar las series originales excedería el tiempo disponible, incluida la caminata reservada. Revisá las series adicionales de otros ejercicios antes de restaurarlas.',
+      );
     return {
       allowed: true,
       reason: 'Restaurar las series originales sin cambiar el programa ni el historial.',
     };
+  }
   if (methodOf(entry.prescription) !== 'standard')
     return deny('Volvé primero a las series tradicionales antes de elegir otro método especial.');
   if (profile.age < 18 || profile.level === 'beginner')
@@ -239,7 +266,7 @@ export function methodAvailability(
     );
   const p = proposedPrescription(method, original);
   const volume = calculateSessionVolume(recent);
-  let minutes = 5;
+  let minutes = 5 + reservedMinutes;
   for (const [i, e] of session.exercises.entries()) {
     const item = getExercise(e.exerciseId);
     const target = i === exerciseIndex ? p : { ...e.prescription, sets: e.sets.length };
@@ -258,9 +285,9 @@ export function methodAvailability(
     return deny(
       `El método superaría el presupuesto de siete días para ${over.map((m) => MUSCLE_LABELS[m]).join(', ')}. Se reserva también todo el trabajo pendiente.`,
     );
-  if (minutes > profile.minutes)
+  if (minutes > profile.minutes + 1e-9)
     return deny(
-      'El método excedería la duración disponible. Conservá las series previstas o revisá el tiempo en tu perfil antes de una nueva sesión.',
+      'El método excedería la duración disponible, incluida la caminata reservada. Conservá las series previstas o revisá el tiempo en tu perfil antes de una nueva sesión.',
     );
   return {
     allowed: true,
@@ -276,8 +303,17 @@ export function applyTrainingMethod(
   profile: Profile,
   history: Session[],
   now = Date.now(),
+  reservedMinutes = 0,
 ): Session {
-  const eligibility = methodAvailability(method, session, exerciseIndex, profile, history, now);
+  const eligibility = methodAvailability(
+    method,
+    session,
+    exerciseIndex,
+    profile,
+    history,
+    now,
+    reservedMinutes,
+  );
   if (!eligibility.allowed) throw new Error(eligibility.reason);
   const entry = session.exercises[exerciseIndex];
   const original = entry.basePrescription ?? entry.prescription;

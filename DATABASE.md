@@ -27,6 +27,12 @@ Aceptación: cargar respaldos anteriores sin campos nuevos, roundtrip IndexedDB/
 
 Antes de importar, validar énfasis conocido y coherente con el tipo de día, IDs únicos incluidos en la sesión planificada y un músculo principal compatible; la cantidad real no supera el objetivo. El nombre y los músculos deben identificar un grupo canónico de `focus.ts`, con una familia distinta por variante. Tres presses equivalentes no se admiten como tres variantes complementarias. Las preferencias de todo el cuerpo o piernas/glúteos usan `Profile.priorities`, sin campo nuevo. El desglose directo/indirecto es derivado, no persistido como medición.
 
+## Caminata 0.4, compatible con esquema 1
+
+`Plan.walkingVersion?: 1` identifica programas revisados para incorporar caminata, incluso cuando una restricción o falta de tiempo impide asignarla. `PlanDay.walk?` guarda minutos sugeridos enteros (5–20 admitidos), intensidad planificada `easy` y nota. La duración del día incluye ese bloque. No se agregan resultados ficticios ni se transforman planes anteriores.
+
+`CardioLog.planId?` y `dayId?` se guardan juntos para una caminata del programa: ambos deben existir y el día tener caminata programada. Sólo un registro por plan/día/fecha; la duración real admite 1–300 minutos y puede ser menor que la sugerida. La intensidad real conserva easy/moderate/hard. Cardio manual omite ambos vínculos. Rutinas y entrenamiento leen el mismo registro; finalizar fuerza no lo copia ni duplica. Desmarcar elimina sólo ese registro enlazado. Los respaldos preservan estas relaciones, admiten datos anteriores y rechazan enlaces incompletos, huérfanos o duplicados antes de escribir.
+
 ## Garantías
 
 Importación: tamaño máximo 50 MB, esquema completo, rangos, referencias a ejercicios/planes/días, IDs únicos, estados y coherencia de fechas. Versión desconocida rechazada sin modificar datos. Reemplazo confirmado por usuario y escrito en una única transacción. Exportar antes de cambiar de dispositivo/origen. Fotos ≤2 MB por carga (data URL ≤3 millones de caracteres); respaldos contienen datos personales y no están cifrados.

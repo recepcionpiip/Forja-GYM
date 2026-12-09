@@ -331,6 +331,38 @@ describe('elegibilidad explícita de métodos optativos', () => {
 });
 
 describe('volumen y tiempo reservados por el método', () => {
+  it.each(METHODS)('protege la caminata al comprobar y aplicar %s', (method) => {
+    const current = draft();
+    const p = profile({ minutes: 20 });
+    expect(methodAvailability(method, current, 0, p, cleanHistory(), NOW, 0).allowed).toBe(true);
+    expect(methodAvailability(method, current, 0, p, cleanHistory(), NOW, 15)).toMatchObject({
+      allowed: false,
+      reason: expect.stringContaining('caminata reservada'),
+    });
+    const before = structuredClone(current);
+    expect(() => applyTrainingMethod(method, current, 0, p, cleanHistory(), NOW, 15)).toThrow(
+      'caminata reservada',
+    );
+    expect(current).toEqual(before);
+  });
+  it('no restaura series originales ignorando los minutos reservados', () => {
+    const special = applyTrainingMethod('ladder', draft(), 0, profile(), cleanHistory(), NOW);
+    expect(
+      methodAvailability('standard', special, 0, profile({ minutes: 20 }), [], NOW).allowed,
+    ).toBe(true);
+    expect(
+      methodAvailability('standard', special, 0, profile({ minutes: 20 }), [], NOW, 10),
+    ).toMatchObject({ allowed: false, reason: expect.stringContaining('caminata reservada') });
+    expect(() =>
+      applyTrainingMethod('standard', special, 0, profile({ minutes: 20 }), [], NOW, 10),
+    ).toThrow('caminata reservada');
+  });
+  it('rechaza reservas inválidas sin mutar ni convertir el ejercicio', () => {
+    for (const reserved of [-1, Number.NaN, Number.POSITIVE_INFINITY, 61])
+      expect(
+        methodAvailability('ladder', draft(), 0, profile(), cleanHistory(), NOW, reserved).allowed,
+      ).toBe(false);
+  });
   it.each(['intermediate', 'advanced'] as const)(
     'respeta el límite semanal de %s y reserva cinco tramos',
     (level) => {
