@@ -2,7 +2,7 @@
 
 ## 0.5.0 — 2026-12-09
 
-Superseries guiadas y tempo 3–1–1–0 implementados tras definir requisitos. Pareja opcional A/B, transición/descanso, registro individual, pausa, historial y respaldos. Tempo explícito con reserva temporal y cargas revisables. Sin combinar métodos ni sumar series; 295 unitarias y 45 recorridos móviles aprobados localmente. Publicación final pendiente.
+Superseries guiadas y tempo 3–1–1–0 implementados tras definir requisitos. Pareja opcional A/B, transición/descanso, registro individual, pausa, historial y respaldos. Tempo explícito con reserva temporal y cargas revisables. Sin combinar métodos ni sumar series; 295 unitarias y 45 recorridos móviles aprobados localmente y en CI final sin reintentos. Publicada y verificada la versión 0.5.0 en HTTPS, incluida recarga offline. Corregida la sincronización de la prueba que recargaba antes de confirmar la escritura de la serie.
 
 ## 0.4.0 — 2026-12-09
 

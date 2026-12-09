@@ -4,7 +4,9 @@
 
 Implementados SUP-01/02, TMP-01/02 y DATA-04, definidos antes de los módulos. Superseries opcionales con pareja recíproca, orden A/B, descanso y restauración atómica. Tempo 3–1–1–0 con guía explícita y cinco segundos por repetición en el presupuesto. Historial, respaldos y separación de métodos conservados. No requieren regenerar rutinas.
 
-- 295 pruebas unitarias y 45 recorridos funcionales móviles aprobados localmente; compilación y formato correctos. Incluyen orden A/B, descansos, bloqueo de cambios con datos, pausa, recarga offline, historial, respaldo y principiantes. Publicación HTTPS pendiente.
+- **0.5.0 publicada y verificada en HTTPS**. Commit [`6ab26cf`](https://github.com/recepcionpiip/Forja-GYM/commit/6ab26cfefe8daaa80c41bf0a327b53ecaf638569), [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48352109435) y [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48352772131).
+- 295 pruebas unitarias y 45 recorridos funcionales móviles aprobados localmente y en CI final sin reintentos; compilación y formato correctos. Incluyen orden A/B, descansos, bloqueo de cambios con datos, pausa, recarga offline, historial, respaldo y principiantes. La prueba de tempo espera ahora la confirmación en IndexedDB antes de recargar; nueve repeticiones locales adicionales aprobadas.
+- `pnpm test:pwa` sobre la URL pública exigió versión 0.5.0: manifest, PNG, scope, recarga offline, 61 ejercicios y viewport de 320 px correctos, sin errores JavaScript. Pruebas en teléfonos físicos pendientes.
 - Una pareja por sesión o un ejercicio con otro método, sin combinarlos; dos exposiciones limpias y recuperación adecuada. No se agregan series ni se prescriben kilos.
 - Capturas móviles inspeccionadas. Tempo no mide movimiento ni tiene metrónomo. Superseries sólo unen ejercicios elegibles ya presentes; no generan nuevas parejas en la rutina base. El presupuesto mantiene descansos completos como reserva conservadora.
 

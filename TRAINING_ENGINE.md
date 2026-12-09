@@ -1,6 +1,6 @@
 # Motor de entrenamiento — FORJA GYM
 
-Versión de reglas: 0.4. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
+Versión de reglas: 0.5. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
 
 ## Propósito y límites
 
