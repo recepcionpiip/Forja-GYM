@@ -2,10 +2,13 @@
 
 ## Ampliación 0.3.0 — 2026-12-09
 
-Implementados los requisitos FOC-01/04, BAL-01/03/04, DATA-03 y SET-03 definidos antes de sus cambios: reparto semanal, tres variantes de grupos protagonistas en días fuertes, reducción liviana, niveles diferenciados, prioridades explícitas y ninguna asignación por sexo. Catálogo de 61 ejercicios. Publicación y verificación HTTPS de esta versión pendientes en este punto del historial.
+Implementados los requisitos FOC-01/04, BAL-01/03/04, DATA-03 y SET-03 definidos antes de sus cambios: reparto semanal, tres variantes de grupos protagonistas en días fuertes, reducción liviana, niveles diferenciados, prioridades explícitas y ninguna asignación por sexo. Catálogo de 61 ejercicios. **Versión 0.3.0 publicada y verificada en HTTPS** el 2026-12-09.
+
+- Commit publicado: [`703564f`](https://github.com/recepcionpiip/Forja-GYM/commit/703564fd9bee7814a02fc589546ecb7727e691a4). [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48336524967): 227 unitarias y 27 funcionales, sin reintentos fallidos. [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48337016883).
+- `pnpm test:pwa` sobre [la URL pública](https://recepcionpiip.github.io/Forja-GYM/), exigiendo versión 0.3.0: manifest, iconos PNG, scope, biblioteca de 61 ejercicios, recarga offline y viewport de 320 px correctos; sin errores JavaScript.
 
 - `pnpm test`: **227/227** unitarias aprobadas: motor 52, familias complementarias 2, métodos 63, preparación 24, series adicionales 20, métricas 18 y repositorio 48.
-- `pnpm build`: TypeScript y PWA de producción correctos. `pnpm test:e2e`: **27/27** flujos locales aprobados en WebKit/iPhone, Chromium/iPhone y Chromium/Android. Incluyen edición de prioridades/perfil, aviso tras recarga, actualización explícita, historial y desglose semanal. CI repetirá la suite sobre el SHA exacto antes de publicar.
+- `pnpm build`: TypeScript y PWA de producción correctos. `pnpm test:e2e`: **27/27** flujos locales aprobados en WebKit/iPhone, Chromium/iPhone y Chromium/Android. Incluyen edición de prioridades/perfil, aviso tras recarga, actualización explícita, historial y desglose semanal. CI repitió y aprobó la suite sobre el SHA exacto antes de publicar.
 - Pruebas de respaldos de 378 combinaciones de nivel, días, minutos, equipo y preparación: preservan énfasis/focos; planes anteriores siguen admitidos. Se rechazan variantes redundantes presentadas como cobertura completa.
 - Intermedio, cinco días automáticos, equipo completo y 60 minutos: bloques fuertes de pecho/tríceps, espalda/bíceps y cuádriceps/femorales cumplen 3/3 variantes; días fuertes 49/49/49 min y livianos 34/31. Bíceps: 7 series directas + 4 indirectas ponderadas. Los 14 grupos tienen aporte estimado, sin afirmar trabajo directo lumbar donde sólo hay indirecto.
 - En ese perfil, prioridad piernas/glúteos suma una serie directa de cuádriceps y una de femorales; glúteos aumenta por la contribución de ambos movimientos. Conserva torso y abdomen, tiempo ≤60 y topes semanales. También verificados avanzado por grupos, PPL de seis días, equipo limitado y limitaciones.

@@ -2,7 +2,7 @@
 
 ## 0.3.0 — 2026-12-09
 
-Implementados y verificados localmente: focos musculares y reparto semanal, definidos en SPEC antes de implementar. Días fuertes buscan tres variantes complementarias por grupo protagonista dentro del presupuesto; livianos y adaptación usan menos dosis. Se conserva recuperación y no se prescriben kilos por nivel ni sexo. Publicación HTTPS de esta versión pendiente en este punto del historial.
+Publicados y verificados en HTTPS: focos musculares y reparto semanal, definidos en SPEC antes de implementar. Días fuertes buscan tres variantes complementarias por grupo protagonista dentro del presupuesto; livianos y adaptación usan menos dosis. Se conserva recuperación y no se prescriben kilos por nivel ni sexo. CI aprobó 227 unitarias y 27 recorridos; la comprobación pública confirmó la versión 0.3.0, los 61 ejercicios y recarga offline.
 
 - Revisión del presupuesto de accesorios para no desplazar bíceps u otros grupos por transportes/muñecas tempranos.
 - Preferencias explícitas de todo el cuerpo o piernas/glúteos; aviso persistente de perfil distinto al plan y nueva versión con historial conservado.
