@@ -1,0 +1,38 @@
+# Tareas y estado — FORJA GYM 0.1.0
+
+Actualizado: 2026-12-09. Los requisitos y criterios se definieron en SPEC.md antes de implementar. Entrega: primera versión funcional, con publicación inicial en GitHub Pages **en curso**. Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). URL HTTPS prevista: [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/); su disponibilidad y verificación pública están pendientes.
+
+| Fase | Resultado entregado                                                                                                                      | Estado                                                            |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1    | Nueve documentos SDD, fuentes solicitadas y ciencia primaria verificada, contratos y diseño                                              | Implementado                                                      |
+| 2    | 55 ejercicios originales, 14 grupos musculares, estructuras de organización, equipo, restricciones, tiempo y volumen                     | Implementado como biblioteca inicial                              |
+| 3    | Interfaz móvil grafito/lima, cinco destinos, perfil adulto completo, búsqueda/filtros y generación explicada                             | Implementado                                                      |
+| 4    | Series reales, kg/reps/RIR, técnica/molestias, sustitución, agregar/quitar, borrador persistente, pausa y descanso                       | Implementado                                                      |
+| 5    | Doble progresión revisable, historial de programas/sesiones, revisión a seis semanas, estancamiento y descarga                           | Implementado; periodización avanzada pendiente                    |
+| 6    | Gráficos de peso/carga en ventanas 7/30 días y año, series por músculo, récords, asistencia, duración, tonelaje, medidas, fotos y cardio | Implementado; comparativas avanzadas pendientes                   |
+| 7    | IndexedDB, respaldos validados, manifest, PNG, SW offline, CI y publicación manual Pages                                                 | Implementado y probado en navegador; instalación física pendiente |
+
+## Verificaciones ejecutadas
+
+- `pnpm test`: **123/123** pruebas unitarias, cinco archivos. Motor 28, preparación de sesión 24, presupuesto al agregar series 16, métricas 18, persistencia/respaldos 37.
+- `pnpm build`: TypeScript estricto y compilación de producción correctos; nueve recursos locales precacheados.
+- `pnpm test:e2e`: **15/15** recorridos aprobados, cinco casos en iPhone emulado con WebKit, iPhone emulado con Chromium y Pixel/Android emulado con Chromium.
+- Casos de motor: principiante, intermedio cinco días, avanzado, 1–7 días y todos los objetivos, equipo limitado, restricciones, recomposición, progresión, sustituciones y topes semanales. Borradores y sesiones parciales no inventan cumplimiento ni habilitan aumentos.
+- Persistencia: recarga, exportar → eliminar → importar, respaldo inválido que preserva datos, referencias/IDs y rangos. Fotos, cardio y medidas cubiertos en roundtrip de repositorio; recorrido visual completo de fotos/perímetros todavía requiere prueba manual.
+- Offline real en navegador: desconexión del contexto y recarga, biblioteca, navegación y perfil persistentes. Corregido el cache miss de CSS/JS con `Vary: Origin` en Chromium, sin depender de la caché HTTP.
+- `scripts/check-pwa.mjs`: manifest, iconos PNG, scope, recursos offline y vista de 320 px; verificada la subruta `/Forja-GYM/` de un build equivalente a GitHub Pages. Corregido el desbordamiento del calendario en pantallas pequeñas.
+- Inspección visual de capturas móviles y escritorio. Foco/Escape/Tab del modal de ejercicios probado. No se afirma certificación WCAG ni prueba física.
+
+## Pendientes y límites explícitos
+
+1. **Revisión profesional independiente del contenido y del motor.** La validación de datos y pruebas no equivalen a validación clínica. Restricciones y ventanas 24/48 h son heurísticas conservadoras, no rehabilitación ni medición fisiológica.
+2. **Ampliar a más de 200 ejercicios** con revisión y medios de licencia verificada. Actualmente 55, instrucciones originales y mapa SVG propio, sin videos. Sentadilla y banca con barra se pueden consultar pero no se generan hasta registrar rack/seguros.
+3. **Instalar y usar en iPhone y Android físicos.** Probar cambio de app, bloqueo de pantalla, recuperación del borrador, cuotas/expulsión de almacenamiento, VoiceOver/TalkBack y modo avión. El descanso no garantiza notificaciones en segundo plano.
+4. **Completar y verificar la publicación HTTPS.** Repositorio público creado, rama `main`, commit inicial `322c3b2e0bb06948614dd6b0aa9c5ac40edb3568` y Pages configurado con GitHub Actions. Despliegue inicial en curso hacia [https://recepcionpiip.github.io/Forja-GYM/](https://recepcionpiip.github.io/Forja-GYM/). Falta confirmar el resultado de Actions y verificar la aplicación publicada, sus recursos y el acceso offline. README incluye instalación desde Safari y traslado manual de respaldos desde localhost; no existe migración automática de datos entre orígenes.
+5. **Evolución del motor.** No aumenta automáticamente volumen a largo plazo ni cambia nivel de experiencia; conserva ejercicios productivos, sugiere cargas y revisiones y recorta ante fatiga. Sin periodización competitiva, planificación nutricional, análisis de técnica ni calorías calculadas. Objetivo secundario influye sólo en cardio compatible; intervalos sólo recomendación contextual, sin protocolo automático.
+6. **Sincronización y seguridad futura.** Sin backend, cuentas, cifrado propio, telemetría ni wearables. Datos por navegador/origen; exportar respaldos. Web Locks evita segunda pestaña editora si está disponible; no hay fusión de cambios.
+7. **Métricas avanzadas.** Peso y carga tienen gráficos; asistencia/duración/frecuencia y estímulo se agregan por período. No hay comparador de perímetros ni evolución temporal individual de cada músculo en un gráfico dedicado; no inferir grasa o músculo.
+
+## Criterio para continuar
+
+Cada módulo nuevo comienza actualizando SPEC y su documento de dominio, luego implementación y verificación. No activar funciones ficticias ni marcar los pendientes anteriores como completados por el solo hecho de tener componentes o tests.

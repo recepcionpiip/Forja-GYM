@@ -1,2 +1,126 @@
-# Forja-GYM
-PWA de entrenamiento personal con rutinas explicables, registro local y funcionamiento sin conexión. React, TypeScript e IndexedDB.
+# FORJA GYM
+
+Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
+
+Primera versión funcional **0.1.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). La publicación inicial en GitHub Pages está **en curso**. Dirección HTTPS prevista: [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). La disponibilidad pública y la verificación del despliegue todavía no están confirmadas en este estado de la documentación.
+
+## Ejecutar el proyecto
+
+Requisitos: **Node.js 24**, **pnpm 11.25.0** y un navegador moderno. Si tu instalación de Node incluye npm y todavía no tenés pnpm, podés instalarlo con `npm install --global pnpm@11.25.0`. Conservá `pnpm-lock.yaml` en Git para obtener instalaciones reproducibles.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Abrí la dirección que imprime Vite, normalmente `http://localhost:5173`. El servidor de desarrollo escucha en la red local para probar el diseño desde un celular conectado a la misma red. Una IP local servida por HTTP **no** verifica la instalación PWA ni el funcionamiento del service worker: esas pruebas requieren HTTPS o localhost en el mismo dispositivo.
+
+```sh
+pnpm test
+pnpm build
+pnpm preview
+```
+
+La compilación ejecuta TypeScript y genera `dist/`, incluido el service worker con caché de los archivos de la versión. La vista previa utiliza normalmente `http://localhost:4173`. El modo offline corresponde a la compilación de producción; no se registra el service worker en `pnpm dev`.
+
+Para las pruebas funcionales:
+
+```sh
+pnpm exec playwright install chromium webkit
+pnpm test:e2e
+```
+
+En Linux, si faltan bibliotecas del sistema: `pnpm exec playwright install --with-deps chromium webkit`. La configuración de Playwright controla el servidor de prueba. Ejecutar WebKit en una computadora no sustituye probar Safari en un iPhone real.
+
+Con `pnpm preview` ya abierto, `pnpm test:pwa` comprueba manifest, iconos, scope, carga sin conexión y diseño a 320 px, y guarda capturas en `artifacts/`. Para una subruta, configurá `FORJA_TEST_URL` con la URL completa y barra final. `pnpm format:check` verifica formato; `pnpm format` lo aplica.
+
+## Usar FORJA
+
+1. Completá el perfil y tus preferencias. La generación automatizada está disponible a partir de los 18 años.
+2. Revisá el programa, el equipo requerido y las advertencias. Los primeros pesos se eligen mediante técnica y esfuerzo: la app no los calcula con tu peso corporal o sexo.
+3. Iniciá una sesión y registrá cargas, repeticiones, RIR, técnica y molestias. Marcá únicamente las series realizadas. Podés pausar y reanudar el borrador.
+4. Finalizá para guardar el historial. Una propuesta de progresión se revisa antes de usarla; no modifica automáticamente cargas ni datos previos.
+5. Consultá progreso y registrá medidas/cardio cuando lo desees. Fuerza, peso y perímetros son indicadores separados; no equivalen a una medición directa de masa muscular o grasa.
+
+Ante dolor, mareo o una contraindicación, detené la actividad y buscá orientación apropiada. Las exclusiones por zona corporal son filtros conservadores; no evalúan una lesión ni diseñan rehabilitación.
+
+## Instalar en iPhone o Android
+
+La primera apertura debe completarse **con conexión** para descargar todos los archivos. Volvé a abrir desde el icono instalado y verificá que cargue antes de salir sin conexión.
+
+En **iPhone**, una vez confirmado el despliegue, abrí [FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/) en Safari, tocá **Compartir → Agregar a inicio** y confirmá. En versiones que muestran la opción, mantené **Abrir como app web** activada. Si no aparece la acción, revisá la lista de acciones de Compartir. Abrí el nuevo icono con conexión y esperá que la app indique que está lista para offline. [Instrucciones de Apple](https://support.apple.com/guide/iphone/iphea86e5236/ios).
+
+En **Android**, abrí la dirección en Chrome y usá el menú **Instalar y crear acceso directo → Instalar**, o el aviso equivalente disponible en tu versión. [Instrucciones de Google](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=es).
+
+Para verificar offline: abrí la instalación con conexión, esperá que termine la carga, cerrala, activá modo avión y abrila nuevamente. Comprobá biblioteca, perfil y un borrador; luego restaurá la conexión. No borres los datos del sitio como parte de esta prueba. El navegador puede liberar almacenamiento: exportá respaldos periódicamente.
+
+El cronómetro recalcula el tiempo restante al volver a la app, pero el sistema puede suspender JavaScript en segundo plano. No hay alarma garantizada con la pantalla bloqueada. Para actualizar, finalizá o pausá la sesión, cerrá todas las ventanas de FORJA y abrí de nuevo con conexión.
+
+## Datos y respaldos
+
+Los datos de perfil, entrenamiento, medidas, cardio y fotografías opcionales se guardan localmente en IndexedDB. No hay cuentas, servidor de sincronización, analítica ni envío de información personal implementados. Una foto permanece dentro de los datos locales y también puede formar parte de un respaldo.
+
+Desde Perfil se puede exportar un JSON, importar uno compatible y eliminar los datos. La importación **reemplaza** el estado local; exportá antes si querés conservar la versión actual. El archivo se valida antes de guardarse, incluyendo versión, rangos e integridad de referencias. Respaldos inválidos deben dejar el estado anterior intacto.
+
+Los datos y respaldos **no están cifrados por FORJA**. Guardá los archivos en un lugar de tu confianza y no los agregues al repositorio. El límite de importación es aproximadamente 50 MB de texto; las fotos pueden consumir rápidamente la cuota del navegador. Borrar los datos no elimina los respaldos que hayas descargado por separado.
+
+Usá una sola pestaña/instancia activa. Cuando está disponible Web Locks, FORJA bloquea una segunda pestaña editora; sin esa API no resuelve ediciones simultáneas. Cada navegador, dispositivo y origen tiene almacenamiento independiente; cambiar de dominio o de puerto no traslada automáticamente los datos. Exportar/importar permite trasladarlos manualmente.
+
+### Trasladar datos de localhost al iPhone
+
+1. En la computadora, abrí la misma dirección local que utilizaste para registrar datos, por ejemplo `http://127.0.0.1:4173/`. `localhost` y `127.0.0.1` son orígenes distintos y pueden tener datos diferentes.
+2. Entrá en **Perfil → Exportar respaldo** y conservá el JSON. No borres los datos locales todavía.
+3. Trasladá el archivo al iPhone mediante un medio privado de tu elección y guardalo en Archivos. No lo subas al repositorio público: puede contener información personal y fotografías.
+4. Después de instalar FORJA desde la dirección HTTPS, abrí la app desde su icono y usá **Perfil → Importar respaldo** para seleccionar el JSON. Importalo en la instancia donde vas a entrenar; no asumas que Safari y la app instalada comparten datos.
+5. Confirmá el reemplazo y comprobá perfil, rutinas e historial. Si ya tenías datos en la instalación de destino, exportalos antes: la importación reemplaza, no combina, los datos existentes.
+
+## Publicación gratuita mediante HTTPS
+
+Se incluye `.github/workflows/pages.yml` con activación **manual**. El repositorio [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM) ya fue creado con rama `main`, y Pages está configurado con **GitHub Actions** como origen. La publicación inicial está en curso; revisar el resultado en [Actions](https://github.com/recepcionpiip/Forja-GYM/actions) antes de darla por disponible. GitHub Pages está disponible para repositorios públicos con GitHub Free. [Condiciones y configuración oficial](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+1. Subí el proyecto a un repositorio de GitHub junto con `pnpm-lock.yaml`; no subas `node_modules`, `dist` ni respaldos personales.
+2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions**.
+3. Ejecutá primero el workflow **Verificar FORJA GYM** y revisá el resultado.
+4. En **Actions → Publicar FORJA GYM en Pages → Run workflow**, elegí la rama a publicar. La ruta vacía usa `/<nombre-del-repositorio>/`. Para un repositorio de sitio raíz `usuario.github.io` o un dominio propio de raíz, ingresá `/`.
+5. Abrí la dirección HTTPS informada por el despliegue y verificá instalación, carga y funcionamiento sin conexión en ambos sistemas móviles.
+
+Vite recibe la ruta mediante `VITE_BASE_PATH`; la publicación prevista en `https://recepcionpiip.github.io/Forja-GYM/` necesita `/Forja-GYM/`. [Guía oficial de Vite](https://vite.dev/guide/static-deploy.html#github-pages). Para reproducirla localmente en PowerShell:
+
+```powershell
+$env:VITE_BASE_PATH = '/Forja-GYM/'
+pnpm build
+pnpm preview
+# Al terminar la comprobación, eliminar la variable de esta terminal:
+Remove-Item Env:VITE_BASE_PATH
+```
+
+El workflow de CI ejecuta pruebas unitarias, compilación y pruebas funcionales en cada push/PR. El workflow de Pages prueba y compila antes de publicar. El proyecto no necesita claves secretas de APIs de entrenamiento; Pages usa los permisos de despliegue de GitHub Actions.
+
+## Desarrollo mediante especificaciones
+
+Antes de cambiar un módulo, actualizar sus requisitos y criterios de aceptación, implementar, verificar y registrar el resultado.
+
+| Documento                                | Contenido                                                      |
+| ---------------------------------------- | -------------------------------------------------------------- |
+| [SPEC.md](SPEC.md)                       | Alcance funcional y criterios de aceptación.                   |
+| [ARCHITECTURE.md](ARCHITECTURE.md)       | Capas, responsabilidades y evolución hacia backend.            |
+| [TRAINING_ENGINE.md](TRAINING_ENGINE.md) | Reglas del motor, progresión y límites.                        |
+| [DATABASE.md](DATABASE.md)               | Entidades, persistencia y respaldos.                           |
+| [DESIGN.md](DESIGN.md)                   | Sistema visual y accesibilidad.                                |
+| [SOURCES.md](SOURCES.md)                 | Fuentes consultadas y distinción entre evidencia y heurística. |
+| [TASKS.md](TASKS.md)                     | Estado de desarrollo y verificaciones.                         |
+| [CHANGELOG.md](CHANGELOG.md)             | Historial de versiones.                                        |
+
+El motor y el catálogo residen en `src/domain/`; la persistencia se concentra en `src/data/`. El almacenamiento local podrá sustituirse o complementarse con un repositorio remoto en una versión posterior. No hay sincronización implementada actualmente.
+
+## Límites de esta versión
+
+- Biblioteca inicial ampliable; llegar a más de 200 ejercicios y obtener revisión profesional independiente permanece pendiente. Las instrucciones son originales y no se importan imágenes protegidas.
+- El motor utiliza reglas y autoinforme; no observa técnica, diagnostica fatiga ni garantiza resultados. No cubre programación clínica, rehabilitación o competición especializada.
+- No hay backend, sincronización, cuentas, cifrado propio, fusión de cambios concurrentes ni integración con dispositivos de salud. Web Locks bloquea una segunda pestaña editora cuando la plataforma lo permite.
+- La adaptación implementada cubre doble progresión, recortes por recuperación/volumen y descarga revisable. La periodización competitiva y el aumento automático de volumen a largo plazo están pendientes; el objetivo secundario sólo ajusta cardio compatible.
+- Las fotografías opcionales se guardan localmente; no se hace análisis de composición corporal ni procesamiento inteligente de imágenes.
+- PWA offline depende de una carga inicial completa y almacenamiento disponible. La instalación y uso diario en iPhone/Android físicos requieren validación manual; las pruebas de navegador no constituyen certificación de dispositivos.
+- No se entregan dietas, estimaciones exactas de calorías ni recomendaciones médicas. Los indicadores de volumen indirecto y recuperación son aproximaciones explicadas en las especificaciones.

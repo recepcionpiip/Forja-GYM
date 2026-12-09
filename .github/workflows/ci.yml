@@ -1,0 +1,38 @@
+name: Verificar FORJA GYM
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Instalar dependencias del lockfile
+        run: pnpm install --frozen-lockfile
+      - name: Pruebas de dominio y persistencia
+        run: pnpm test
+      - name: Verificar formato
+        run: pnpm format:check
+      - name: Compilar aplicación y service worker
+        run: pnpm build
+      - name: Instalar navegadores de prueba
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Pruebas funcionales
+        run: pnpm test:e2e

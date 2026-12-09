@@ -1,0 +1,639 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  Clock3,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Repeat2,
+  Save,
+  ShieldAlert,
+  Timer,
+  X,
+} from 'lucide-react';
+import { getExercise } from '../domain/exercises';
+import { getAlternatives, recommendProgression } from '../domain/engine';
+import { checkAdditionalSet } from '../domain/set-budget';
+import {
+  MUSCLE_LABELS,
+  type LoggedSet,
+  type Profile,
+  type Session,
+  type SessionExercise,
+} from '../domain/types';
+
+interface Props {
+  session: Session;
+  profile: Profile;
+  history: Session[];
+  onChange: (session: Session) => void;
+  onFinish: () => void;
+  onClose: () => void;
+}
+const clock = (seconds: number) =>
+  `${Math.floor(Math.max(0, seconds) / 60)
+    .toString()
+    .padStart(2, '0')}:${Math.floor(Math.max(0, seconds) % 60)
+    .toString()
+    .padStart(2, '0')}`;
+const newSet = (rir: number): LoggedSet => ({
+  id: crypto.randomUUID(),
+  weight: 0,
+  reps: 0,
+  rir,
+  completed: false,
+  technique: false,
+  pain: false,
+});
+const numeric = (value: string, max: number, integer = false) => {
+  const parsed = Number(value);
+  return Number.isFinite(parsed)
+    ? Math.min(max, Math.max(0, integer ? Math.floor(parsed) : parsed))
+    : 0;
+};
+
+export default function Workout({ session, profile, history, onChange, onFinish, onClose }: Props) {
+  const [now, setNow] = useState(Date.now());
+  const [error, setError] = useState('');
+  const [substituting, setSubstituting] = useState<string | null>(null);
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+  const paused = session.status === 'paused';
+  const seconds =
+    session.elapsedSeconds +
+    (session.status === 'active' && session.runningSince
+      ? Math.max(0, Math.floor((now - session.runningSince) / 1000))
+      : 0);
+  const rest = session.restEndsAt ? Math.max(0, Math.ceil((session.restEndsAt - now) / 1000)) : 0;
+  const sets = session.exercises.flatMap((exercise) => exercise.sets);
+  const completed = sets.filter((set) => set.completed).length;
+  const hasPain = sets.some((set) => set.pain) || session.discomfort.trim().length > 0;
+
+  function changeExercise(index: number, value: SessionExercise, extra: Partial<Session> = {}) {
+    onChange({
+      ...session,
+      ...extra,
+      exercises: session.exercises.map((exercise, position) =>
+        position === index ? value : exercise,
+      ),
+    });
+  }
+  function changeSet(exerciseIndex: number, setIndex: number, changes: Partial<LoggedSet>) {
+    const exercise = session.exercises[exerciseIndex];
+    const previous = exercise.sets[setIndex];
+    const next = { ...previous, ...changes };
+    // Editing a recorded result requires re-confirming that set.
+    if (
+      changes.completed === undefined &&
+      ('weight' in changes || 'reps' in changes || 'rir' in changes)
+    )
+      next.completed = false;
+    changeExercise(exerciseIndex, {
+      ...exercise,
+      sets: exercise.sets.map((set, index) => (index === setIndex ? next : set)),
+    });
+  }
+  function completeSet(exerciseIndex: number, setIndex: number) {
+    setError('');
+    const exercise = session.exercises[exerciseIndex];
+    const set = exercise.sets[setIndex];
+    if (
+      !set.completed &&
+      (!Number.isFinite(set.reps) ||
+        set.reps <= 0 ||
+        set.reps > 300 ||
+        !Number.isFinite(set.weight) ||
+        set.weight < 0 ||
+        set.weight > 1000 ||
+        !Number.isFinite(set.rir) ||
+        set.rir < 0 ||
+        set.rir > 10)
+    ) {
+      setError(
+        'Ingresá las repeticiones o segundos realizados antes de completar la serie. Revisá también kg y RIR.',
+      );
+      return;
+    }
+    changeExercise(
+      exerciseIndex,
+      {
+        ...exercise,
+        sets: exercise.sets.map((item, index) =>
+          index === setIndex ? { ...item, completed: !item.completed } : item,
+        ),
+      },
+      {
+        restEndsAt: set.completed
+          ? session.restEndsAt
+          : Date.now() + exercise.prescription.restSeconds * 1000,
+      },
+    );
+    setNow(Date.now());
+  }
+  function pauseResume() {
+    const timestamp = Date.now();
+    if (paused) onChange({ ...session, status: 'active', runningSince: timestamp });
+    else
+      onChange({
+        ...session,
+        status: 'paused',
+        elapsedSeconds:
+          session.elapsedSeconds +
+          (session.runningSince
+            ? Math.max(0, Math.floor((timestamp - session.runningSince) / 1000))
+            : 0),
+        runningSince: undefined,
+        restEndsAt: undefined,
+      });
+    setNow(timestamp);
+  }
+  function finish() {
+    if (!completed) {
+      setError(
+        'Completá al menos una serie para guardar el entrenamiento. Podés volver y continuar más tarde.',
+      );
+      return;
+    }
+    if (
+      completed < sets.length &&
+      !window.confirm(
+        `Completaste ${completed} de ${sets.length} series. ¿Guardar esta sesión como parcial? Las series pendientes no sumarán volumen.`,
+      )
+    )
+      return;
+    onFinish();
+  }
+  function addSeries(exerciseIndex: number) {
+    const budget = checkAdditionalSet(session, exerciseIndex, profile, history);
+    if (!budget.allowed) {
+      setError(budget.reason);
+      return;
+    }
+    const entry = session.exercises[exerciseIndex];
+    changeExercise(exerciseIndex, {
+      ...entry,
+      sets: [...entry.sets, newSet(entry.prescription.rir)],
+    });
+    setError('');
+  }
+  function substitute(index: number, exerciseId: string) {
+    if (!exerciseId) return;
+    const previous = session.exercises[index];
+    if (previous.sets.some((set) => set.completed)) {
+      setError(
+        'Para conservar tus registros, sustituí únicamente ejercicios que todavía no tengan series completadas.',
+      );
+      return;
+    }
+    const replacement = getExercise(exerciseId);
+    const original = getExercise(previous.exerciseId);
+    if (replacement.unit !== original.unit) {
+      setError('Elegí una alternativa con la misma unidad de registro.');
+      return;
+    }
+    changeExercise(index, {
+      exerciseId,
+      exerciseName: replacement.name,
+      prescription: { ...previous.prescription, exerciseId },
+      sets: previous.sets.map(() => newSet(previous.prescription.rir)),
+    });
+    setSubstituting(null);
+    setError('');
+  }
+
+  return (
+    <div className="stack workout-screen">
+      <button className="button ghost back-button" onClick={onClose}>
+        <ArrowLeft size={18} aria-hidden="true" />
+        Volver · conservar sesión
+      </button>
+      <header className="section-heading">
+        <div>
+          <p className="eyebrow">{paused ? 'SESIÓN EN PAUSA' : 'MODO ENTRENAMIENTO'}</p>
+          <h1>{session.name}</h1>
+          <p className="muted">Una serie a la vez. Registrá lo que realmente hiciste.</p>
+        </div>
+      </header>
+      <div className="card session-summary">
+        <div>
+          <span className="muted">
+            <Clock3 size={16} aria-hidden="true" /> Tiempo activo
+          </span>
+          <strong className="metric" aria-label="Tiempo activo de sesión">
+            {clock(seconds)}
+          </strong>
+        </div>
+        <div>
+          <span className="muted">Series completadas</span>
+          <strong className="metric">
+            {completed}
+            <small> / {sets.length}</small>
+          </strong>
+        </div>
+        <button className="button secondary" onClick={pauseResume}>
+          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+          {paused ? 'Continuar' : 'Pausar'}
+        </button>
+      </div>
+      {paused && (
+        <p className="notice" role="status">
+          Sesión en pausa. Continuá para registrar series. Tu borrador se conserva en este
+          dispositivo.
+        </p>
+      )}
+      {hasPain && (
+        <div className="notice danger" role="alert">
+          <ShieldAlert size={20} aria-hidden="true" />
+          <p>
+            Registraste molestias. Interrumpí el ejercicio que provoca dolor; no lo uses para buscar
+            un aumento de carga. Ante dolor, mareos o malestar inusual, detené la sesión y consultá
+            a un profesional.
+          </p>
+        </div>
+      )}
+      {error && (
+        <p className="notice danger" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="notice">
+        <strong>RIR = repeticiones en reserva.</strong> RIR 2 significa que estimás que podrías
+        hacer dos repeticiones más con buena técnica. 0 kg indica peso corporal o sin carga externa;
+        no ingreses tu peso corporal.
+      </div>
+
+      {session.exercises.map((entry, exerciseIndex) => {
+        const exercise = getExercise(entry.exerciseId);
+        const prescription = entry.prescription;
+        const recommendation = recommendProgression(
+          entry.exerciseId,
+          { ...prescription, sets: entry.sets.length },
+          history,
+        );
+        const extraSetBudget = checkAdditionalSet(session, exerciseIndex, profile, history, now);
+        const previousSession = [...history]
+          .filter(
+            (item) =>
+              item.status === 'finished' &&
+              item.exercises.some(
+                (candidate) =>
+                  candidate.exerciseId === entry.exerciseId &&
+                  candidate.sets.some((set) => set.completed),
+              ),
+          )
+          .sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0];
+        const previous = previousSession?.exercises.find(
+          (item) => item.exerciseId === entry.exerciseId,
+        );
+        const alternatives = getAlternatives(entry.exerciseId, profile).filter(
+          (item) =>
+            item.unit === exercise.unit &&
+            !session.exercises.some((candidate) => candidate.exerciseId === item.id),
+        );
+        const alreadyStarted = entry.sets.some((set) => set.completed);
+        return (
+          <section
+            className="card stack workout-exercise"
+            key={`${exerciseIndex}-${entry.exerciseId}`}
+            aria-labelledby={`exercise-${exerciseIndex}`}
+          >
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">EJERCICIO {String(exerciseIndex + 1).padStart(2, '0')}</p>
+                <h2 id={`exercise-${exerciseIndex}`}>{exercise.name}</h2>
+                <p className="muted">
+                  {exercise.primary.map((muscle) => MUSCLE_LABELS[muscle]).join(' · ')}
+                  {exercise.secondary.length > 0 &&
+                    ` + ${exercise.secondary.map((muscle) => MUSCLE_LABELS[muscle]).join(', ')}`}
+                </p>
+              </div>
+              <button
+                className="icon-button"
+                aria-label={`Sustituir ${exercise.name}`}
+                disabled={paused || alreadyStarted || alternatives.length === 0}
+                onClick={() =>
+                  setSubstituting(substituting === entry.exerciseId ? null : entry.exerciseId)
+                }
+              >
+                <Repeat2 size={20} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="chip-group">
+              <span className="tag">{entry.sets.length} series</span>
+              <span className="tag">
+                {prescription.repsMin}–{prescription.repsMax}{' '}
+                {exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}
+              </span>
+              <span className="tag">RIR {prescription.rir}</span>
+              <span className="tag">{prescription.restSeconds}s descanso</span>
+            </div>
+            {substituting === entry.exerciseId && (
+              <label className="field">
+                Alternativa compatible
+                <select
+                  aria-label={`Alternativa para ${exercise.name}`}
+                  value=""
+                  onChange={(event) => substitute(exerciseIndex, event.target.value)}
+                >
+                  <option value="">Elegí un ejercicio</option>
+                  {alternatives.map((item) => (
+                    <option value={item.id} key={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+                <span className="muted">
+                  Conserva el patrón, las unidades y las restricciones. Los datos pendientes se
+                  reinician.
+                </span>
+              </label>
+            )}
+            <details className="technique-details">
+              <summary>
+                Técnica y seguridad
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <ol>
+                {exercise.instructions.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p>
+                <strong>Evitá:</strong> {exercise.mistakes.join(' · ')}
+              </p>
+              <p className="muted">{exercise.safety}</p>
+            </details>
+            <div className="previous-performance">
+              <p className="eyebrow">ÚLTIMA VEZ</p>
+              {previous && previousSession ? (
+                <p>
+                  {new Date(previousSession.startedAt).toLocaleDateString('es-AR', {
+                    day: 'numeric',
+                    month: 'short',
+                  })}{' '}
+                  ·{' '}
+                  {previous.sets
+                    .filter((set) => set.completed)
+                    .map(
+                      (set) =>
+                        `${set.weight} kg × ${set.reps}${exercise.unit === 'seconds' ? ' s' : ''}`,
+                    )
+                    .join(' / ')}
+                </p>
+              ) : (
+                <p className="muted">
+                  Todavía no hay registros. Elegí una carga cómoda para aprender la técnica.
+                </p>
+              )}
+            </div>
+            <div className={`notice ${recommendation.action === 'reduce' ? 'danger' : ''}`}>
+              <div>
+                <strong>
+                  {recommendation.action === 'increase'
+                    ? 'Podés revisar un aumento'
+                    : recommendation.action === 'reduce'
+                      ? 'Priorizá la recuperación'
+                      : recommendation.action === 'learn'
+                        ? 'Primera referencia'
+                        : 'Consolidá tu rendimiento'}
+                </strong>
+                <p>{recommendation.reason}</p>
+                {recommendation.suggestedWeight !== undefined && (
+                  <p>
+                    Sugerencia: <strong>{recommendation.suggestedWeight} kg</strong>. Ajustala al
+                    equipo disponible.
+                  </p>
+                )}
+              </div>
+              {recommendation.suggestedWeight !== undefined && !hasPain && (
+                <button
+                  className="button secondary"
+                  disabled={paused || entry.sets.every((set) => set.completed)}
+                  onClick={() => {
+                    const suggestedWeight = recommendation.suggestedWeight;
+                    if (suggestedWeight === undefined) return;
+                    changeExercise(exerciseIndex, {
+                      ...entry,
+                      sets: entry.sets.map((set) =>
+                        set.completed ? set : { ...set, weight: suggestedWeight },
+                      ),
+                    });
+                  }}
+                >
+                  Usar sugerencia
+                </button>
+              )}
+            </div>
+
+            <div className="stack set-list">
+              {entry.sets.map((set, setIndex) => (
+                <div key={set.id} className={`workout-set ${set.completed ? 'completed' : ''}`}>
+                  <div className="set-number">
+                    <span className="eyebrow">SERIE</span>
+                    <strong>{setIndex + 1}</strong>
+                  </div>
+                  <label className="field">
+                    kg
+                    <input
+                      aria-label={`${exercise.name}, serie ${setIndex + 1}, peso en kg`}
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      max={1000}
+                      step="0.01"
+                      disabled={paused}
+                      value={set.weight}
+                      onChange={(event) =>
+                        changeSet(exerciseIndex, setIndex, {
+                          weight: numeric(event.target.value, 1000),
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    {exercise.unit === 'seconds' ? 'Segundos' : 'Reps'}
+                    <input
+                      aria-label={`${exercise.name}, serie ${setIndex + 1}, ${exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}`}
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={300}
+                      step={1}
+                      disabled={paused}
+                      value={set.reps || ''}
+                      placeholder="—"
+                      onChange={(event) =>
+                        changeSet(exerciseIndex, setIndex, {
+                          reps: numeric(event.target.value, 300, true),
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    RIR
+                    <input
+                      aria-label={`${exercise.name}, serie ${setIndex + 1}, RIR`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={10}
+                      step={1}
+                      disabled={paused}
+                      value={set.rir}
+                      onChange={(event) =>
+                        changeSet(exerciseIndex, setIndex, {
+                          rir: numeric(event.target.value, 10, true),
+                        })
+                      }
+                    />
+                  </label>
+                  <button
+                    className={`icon-button complete-set ${set.completed ? 'active' : ''}`}
+                    disabled={paused}
+                    aria-pressed={set.completed}
+                    aria-label={`${set.completed ? 'Desmarcar' : 'Completar'} serie ${setIndex + 1} de ${exercise.name}`}
+                    onClick={() => completeSet(exerciseIndex, setIndex)}
+                  >
+                    <Check size={22} aria-hidden="true" />
+                  </button>
+                  <div className="set-flags">
+                    <label className="check-label">
+                      <input
+                        type="checkbox"
+                        disabled={paused}
+                        checked={set.technique}
+                        onChange={(event) =>
+                          changeSet(exerciseIndex, setIndex, { technique: event.target.checked })
+                        }
+                      />
+                      Buena técnica
+                    </label>
+                    <label className="check-label">
+                      <input
+                        type="checkbox"
+                        disabled={paused}
+                        checked={set.pain}
+                        onChange={(event) =>
+                          changeSet(exerciseIndex, setIndex, { pain: event.target.checked })
+                        }
+                      />
+                      Sentí molestia
+                    </label>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="form-actions">
+              <button
+                className="button ghost"
+                disabled={!extraSetBudget.allowed}
+                aria-describedby={`extra-set-budget-${exerciseIndex}`}
+                onClick={() => addSeries(exerciseIndex)}
+              >
+                <Plus size={17} aria-hidden="true" />
+                Agregar serie
+              </button>
+              <button
+                className="button ghost"
+                disabled={
+                  paused || entry.sets.length <= 1 || entry.sets[entry.sets.length - 1].completed
+                }
+                onClick={() =>
+                  changeExercise(exerciseIndex, { ...entry, sets: entry.sets.slice(0, -1) })
+                }
+              >
+                <Minus size={17} aria-hidden="true" />
+                Quitar última
+              </button>
+            </div>
+            <p className="fine-print" id={`extra-set-budget-${exerciseIndex}`}>
+              {extraSetBudget.reason}
+            </p>
+          </section>
+        );
+      })}
+
+      <section className="card stack">
+        <div>
+          <p className="eyebrow">ANTES DE CERRAR</p>
+          <h2>¿Cómo se sintió?</h2>
+        </div>
+        <label className="field">
+          Dificultad percibida de la sesión
+          <select
+            value={session.difficulty}
+            onChange={(event) => onChange({ ...session, difficulty: Number(event.target.value) })}
+          >
+            <option value={0}>Sin registrar</option>
+            {Array.from({ length: 10 }, (_, index) => index + 1).map((value) => (
+              <option key={value} value={value}>
+                {value} / 10
+                {value <= 3
+                  ? ' · fácil'
+                  : value <= 6
+                    ? ' · moderada'
+                    : value <= 8
+                      ? ' · exigente'
+                      : ' · muy exigente'}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          Molestias durante la sesión
+          <textarea
+            rows={3}
+            maxLength={1000}
+            value={session.discomfort}
+            onChange={(event) => onChange({ ...session, discomfort: event.target.value })}
+            placeholder="Dejá vacío si no hubo molestias. Si las hubo, indicá dónde y en qué ejercicio."
+          />
+        </label>
+        <button className="button" onClick={finish}>
+          <Save size={19} aria-hidden="true" />
+          Finalizar y guardar
+        </button>
+        <p className="muted">
+          Se guardan las series completadas. Podés finalizar una sesión parcial sin perder lo
+          realizado.
+        </p>
+      </section>
+
+      {session.restEndsAt && !paused && (
+        <aside
+          className={`rest-timer ${rest === 0 ? 'finished' : ''}`}
+          aria-label="Cronómetro de descanso"
+        >
+          <Timer size={22} aria-hidden="true" />
+          <div>
+            <span className="eyebrow">{rest === 0 ? 'DESCANSO COMPLETO' : 'RECUPERÁ EL AIRE'}</span>
+            <strong className="timer-digits">{clock(rest)}</strong>
+          </div>
+          <button
+            className="button secondary"
+            onClick={() =>
+              onChange({
+                ...session,
+                restEndsAt: Math.max(Date.now(), session.restEndsAt ?? 0) + 30000,
+              })
+            }
+          >
+            +30 s
+          </button>
+          <button
+            className="icon-button"
+            aria-label="Cerrar cronómetro de descanso"
+            onClick={() => onChange({ ...session, restEndsAt: undefined })}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </aside>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,32 @@
+# Arquitectura
+
+React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-first. El motor es una biblioteca de funciones puras independiente de React y de IndexedDB. Sin autenticación ni APIs pagas.
+
+## Capas y contratos
+
+- `src/domain/types.ts`: contratos serializables versionados.
+- `src/domain/exercises.ts`: biblioteca original y metadatos.
+- `src/domain/engine.ts`: generación, restricciones, volumen y progresión explicables.
+- `src/domain/session.ts` y `set-budget.ts`: preparación con historial reciente y control de series adicionales, sin deshacer recortes de recuperación.
+- `src/domain/metrics.ts`: fechas locales, duración y métricas sin confundir repeticiones con segundos.
+- `src/data/repository.ts`: IndexedDB, validación y respaldos atómicos. No almacenar información clínica en logs.
+- `src/components`: interfaz de perfil/sesión y visualizaciones.
+- `src/App.tsx`: navegación, coordinación y estado; ninguna regla científica escondida en componentes.
+- `src/data/useAppData.ts`: serializa escrituras y toma un bloqueo de edición por origen cuando Web Locks está disponible.
+- `public`: manifest, service worker e iconos autocontenidos.
+
+## Flujo
+
+Perfil validado → motor puro → plan versionado → copia de sesión → borrador persistido → sesión finalizada → métricas y recomendaciones. Cambiar un plan no cambia el historial. Persistencia: instantánea versionada en una transacción IndexedDB; API asíncrona reemplazable por repositorios por entidad en una versión futura. Fotos locales con tamaño limitado; respaldo incluye fotografías.
+
+## Sincronización futura
+
+Entidades con UUID y fechas ISO. Agregar adaptador remoto opt-in, cola outbox, revisión por entidad y resolución de conflictos; nunca usar última escritura gana para series sin registro de versiones. La v0.1 no implementa sincronización. Almacenamiento local puede ser eliminado por el navegador: exportar respaldos; solicitar persistencia cuando esté disponible.
+
+## Seguridad y ciclo de vida
+
+Importación validada íntegramente antes del reemplazo. React escapa texto; sin HTML arbitrario. Service worker sólo cachea recursos del mismo origen; actualización versionada, sin telemetría. Borradores escritos al editar, cronómetro por fecha absoluta. HTTPS en producción y localhost en desarrollo. El servidor no recibe datos personales.
+
+## Verificación
+
+Vitest para dominio y repositorio con fake-indexeddb; Playwright para recorrido de alta, entrenamiento, persistencia y offline en build servido localmente. Emulación iPhone y Android no sustituye validación física. CI GitHub Actions: instalación reproducible, tests y build; publicación GitHub Pages separada y manual.

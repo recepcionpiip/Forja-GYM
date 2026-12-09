@@ -1,0 +1,274 @@
+import { z } from 'zod';
+import { EQUIPMENT, GOALS, MUSCLES, type AppData } from '../domain/types';
+import { exercises } from '../domain/exercises';
+
+const finite = z.number().finite();
+const id = z.string().min(1).max(100);
+const iso = z.string().datetime({ offset: true });
+const level = z.enum(['beginner', 'intermediate', 'advanced']);
+const goal = z.enum(GOALS);
+const exerciseId = z
+  .string()
+  .refine(
+    (value) => exercises.some((e) => e.id === value),
+    'Ejercicio no reconocido en esta versión',
+  );
+export const profileSchema = z.object({
+  id,
+  name: z.string().trim().min(1).max(60),
+  age: finite.int().min(18).max(110),
+  sex: z.string().max(40).optional(),
+  height: finite.min(100).max(250),
+  initialWeight: finite.min(25).max(400),
+  currentWeight: finite.min(25).max(400),
+  targetWeight: finite.min(25).max(400).optional(),
+  level,
+  days: finite.int().min(1).max(7),
+  minutes: finite.int().min(15).max(120),
+  goal,
+  secondaryGoal: goal.optional(),
+  equipment: z.array(z.enum(EQUIPMENT)).min(1).max(8),
+  limitations: z.array(z.enum(['knee', 'back', 'shoulder', 'wrist', 'hip'])).max(5),
+  limitationNotes: z.string().max(1000),
+  professionalClearance: z.boolean(),
+  priorities: z.array(z.enum(MUSCLES)).max(14),
+  preferredSplit: z.enum(['auto', 'full-body', 'upper-lower', 'ppl', 'hybrid', 'body-part']),
+  updatedAt: iso,
+});
+const prescriptionSchema = z
+  .object({
+    exerciseId,
+    sets: finite.int().min(1).max(6),
+    repsMin: finite.int().min(1).max(180),
+    repsMax: finite.int().min(1).max(180),
+    rir: finite.int().min(0).max(10),
+    restSeconds: finite.int().min(15).max(600),
+  })
+  .refine((p) => p.repsMax >= p.repsMin);
+const planSchema = z.object({
+  id,
+  createdAt: iso,
+  profileSnapshot: profileSchema,
+  name: z.string().max(100),
+  split: z.string().max(100),
+  days: z
+    .array(
+      z.object({
+        id,
+        name: z.string().max(100),
+        kind: z.enum(['strength', 'recovery']),
+        weekday: finite.int().min(0).max(6),
+        exercises: z.array(prescriptionSchema).max(20),
+        estimatedMinutes: finite.min(0).max(120),
+        note: z.string().max(3000),
+      }),
+    )
+    .min(1)
+    .max(7),
+  warnings: z.array(z.string().max(3000)).max(100),
+  rationale: z.array(z.string().max(3000)).max(100),
+  reviewAt: iso,
+  deload: z.boolean(),
+});
+const setSchema = z
+  .object({
+    id,
+    weight: finite.min(0).max(1000),
+    reps: finite.int().min(0).max(999),
+    rir: finite.int().min(0).max(10),
+    completed: z.boolean(),
+    technique: z.boolean(),
+    pain: z.boolean(),
+  })
+  .refine((s) => !s.completed || s.reps > 0, 'Una serie completada necesita repeticiones');
+const sessionSchema = z.object({
+  id,
+  planId: id,
+  dayId: id,
+  name: z.string().max(100),
+  startedAt: iso,
+  finishedAt: iso.optional(),
+  status: z.enum(['active', 'paused', 'finished']),
+  exercises: z
+    .array(
+      z.object({
+        exerciseId,
+        exerciseName: z.string().max(150),
+        prescription: prescriptionSchema,
+        sets: z.array(setSchema).min(1).max(6),
+      }),
+    )
+    .max(20),
+  elapsedSeconds: finite.min(0).max(604800),
+  runningSince: finite.nonnegative().optional(),
+  restEndsAt: finite.nonnegative().optional(),
+  difficulty: finite.int().min(0).max(10),
+  discomfort: z.string().max(1000),
+  readiness: z.enum(['good', 'tired', 'poor']),
+});
+const measure = finite.positive().max(400).optional();
+const date = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((s) => !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s);
+export const dataSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    profile: profileSchema.nullable(),
+    plans: z.array(planSchema).max(1000),
+    activePlanId: id.nullable(),
+    sessions: z.array(sessionSchema).max(50000),
+    draft: sessionSchema.nullable(),
+    measurements: z
+      .array(
+        z.object({
+          id,
+          date,
+          weight: finite.min(25).max(400).optional(),
+          waist: measure,
+          chest: measure,
+          hips: measure,
+          arm: measure,
+          thigh: measure,
+          photo: z
+            .string()
+            .max(3_000_000)
+            .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/)
+            .optional(),
+        }),
+      )
+      .max(10000),
+    cardio: z
+      .array(
+        z.object({
+          id,
+          date,
+          type: z.enum(['walk', 'incline', 'bike', 'elliptical', 'moderate', 'intervals']),
+          minutes: finite.int().min(1).max(300),
+          intensity: z.enum(['easy', 'moderate', 'hard']),
+        }),
+      )
+      .max(50000),
+    updatedAt: iso,
+  })
+  .superRefine((data, ctx) => {
+    const add = (message: string) => ctx.addIssue({ code: 'custom', message });
+    if (data.activePlanId && !data.plans.some((p) => p.id === data.activePlanId))
+      add('El plan activo no existe');
+    for (const list of [data.plans, data.sessions, data.measurements, data.cardio])
+      if (new Set(list.map((e) => e.id)).size !== list.length) add('Identificadores duplicados');
+    for (const plan of data.plans)
+      if (new Set(plan.days.map((d) => d.id)).size !== plan.days.length)
+        add('Días con identificadores duplicados');
+    for (const session of [...data.sessions, ...(data.draft ? [data.draft] : [])]) {
+      const plan = data.plans.find((p) => p.id === session.planId);
+      if (!plan || !plan.days.some((d) => d.id === session.dayId))
+        add('Sesión sin plan o día de origen');
+      if (session.exercises.some((e) => e.prescription.exerciseId !== e.exerciseId))
+        add('Prescripción de otro ejercicio');
+      if (new Set(session.exercises.map((e) => e.exerciseId)).size !== session.exercises.length)
+        add('Ejercicios duplicados en sesión');
+      const setIds = session.exercises.flatMap((e) => e.sets.map((s) => s.id));
+      if (new Set(setIds).size !== setIds.length) add('Series con identificadores duplicados');
+      if (session.finishedAt && Date.parse(session.finishedAt) < Date.parse(session.startedAt))
+        add('Fechas de sesión inválidas');
+    }
+    if (data.sessions.some((s) => s.status !== 'finished' || !s.finishedAt))
+      add('Historial contiene sesión sin finalizar');
+    if (
+      data.draft &&
+      (data.draft.status === 'finished' ||
+        data.draft.finishedAt ||
+        data.sessions.some((s) => s.id === data.draft!.id))
+    )
+      add('Borrador inválido');
+  });
+export function emptyData(): AppData {
+  return {
+    schemaVersion: 1,
+    profile: null,
+    plans: [],
+    activePlanId: null,
+    sessions: [],
+    draft: null,
+    measurements: [],
+    cardio: [],
+    updatedAt: new Date().toISOString(),
+  };
+}
+export function validateData(value: unknown): AppData {
+  const result = dataSchema.safeParse(value);
+  if (!result.success)
+    throw new Error(
+      `Datos no válidos: ${result.error.issues
+        .slice(0, 3)
+        .map((i) => `${i.path.join('.')}: ${i.message}`)
+        .join('; ')}`,
+    );
+  return result.data as AppData;
+}
+export function parseBackup(json: string): AppData {
+  if (json.length > 50_000_000) throw new Error('El respaldo supera el límite de 50 MB.');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    throw new Error('El archivo no es un JSON válido.');
+  }
+  return validateData(parsed);
+}
+export function serializeBackup(data: AppData): string {
+  return JSON.stringify(validateData(data), null, 2);
+}
+const DB = 'forja-gym';
+function openDatabase(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('state');
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
+    request.onerror = () => reject(request.error);
+    request.onblocked = () =>
+      reject(new Error('Cerrá las otras pestañas de FORJA e intentá nuevamente.'));
+  });
+}
+export async function loadData(): Promise<AppData> {
+  const db = await openDatabase();
+  try {
+    return await new Promise<AppData>((resolve, reject) => {
+      const tx = db.transaction('state', 'readonly');
+      const req = tx.objectStore('state').get('app');
+      req.onsuccess = () => {
+        try {
+          resolve(req.result ? validateData(req.result) : emptyData());
+        } catch (error) {
+          reject(error);
+        }
+      };
+      req.onerror = () => reject(req.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+export async function saveData(data: AppData): Promise<void> {
+  const valid = validateData(data);
+  const db = await openDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('state', 'readwrite');
+      tx.objectStore('state').put(valid, 'app');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('No se guardaron los datos.'));
+    });
+  } finally {
+    db.close();
+  }
+}
+export async function deleteData(): Promise<void> {
+  await saveData(emptyData());
+}

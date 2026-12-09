@@ -1,0 +1,57 @@
+name: Publicar FORJA GYM en Pages
+
+# Preparado para ejecución manual. No publica al hacer push.
+on:
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: 'Ruta pública con barras, por ejemplo /Forja-GYM/. Vacío usa el nombre del repositorio; / para dominio raíz.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Verificar reglas y almacenamiento
+        run: pnpm test
+      - name: Compilar para la ruta pública
+        env:
+          VITE_BASE_PATH: ${{ inputs.base_path || format('/{0}/', github.event.repository.name) }}
+        run: pnpm build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar artefacto
+        id: deployment
+        uses: actions/deploy-pages@v4
