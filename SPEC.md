@@ -54,6 +54,8 @@ Requisitos definidos antes de implementar (2026-12-09): integrar abdomen al fina
 
 Criterios de aceptación: tests de abdomen y variedad por nivel/tiempo/equipo; topes 10/16/20 intactos; elegibilidad, sustituciones y recuperación; escalera con cinco metas y descansos correctos; Bilbo con primera serie diferenciada; cero aumentos cruzados; ida y vuelta IndexedDB/JSON y respaldos antiguos; recorrido móvil de selección, registro, pausa, recarga y cronómetro. Verificación del build PWA y publicación de la versión comprobada.
 
+DEP-02: permitir publicar sin depender de una sesión del navegador. Un commit en `main` cuyo mensaje comience con `publish:` solicita despliegue sólo después de CI exitoso. Se conserva ejecución manual. Aceptación: rechazar eventos de PR, forks, otras ramas o verificaciones fallidas; checkout del SHA exacto aprobado; commits ordinarios o documentales no publican automáticamente.
+
 ## Límites y siguientes entregas
 
 Biblioteca semilla menor a 200 ejercicios, ampliable; contenido redactado originalmente, sin medios externos de licencia incierta. Revisión por profesional del ejercicio pendiente. Sin backend, sincronización, diagnóstico, nutrición prescriptiva, wearables ni IA generativa. El estado exacto de las funciones y pruebas se mantiene en TASKS.md.

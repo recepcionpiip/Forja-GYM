@@ -86,7 +86,7 @@ Se incluye `.github/workflows/pages.yml` con activación **manual**. El reposito
 
 `pnpm test:pwa` se ejecutó contra la URL HTTPS pública y verificó manifest, iconos PNG, scope, recarga sin conexión, biblioteca de 55 ejercicios y vista de 320 px, sin errores JavaScript. Esta comprobación de navegador no sustituye la instalación en un teléfono físico.
 
-Para publicar próximas versiones:
+Para publicar próximas versiones sin depender del navegador, subí a `main` un commit cuyo mensaje empiece con `publish:` (por ejemplo, `publish: FORJA GYM v0.2.0`). Pages esperará a que **Verificar FORJA GYM** apruebe ese commit y compilará exactamente su SHA. Un commit ordinario no publica; PRs, forks, otras ramas y CI fallido no activan el despliegue. También se conserva este camino manual:
 
 1. Subí los cambios al repositorio junto con `pnpm-lock.yaml`; no subas `node_modules`, `dist` ni respaldos personales.
 2. Conservá **GitHub Actions** en **Settings → Pages → Build and deployment**.
