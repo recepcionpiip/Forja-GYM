@@ -85,5 +85,5 @@ for (const [name, size, mask] of [
   ['maskable-512', 512, true],
   ['apple-touch-icon', 180, false],
 ])
-  await writeFile(`public/icons/${name}.png`, png(size, mask));
+  await writeFile(`public/icons/${name}-blue.png`, png(size, mask));
 console.log('4 iconos PNG originales generados.');

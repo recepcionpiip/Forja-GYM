@@ -9,6 +9,14 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
+  const logo = page.locator('.brand img');
+  await expect(logo).toHaveAttribute('src', /\/assets\/brand-[^/]+\.svg$/);
+  const logoUrl = new URL(await logo.getAttribute('src'), url).href;
+  expect(await (await context.request.get(logoUrl)).text()).toContain('#80b2ff');
+  expect(new URL(await page.locator('link[rel="icon"]').getAttribute('href'), url).href).toBe(
+    logoUrl,
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /-blue\.png$/);
   await expect(page.getByRole('button', { name: 'Crear mi perfil', exact: true })).toBeVisible();
   const registration = await page.evaluate(async () => {
     const sw = await navigator.serviceWorker.ready;
@@ -18,6 +26,7 @@ try {
   const manifest = await (await context.request.get(registration.manifest)).json();
   expect(manifest.display).toBe('standalone');
   for (const icon of manifest.icons) {
+    expect(icon.src).toMatch(/-blue\.png$/);
     const response = await context.request.get(new URL(icon.src, registration.manifest).href);
     expect(response.ok()).toBe(true);
     expect(response.headers()['content-type']).toContain('image/png');
@@ -27,6 +36,12 @@ try {
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('navigation')).toBeVisible();
+  expect(
+    await logo.evaluate(async (el) => {
+      await el.decode();
+      return el.naturalWidth;
+    }),
+  ).toBeGreaterThan(0);
   await page
     .getByRole('navigation')
     .getByRole('button', { name: 'Ejercicios', exact: true })

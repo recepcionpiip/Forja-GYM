@@ -1,5 +1,11 @@
 # Diseño FORJA GYM
 
+## Controles de vidrio 0.7.2
+
+El usuario aprobó la comparación visual inspirada en Liquid Glass: botones principales azules con gradiente suave, reflejo superior y radio de 18 px; secundarios grafito translúcido con texto claro; botones de icono circulares y estado de serie completada azul. Navegación móvil flotante con área segura, capa oscura estable y blur moderado. Tarjetas, ejercicios y datos mantienen el fondo opaco. Implementación web CSS propia, sin refracción nativa de iOS ni animaciones continuas. Foco visible, estados de peligro, movimiento reducido, alto contraste y alternativa sólida para navegadores sin blur. El efecto de hover se limita a punteros precisos, para evitar estados pegados en pantallas táctiles. Controles de series e iconos con superficie táctil mínima de 44 px.
+
+La marca azul se importa desde `src/assets/brand.svg`; Vite genera una URL con hash compartida por cabecera y favicon. Los iconos de instalación usan nuevas rutas `*-blue.png`. Los archivos anteriores se conservan para compatibilidad; ya no se usan en la interfaz actual. El sistema operativo puede conservar el icono de una instalación anterior hasta que lo refresque; no borrar datos para cambiarlo.
+
 Inicio 0.7.1 explica «Seguís después de [última sesión]. Sesión N de M». Un borrador activo/pausado mantiene prioridad y muestra su propio número de ejercicios. Si la estructura de la rutina cambió, presenta «Elegí tu próxima sesión» con acceso directo a Rutinas. La secuencia expresa orden de entrenamiento, no obligación de entrenar hoy ni cumplimiento de días no registrados.
 
 ## Apariencia 0.7 — grafito neutro y azul

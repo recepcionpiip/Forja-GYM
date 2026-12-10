@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.7.1
+# Tareas y estado — FORJA GYM 0.7.2
+
+## Apariencia 0.7.2 — 2026-12-10
+
+GLASS-01/02 y BRAND-01 definidos antes de implementar, tras aprobar el usuario la vista previa. Estilos de vidrio en controles, estados táctiles/accesibles, navegación flotante, logo con hash y nuevos iconos de instalación. Sin cambios de datos ni motor; Apple Watch pospuesto. 317 unitarias aprobadas. Tres recorridos nuevos de marca/control y tres de actualización real aprobados en WebKit/iPhone, Chromium/iPhone y Chromium/Android: caché antigua verde, marca nueva azul offline, 320 px, áreas táctiles, foco por teclado, serie completada, pausa y alto contraste. Corregida la prueba de foco para entrar con teclado en lugar de esperar foco visible tras un toque. Compilación/formato y comprobación PWA local correctos. Inicio, Rutinas, Perfil y entrenamiento inspeccionados en móvil, más vista de escritorio. Contraste calculado sobre los colores compuestos del botón principal: mínimo 5,66:1; secundarios 8,39:1 y completado 8,29:1. Publicación en curso; prueba física pendiente.
 
 ## Corrección 0.7.1 — 2026-12-10
 

@@ -1,0 +1,210 @@
+/* Approved glass treatment for controls. Content surfaces stay opaque and calm. */
+:root {
+  --glass-fill: linear-gradient(145deg, #ffffff1c, #c3d8f509 48%, #92aaca12);
+  --glass-border: #c6d9f03b;
+  --glass-shadow: inset 0 1px 0 #ffffff48, inset 0 -1px 0 #ffffff0b, 0 5px 12px #00000026;
+}
+.button,
+.icon-button,
+.avatar,
+.complete-set {
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-fill), #15191fcc;
+  color: var(--text);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+.button {
+  min-height: 48px;
+  background: linear-gradient(155deg, #cce2ffbd, #87b9ffed 35%, #6498e5ed), #15191f;
+  color: #071326;
+  border-color: #c5ddff9c;
+  box-shadow:
+    inset 0 1px 0 #ffffffa6,
+    inset 0 -1px 0 #102e5b33,
+    0 6px 20px #00000035;
+}
+.button.secondary,
+.button.ghost {
+  background: var(--glass-fill), #15191fcc;
+  color: var(--text);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.button.ghost.danger {
+  border-color: #ffaaa14d;
+}
+.icon-button,
+.avatar {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+.complete-set {
+  min-width: 44px;
+  min-height: 46px;
+  border-radius: 15px;
+}
+.complete-set.active {
+  color: #dbeaff;
+  background: linear-gradient(145deg, #80b2ff45, #588bd52b), #15191f;
+  border-color: #a8caff9c;
+}
+.rest-timer .icon-button {
+  color: var(--text);
+}
+.rest-timer .button {
+  min-height: 44px;
+  background: var(--glass-fill), #20262f;
+  color: var(--text);
+}
+/* Hover is reserved for pointers, so a tap does not leave a sticky hover state. */
+@media (hover: hover) and (pointer: fine) {
+  .button:enabled:hover {
+    background: linear-gradient(155deg, #e2efffdd, #9fc7fff0 40%, #6499e8ed), #15191f;
+    transform: none;
+  }
+  .button.secondary:enabled:hover,
+  .button.ghost:enabled:hover,
+  .import-label:hover,
+  .icon-button:enabled:hover,
+  .avatar:enabled:hover,
+  .complete-set:enabled:hover {
+    background: linear-gradient(145deg, #ffffff29, #c3d8f515 48%, #92aaca1c), #15191f;
+    border-color: #a8caff70;
+    color: var(--text);
+  }
+  .complete-set.active:enabled:hover {
+    background: #263e60;
+    color: #dbeaff;
+  }
+}
+.button:enabled:active,
+.icon-button:enabled:active,
+.avatar:enabled:active,
+.complete-set:enabled:active {
+  transform: scale(0.98);
+  box-shadow:
+    inset 0 1px 0 #ffffff30,
+    0 2px 6px #0003;
+}
+.button:disabled,
+.icon-button:disabled,
+.complete-set:disabled {
+  transform: none;
+  box-shadow: none;
+}
+.main-nav button {
+  border: 1px solid transparent;
+  border-radius: 17px;
+  min-height: 48px;
+}
+.main-nav button.active {
+  color: #bbd7ff;
+  background: linear-gradient(145deg, #80b2ff22, #80b2ff0a);
+  border-color: #80b2ff38;
+  box-shadow: inset 0 1px 0 #ffffff16;
+}
+.main-nav button.active:after {
+  display: none;
+}
+@media (min-width: 701px) {
+  .main-nav button {
+    padding: 12px 17px;
+  }
+}
+@media (max-width: 700px) {
+  .main-nav {
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px;
+    min-height: 66px;
+    border: 1px solid #c6d9f03b;
+    border-top-color: #ffffff45;
+    border-radius: 27px;
+    background: linear-gradient(150deg, #ffffff15, #c0d4f005 55%, #80b2ff13), #15191fe8;
+    box-shadow:
+      inset 0 1px 0 #ffffff24,
+      0 8px 26px #0006;
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(145%);
+  }
+  .main-nav button {
+    padding: 6px 2px;
+    min-width: 0;
+    border-radius: 20px;
+  }
+  .main-content {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  .workout-set {
+    grid-template-columns: 20px repeat(3, minmax(0, 1fr)) 44px;
+  }
+  .complete-set {
+    width: 44px;
+  }
+}
+/* Readable solid surfaces when the browser cannot or should not render glass. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .button.secondary,
+  .button.ghost,
+  .icon-button,
+  .avatar,
+  .complete-set {
+    background: #20262f;
+  }
+  .main-nav {
+    background: #15191f;
+  }
+  .complete-set.active {
+    background: #263e60;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .button,
+  .icon-button,
+  .avatar,
+  .complete-set,
+  .main-nav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .button:not(.secondary):not(.ghost) {
+    background: #80b2ff !important;
+    color: #071326;
+  }
+  .button.secondary,
+  .button.ghost,
+  .icon-button,
+  .avatar,
+  .complete-set {
+    background: #20262f !important;
+    color: #f4f6fa;
+    border-color: #a8b2c1;
+  }
+  .main-nav {
+    background: #15191f;
+  }
+  .complete-set.active,
+  .main-nav button.active {
+    background: #263e60 !important;
+    color: #dbeaff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:enabled:active,
+  .icon-button:enabled:active,
+  .avatar:enabled:active,
+  .complete-set:enabled:active {
+    transform: none;
+  }
+}

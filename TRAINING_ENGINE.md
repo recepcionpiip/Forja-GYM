@@ -1,5 +1,7 @@
 # Motor de entrenamiento — FORJA GYM
 
+Apariencia 0.7.2: cambia botones, navegación y recursos de marca. No modifica la selección de sesiones, los métodos, las cargas, la recuperación ni las reglas de progresión.
+
 Continuidad de Inicio 0.7.1: avanzar desde la última sesión finalizada con trabajo registrado, incluso si pertenece a una versión equivalente del programa. El final del ciclo vuelve al primer día de fuerza; el cambio de semana no reinicia la secuencia. Esto sólo selecciona la próxima sesión: no prescribe entrenar sin descanso, no elimina las comprobaciones de preparación ni modifica cargas o volumen. Estructuras diferentes requieren elegir un día; el historial permanece intacto.
 
 Versión de reglas: 0.5. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.

@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.7.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.7.2**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Botones con efecto de vidrio inspirado en Liquid Glass y navegación inferior flotante. Conserva lectura clara, foco, movimiento reducido y alternativas sólidas según las capacidades/preferencias del navegador. Logo azul con URL versionada para evitar la imagen verde almacenada en caché. Se instala desde Perfil; no hace falta generar otra rutina ni borrar datos. El icono ya instalado en la pantalla de inicio puede tardar en renovarse por decisión de iOS.
 
 Inicio continúa desde tu última sesión finalizada, aunque hayas empezado a registrar por el segundo día. Si regenerás una rutina con la misma estructura y secuencia, conserva tu posición. No necesitás cargar entrenamientos anteriores a usar la app. Una sesión pausada se ofrece primero; si cambiás la estructura del programa, elegí en Rutinas por dónde seguir. La app no marca días no registrados como realizados.
 

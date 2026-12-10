@@ -203,3 +203,8 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 
 - [MDN: ServiceWorkerRegistration.update](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/update): comprobación explícita de cambios del service worker.
 - [MDN: ServiceWorkerGlobalScope.skipWaiting](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/skipWaiting): activación de un worker instalado que espera. FORJA la solicita sólo cuando el usuario elige instalar, después de descargar recursos y verificar el guardado/estado del entrenamiento. La actualización de UI no introduce reglas deportivas nuevas.
+
+## Diseño de controles 0.7.2 — consulta 2026-12-10
+
+- [Apple Human Interface Guidelines: Materials](https://developer.apple.com/design/human-interface-guidelines/materials): uso moderado del material de vidrio en controles y navegación, separado del contenido, con adaptación a preferencias de accesibilidad. Se aplica como referencia visual; FORJA implementa CSS web propio, no las APIs nativas ni recursos gráficos de Apple.
+- [Apple Human Interface Guidelines: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): consistencia visual y estados de interacción distinguibles. Se conserva semántica HTML, nombres accesibles y foco de teclado.

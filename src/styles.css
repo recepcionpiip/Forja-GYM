@@ -458,25 +458,15 @@ hr {
     background 0.15s,
     transform 0.15s;
 }
-.button:hover {
-  background: #a6c9ff;
-  transform: translateY(-1px);
-}
 .button.secondary {
   color: var(--text);
   background: var(--surface-raised);
   border: 1px solid var(--border);
 }
-.button.secondary:hover {
-  background: var(--border);
-}
 .button.ghost {
   color: #d5dce5;
   background: transparent;
   border: 1px solid var(--border);
-}
-.button.ghost:hover {
-  background: var(--surface-raised);
 }
 .button.full-width {
   width: 100%;
@@ -490,10 +480,6 @@ hr {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-.icon-button:hover {
-  background: var(--surface-raised);
-  color: var(--accent);
 }
 .text-button {
   background: transparent;

@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.7.2 — 2026-12-10
+
+Aplica la propuesta visual de vidrio aprobada: botones azules/grafito con reflejos suaves, bordes redondeados y navegación móvil flotante. Conserva superficies opacas de contenido, foco, controles táctiles y estados de completado/peligro. Alternativas sólidas para alto contraste, reducción de transparencia o falta de blur; respeta movimiento reducido. Corrige logo verde persistente usando SVG con hash en cabecera/favicon y nuevas rutas de iconos azules. Sin cambios de rutinas ni datos. Validación y publicación en curso.
+
 ## 0.7.1 — 2026-12-10
 
 Corrige Inicio volviendo al primer día después de generar otra versión de la rutina: continúa desde la última sesión finalizada y conserva la posición entre planes equivalentes. No exige registrar Pecho para avanzar después de Espalda. Historial ordenado por fecha de finalización; sesiones vacías/cardio no alteran la secuencia, borradores tienen prioridad y cambios de estructura piden elegir un día. Inicio explica «Seguís después de…». Sin cambios de datos, cargas ni reglas de recuperación. 317 unitarias y 63 recorridos funcionales aprobados en CI; corrección publicada y versión 0.7.1 verificada en HTTPS y offline. Prueba en iPhone físico pendiente.

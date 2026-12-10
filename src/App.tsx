@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import brandUrl from './assets/brand.svg?no-inline';
 import {
   Activity,
   ArrowLeft,
@@ -328,7 +329,7 @@ export default function App() {
   if (!data)
     return (
       <main className="fatal">
-        <img src={`${import.meta.env.BASE_URL}icon.svg`} width="65" alt="FORJA" />
+        <img src={brandUrl} width="65" alt="FORJA" />
         <h1>{error ? 'No pudimos abrir tus datos.' : 'Preparando tu espacio.'}</h1>
         {error ? (
           <>
@@ -353,7 +354,7 @@ export default function App() {
       </a>
       <header className="topbar">
         <button className="brand" onClick={() => go('home')} aria-label="FORJA GYM Inicio">
-          <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" />
+          <img src={brandUrl} alt="" />
           <span>
             FORJA<small>GYM</small>
           </span>
