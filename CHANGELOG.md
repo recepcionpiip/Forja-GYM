@@ -2,7 +2,7 @@
 
 ## 0.5.1 — 2026-12-09
 
-Corregida la edición móvil de peso, repeticiones/segundos y RIR: campos borrables mientras se escribe, selección al tocar y coma/punto para decimales. Corregida colocación del cursor tras toque en WebKit. Conserva guardado, límites, sugerencias y validación de series; sin cambios de esquema ni motor deportivo. 295 unitarias, regresiones previas y nueva prueba táctil aprobadas localmente. Publicación pendiente.
+Corregida la edición móvil de peso, repeticiones/segundos y RIR: campos borrables mientras se escribe, selección al tocar y coma/punto para decimales. Corregida colocación del cursor tras toque en WebKit. Conserva guardado, límites, sugerencias y validación de series; sin cambios de esquema ni motor deportivo. 295 unitarias y 48 recorridos funcionales aprobados en CI sin reintentos; nueva regresión táctil aprobada también localmente en las tres configuraciones móviles. Publicada y verificada la versión 0.5.1 en HTTPS, incluida recarga offline. Prueba en iPhone físico pendiente.
 
 ## 0.5.0 — 2026-12-09
 

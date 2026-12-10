@@ -4,7 +4,9 @@
 
 INPUT-01/03 definidos antes de implementar. Separa texto de edición y dato numérico, permite borrar campos, selecciona el valor al tocar y admite coma/punto decimal. Gestiona el gesto táctil para que WebKit no colapse la selección al colocar el cursor. Conserva límites, guardado y cambios externos de carga.
 
-- Compilación y formato aprobados; 295 unitarias correctas. Los 45 recorridos previos siguieron pasando. La nueva regresión táctil pasó en WebKit/iPhone, Chromium/iPhone y Chromium/Android tras corregir el fallo de selección en WebKit. Cubre cero, borrado, decimales, RIR/flechas, reemplazo, sugerencia, invalidación de serie, recarga offline y finalización con valores reales. Publicación y verificación remota pendientes.
+- **0.5.1 publicada y verificada en HTTPS**. Commit [`1bcff09`](https://github.com/recepcionpiip/Forja-GYM/commit/1bcff091c9867fca1ff5b9f3eec41fd13df7dab1), [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48444267367) y [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48444920961).
+- Compilación y formato aprobados; 295 unitarias y 48 recorridos funcionales correctos en CI sin reintentos. La nueva regresión táctil pasó también localmente en WebKit/iPhone, Chromium/iPhone y Chromium/Android tras corregir la selección en WebKit. Cubre cero, borrado, decimales, RIR/flechas, reemplazo, sugerencia, invalidación de serie, recarga offline y finalización con valores reales.
+- `pnpm test:pwa` exigió versión pública 0.5.1: manifest, PNG, scope, recarga offline, 61 ejercicios y viewport de 320 px correctos, sin errores JavaScript.
 - Texto intermedio sólo local al campo; el modelo y respaldo siguen numéricos. Sin cambios de reglas deportivas ni esquema. No requiere regenerar planes; prueba en iPhone físico pendiente.
 
 ## Ampliación 0.5.0 — 2026-12-09
