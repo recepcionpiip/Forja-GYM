@@ -1,14 +1,20 @@
 # Diseño FORJA GYM
 
+## Apariencia 0.7 — grafito neutro y azul
+
+Paleta elegida por el usuario el 2026-12-10: fondo `#0b0e13`, superficie `#15191f`, superficie elevada `#20262f`, borde `#343d49`, texto `#f4f6fa`, secundario `#a8b2c1` y acento `#80b2ff`. Variables CSS compartidas; se eliminan las dominantes verdes de fondos, botones secundarios y tipografía. Tarjetas y avisos discretos, gradiente del inicio tenue, azul para acciones, selección y progreso. Iconos de aplicación y barra del navegador actualizados. Las ilustraciones y su leyenda muscular mantienen lima/azul para conservar su significado; el mapa de volumen usa azul.
+
+Perfil contiene una tarjeta «Versión y actualizaciones», número instalado y «Actualizar versión de la app». Se informa el resultado de la búsqueda y se ofrece «Instalar actualización y reiniciar» cuando la descarga está completa. Una sesión activa o un guardado pendiente bloquean la instalación, con explicación. La recarga regresa a Perfil. Rutinas llama a su acción «Revisar y generar rutina» para distinguir entrenamiento y software.
+
 ## Guías visuales 0.6
 
 Ilustraciones editoriales generadas para FORJA: figura humana proporcionada, cuerpo claro con contornos azul oscuro, equipo gris, pantalón oscuro, fondo grafito y músculos principales lima. Estilo de la muestra de curl aprobado el 2026-12-10. Se reemplazaron los esquemas geométricos rechazados. WebP local con dos posiciones; una postura para plancha. La ampliación conserva proporción sin recortes e incluye nombres y mapa anterior/posterior, principales lima y secundarios azul. Cada miniatura de rutina o sesión es un botón ≥44 px con nombre accesible. El diálogo conserva foco, Escape y cierre visible. No impone tempo ni mide activación. Revisión profesional independiente pendiente; no se carga contenido desde terceros.
 
-Dirección: cuaderno de entrenamiento deportivo, oscuro y editorial, sin estética administrativa. Fondo #0b0d0c, superficies #151a17, bordes #2b322c, texto #f4f6ef, secundario #a5b0a4, acento lima #c6f65b. Rojo claro para dolor/errores; la comunicación no depende únicamente del color.
+Dirección: cuaderno de entrenamiento deportivo, oscuro y editorial, sin estética administrativa. Paleta grafito y azul definida en 0.7. Rojo claro para dolor/errores; la comunicación no depende únicamente del color.
 
 Tipografía local system-ui, títulos condensados mediante tracking y peso, números tabulares. Sin fuentes remotas. Tarjetas con radio 20–28px y jerarquía clara: objetivo, próxima acción, datos de sesión, contexto. Ilustraciones SVG originales de mapa corporal; no aparentan precisión anatómica clínica.
 
-Navegación inferior persistente de cinco destinos; máximo ancho 1180px en escritorio y una columna principal móvil. Botones ≥44px, entradas de 16px para evitar zoom en Safari, safe-area-inset, viewport-fit=cover. Focus visible, labels accesibles, errores role=alert, aria-live para estados, prefers-reduced-motion. Color lima con texto negro. Valores vacíos explícitos, sin números de demostración presentados como datos personales.
+Navegación inferior persistente de cinco destinos; máximo ancho 1180px en escritorio y una columna principal móvil. Botones ≥44px, entradas de 16px para evitar zoom en Safari, safe-area-inset, viewport-fit=cover. Focus visible, labels accesibles, errores role=alert, aria-live para estados, prefers-reduced-motion. Azul claro con texto oscuro en acciones principales. Valores vacíos explícitos, sin números de demostración presentados como datos personales.
 
 Durante entrenamiento: controles grandes de kg/repeticiones/RIR, técnica visible, temporizador anclado; confirmar acciones destructivas, conservar borradores. Perfil progresivo por secciones, unidades explícitas, opción de omitir sexo/peso objetivo. Sugerencias de carga requieren una acción explícita.
 

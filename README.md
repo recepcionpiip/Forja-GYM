@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.6.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.7.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Diseño grafito neutro con acento azul. Para actualizar el software: **Perfil → Actualizar versión de la app → Instalar actualización y reiniciar** cuando haya una descarga completa. Informa si ya está vigente o si falta conexión; conserva tus rutinas y registros. Pausá o finalizá la sesión antes de instalar y esperá a que termine el guardado. **Revisar y generar rutina**, en Rutinas, crea otro programa deportivo y no actualiza la aplicación. Para recibir este botón por primera vez desde 0.6, abrí con conexión, cerrá todas las ventanas de FORJA y volvé a abrir.
 
 Guías visuales: los 61 ejercicios tienen ilustraciones del movimiento y músculos principales destacados. Tocá una miniatura en Rutinas o en la sesión, o abrí un ejercicio de la biblioteca, para ver la imagen ampliada, instrucciones y mapa de músculos principales/secundarios. Las 60 imágenes WebP (el curl femoral genérico comparte la variante sentada) ocupan 2,86 MB y quedan disponibles offline después de instalar la versión. No hace falta regenerar la rutina. Son ilustraciones orientativas generadas para FORJA; revisión profesional independiente pendiente. Procedencia y prompts en [EXERCISE_ART.md](EXERCISE_ART.md).
 
@@ -14,7 +16,7 @@ Caminata integrada: los programas nuevos pueden incluir un bloque suave al final
 
 Rutinas distingue adaptación, días fuertes, livianos y recuperación. Los días fuertes de usuarios con experiencia buscan tres variantes complementarias para los grupos protagonistas, cuando caben en tiempo, equipo y presupuesto semanal. Se muestran los recortes y las series directas/indirectas de todos los músculos. Perfil permite elegir trabajo equilibrado o prioridad piernas/glúteos, además de preferencias individuales. El sexo no asigna dificultad ni cargas.
 
-Después de editar el perfil o actualizar la app, entrá en **Rutinas → Revisar y generar versión** para adoptar la nueva distribución. Si hay cambios de perfil pendientes, también aparece **Actualizar rutina con mi perfil**. La aplicación conserva el programa anterior y las sesiones; no modifica un entrenamiento en curso ni recalcula tus registros.
+Después de editar el perfil, entrá en **Rutinas → Revisar y generar rutina** para adoptar la nueva distribución. Si hay cambios de perfil pendientes, también aparece **Actualizar rutina con mi perfil**. La aplicación conserva el programa anterior y las sesiones; no modifica un entrenamiento en curso ni recalcula tus registros. La actualización del software se realiza desde Perfil y no exige regenerar la rutina.
 
 **Publicada:** [Abrir FORJA GYM](https://recepcionpiip.github.io/Forja-GYM/). Repositorio público: [recepcionpiip/Forja-GYM](https://github.com/recepcionpiip/Forja-GYM). El despliegue HTTPS y la comprobación PWA sobre la dirección pública finalizaron correctamente el 2026-12-10. La instalación y prueba en iPhone/Android físicos siguen pendientes.
 
@@ -50,7 +52,7 @@ Con `pnpm preview` ya abierto, `pnpm test:pwa` comprueba manifest, iconos, scope
 
 ## Usar FORJA
 
-La versión 0.2 reserva abdomen directo al final de hasta dos sesiones separadas y reparte accesorios en bloques de dos series. Con experiencia y tiempo suficiente puede ofrecer más ejercicios, respetando equipo, recuperación y topes semanales. Para aplicar estas reglas a un programa existente, entrá en **Rutinas → Revisar y generar versión**; el historial anterior se conserva.
+La versión 0.2 reserva abdomen directo al final de hasta dos sesiones separadas y reparte accesorios en bloques de dos series. Con experiencia y tiempo suficiente puede ofrecer más ejercicios, respetando equipo, recuperación y topes semanales. Para aplicar estas reglas a un programa existente, entrá en **Rutinas → Revisar y generar rutina**; el historial anterior se conserva.
 
 En **Rutinas** podés conocer los métodos. Durante la sesión, antes de ingresar datos del ejercicio, elegí **Escalera 3–7** o **Bilbo adaptado** y revisá la propuesta antes de aplicarla. Son optativos para intermedios/avanzados, con dos exposiciones recientes completas y controladas del mismo ejercicio. La app explica bloqueos por recuperación, equipo, tiempo y volumen. Se permite un único ejercicio especial por sesión. Escalera ofrece una vuelta 3/4/5/6/7, 15 s internos y 90 s finales; Bilbo adapta la primera serie del press en máquina a 15–50 repeticiones, con tres minutos de descanso. No se prescriben kilos ni ciclos oficiales ni se afirma que estos métodos superen a las series tradicionales. Los gráficos y el historial identifican cada método; los respaldos previos siguen siendo compatibles.
 
@@ -72,7 +74,7 @@ En **Android**, abrí la dirección en Chrome y usá el menú **Instalar y crear
 
 Para verificar offline: abrí la instalación con conexión, esperá que termine la carga, cerrala, activá modo avión y abrila nuevamente. Comprobá biblioteca, perfil y un borrador; luego restaurá la conexión. No borres los datos del sitio como parte de esta prueba. El navegador puede liberar almacenamiento: exportá respaldos periódicamente.
 
-El cronómetro recalcula el tiempo restante al volver a la app, pero el sistema puede suspender JavaScript en segundo plano. No hay alarma garantizada con la pantalla bloqueada. Para actualizar, finalizá o pausá la sesión, cerrá todas las ventanas de FORJA y abrí de nuevo con conexión.
+El cronómetro recalcula el tiempo restante al volver a la app, pero el sistema puede suspender JavaScript en segundo plano. No hay alarma garantizada con la pantalla bloqueada. Para actualizar, finalizá o pausá la sesión y usá el botón de actualización en Perfil con conexión. Si una versión antigua aún no lo muestra, cerrá todas las ventanas de FORJA y abrí de nuevo con conexión.
 
 ## Datos y respaldos
 

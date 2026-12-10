@@ -56,8 +56,8 @@ export default function BodyMap({
             : 'Mapa orientativo de estímulo muscular, vista anterior y posterior'
         }
       >
-        <path d={silhouette} fill="#242d26" stroke="#3e4c40" />
-        <path d={silhouette} transform="translate(144 0)" fill="#242d26" stroke="#3e4c40" />
+        <path d={silhouette} fill="#20262f" stroke="#343d49" />
+        <path d={silhouette} transform="translate(144 0)" fill="#20262f" stroke="#343d49" />
         {regions.map((r, i) => (
           <path
             key={i}
@@ -68,10 +68,10 @@ export default function BodyMap({
                   ? '#c6f65b'
                   : highlight.secondary.includes(r.muscle)
                     ? '#75b7e8'
-                    : '#354037'
+                    : '#303741'
                 : volume[r.muscle] > 0
-                  ? '#c6f65b'
-                  : '#354037'
+                  ? '#80b2ff'
+                  : '#303741'
             }
             fillOpacity={
               highlight ? 1 : volume[r.muscle] > 0 ? 0.25 + (0.75 * volume[r.muscle]) / max : 1

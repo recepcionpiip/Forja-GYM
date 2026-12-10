@@ -51,8 +51,14 @@ try {
   if (process.env.FORJA_EXPECT_VERSION) {
     await page.getByRole('navigation').getByRole('button', { name: 'Perfil', exact: true }).click();
     await expect(
-      page.getByText(`Versión ${process.env.FORJA_EXPECT_VERSION} ·`, { exact: false }),
+      page
+        .locator('.app-update .installed-version')
+        .filter({ hasText: `Versión ${process.env.FORJA_EXPECT_VERSION}` }),
     ).toBeVisible();
+    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
+    await expect(page.locator('.app-update')).toContainText(
+      'Ya tenés la última versión de la app.',
+    );
   }
   await page.getByRole('navigation').getByRole('button', { name: 'Inicio', exact: true }).click();
   await mkdir('artifacts', { recursive: true });

@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 const root = path.resolve(process.argv[2] || 'dist');
+const release = JSON.parse(await readFile(path.join(root, 'app-version.json'), 'utf8'));
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (
@@ -20,6 +21,10 @@ await writeFile(
   `const PREFIX='forja-'+self.registration.scope+'-';
 const CACHE=PREFIX+'${version}';
 const ASSETS=${JSON.stringify(assets)};
+self.addEventListener('message',event=>{
+ if(event.data?.type==='FORJA_ACTIVATE_UPDATE')event.waitUntil(self.skipWaiting());
+ if(event.data?.type==='FORJA_GET_RELEASE')event.ports[0]?.postMessage(${JSON.stringify(release)});
+});
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

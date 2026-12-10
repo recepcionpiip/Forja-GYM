@@ -1,5 +1,7 @@
 # Estructura de datos v1
 
+Actualización de aplicación 0.7: conserva el esquema y los datos de IndexedDB. La marca `forja-update-return` en sessionStorage sólo indica volver a Perfil después de la recarga; se consume al iniciar y no forma parte del respaldo. Versión/build del software no se confunden con versiones de planes.
+
 Guías visuales 0.6: imágenes estáticas vinculadas al ID del catálogo; no se guardan en IndexedDB ni se incluyen en respaldos personales. Sin migración de esquema. Sesiones y rutinas existentes muestran la guía actual por exerciseId; abrir/cerrar la ficha no modifica resultados. El service worker conserva los archivos para uso offline.
 
 Base IndexedDB `forja-gym`, versión 1; object store `state`, clave `app`. Instantánea atómica `AppData` validada con Zod. Fechas de sesión ISO UTC; medidas/cardio `YYYY-MM-DD` local. Peso en kg, altura/perímetros en cm, descanso en segundos. Ejercicios estáticos versionados en el código.

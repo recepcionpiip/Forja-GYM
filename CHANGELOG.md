@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.7.0 — 2026-12-10
+
+Diseño grafito neutro y azul, con superficies, textos, iconos y navegación más limpios. Nuevo «Actualizar versión de la app» en Perfil: comprueba la publicación, descarga recursos, permite instalar y reiniciar explícitamente, conservando IndexedDB. Estados de versión vigente, offline, error y reintento; bloqueo con entrenamiento activo o guardado sin resolver. Rutinas renombra la generación de plan para evitar confundirla con una actualización del software. Pruebas nuevas con dos compilaciones reales. Publicación en curso.
+
 ## 0.6.0 — 2026-12-10
 
 Guías visuales de los 61 ejercicios con 60 ilustraciones locales originales, dos posiciones o postura isométrica y músculos principales destacados. Miniaturas ampliables en biblioteca, rutina y sesión, con instrucciones y mapa de principales/secundarios. Reemplaza el prototipo visual rechazado por el estilo aprobado por el usuario. Accesibles por toque/teclado y disponibles offline; 2,86 MB de imágenes. No altera rutinas, datos ni cargas. 297 unitarias y 54 recorridos funcionales móviles aprobados localmente y en CI. Publicada y verificada la versión 0.6.0 en HTTPS, incluida carga de todas las imágenes offline. Revisión profesional de las ilustraciones y prueba en iPhone físico pendientes.

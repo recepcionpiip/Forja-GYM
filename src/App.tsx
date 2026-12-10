@@ -40,6 +40,7 @@ import Home from './components/Home';
 import Routines from './components/Routines';
 import Library from './components/Library';
 import Progress from './components/Progress';
+import AppUpdate from './components/AppUpdate';
 type Tab = 'home' | 'routines' | 'exercises' | 'progress' | 'profile';
 const nav = [
   { id: 'home', label: 'Inicio', icon: HomeIcon },
@@ -50,7 +51,15 @@ const nav = [
 ] as const;
 export default function App() {
   const { data, error, saving, locked, update, retry } = useAppData();
-  const [tab, setTab] = useState<Tab>('home'),
+  const [tab, setTab] = useState<Tab>(() => {
+      try {
+        const target = sessionStorage.getItem('forja-update-return');
+        sessionStorage.removeItem('forja-update-return');
+        return target === 'profile' ? 'profile' : 'home';
+      } catch {
+        return 'home';
+      }
+    }),
     [editing, setEditing] = useState(false),
     [workout, setWorkout] = useState(false),
     [online, setOnline] = useState(navigator.onLine),
@@ -577,9 +586,20 @@ export default function App() {
                       ? 'Modo desarrollo: offline se verifica en la compilación de producción.'
                       : 'Preparando recursos offline: mantené la conexión hasta completar la primera carga.'}
                 </p>
-                <p className="fine-print">Versión 0.6.0 · Biblioteca original · Sin APIs pagas</p>
+                <p className="fine-print">Biblioteca original · Sin APIs pagas</p>
               </section>
             </div>
+            <AppUpdate
+              blocked={
+                saving
+                  ? 'Esperá a que termine de guardarse la información.'
+                  : error
+                    ? 'Resolvé el error de guardado antes de instalar una actualización.'
+                    : data.draft?.status === 'active'
+                      ? 'Pausá o finalizá el entrenamiento antes de instalar la actualización.'
+                      : ''
+              }
+            />
             <section className="card stack">
               <h2>Entrenar también es escuchar al cuerpo.</h2>
               <p className="muted">

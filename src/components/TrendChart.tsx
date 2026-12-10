@@ -35,12 +35,12 @@ export default function TrendChart({
       >
         <defs>
           <linearGradient id={`gradient-${unit.replace(/\W/g, '')}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#c6f65b" stopOpacity=".22" />
-            <stop offset="100%" stopColor="#c6f65b" stopOpacity="0" />
+            <stop offset="0%" stopColor="#80b2ff" stopOpacity=".22" />
+            <stop offset="100%" stopColor="#80b2ff" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[35, 85, 145].map((y) => (
-          <line key={y} x1="40" y1={y} x2="520" y2={y} stroke="#2b332c" strokeDasharray="3 6" />
+          <line key={y} x1="40" y1={y} x2="520" y2={y} stroke="#343d49" strokeDasharray="3 6" />
         ))}
         {coords.length > 1 && (
           <path
@@ -48,18 +48,18 @@ export default function TrendChart({
             fill={`url(#gradient-${unit.replace(/\W/g, '')})`}
           />
         )}
-        <path d={line} fill="none" stroke="#c6f65b" strokeWidth="3" strokeLinejoin="round" />
+        <path d={line} fill="none" stroke="#80b2ff" strokeWidth="3" strokeLinejoin="round" />
         {coords.map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r="4" fill="#c6f65b">
+          <circle key={i} cx={p.x} cy={p.y} r="4" fill="#80b2ff">
             <title>
               {p.label}: {p.value} {unit}
             </title>
           </circle>
         ))}
-        <text x="40" y="175" fill="#a5b0a4" fontSize="12">
+        <text x="40" y="175" fill="#a8b2c1" fontSize="12">
           {points[0].label}
         </text>
-        <text x="520" y="175" textAnchor="end" fill="#a5b0a4" fontSize="12">
+        <text x="520" y="175" textAnchor="end" fill="#a8b2c1" fontSize="12">
           {points.length > 1 ? points.at(-1)!.label : ''}
         </text>
       </svg>

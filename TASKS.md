@@ -1,4 +1,11 @@
-# Tareas y estado — FORJA GYM 0.6.0
+# Tareas y estado — FORJA GYM 0.7.0
+
+## Ampliación 0.7.0 — 2026-12-10
+
+UI-07 y UPDATE-01/03 definidos antes de implementar. Usuario eligió grafito neutro + azul. Superficies sin dominante verde, variables de paleta, iconos/tema coherentes y guías musculares conservadas. Perfil muestra versión y actualizador real con búsqueda, descarga completa, instalación explícita y retorno a Perfil. Rutinas distingue generación de programa de actualización del software.
+
+- 305 unitarias y los 57 recorridos funcionales completos aprobados. Nueva actualización entre dos compilaciones reales aprobada en WebKit/iPhone, Chromium/iPhone y Chromium/Android: versión vigente, descarga, bloqueo con sesión activa, activación explícita, peso y borrador pausado conservados, recarga offline, error HTTP y reintento.
+- Inicio, Rutinas y Perfil inspeccionados a ancho móvil. Contrastes medidos en tarjeta de actualización: texto 16,30:1, secundario 8,23:1 y botón 14,07:1. Revisión local completa; publicación en curso. Prueba en dispositivos físicos pendiente.
 
 ## Ampliación 0.6.0 — 2026-12-10
 

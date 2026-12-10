@@ -62,8 +62,8 @@ function png(size, maskable = false) {
         }
       const t = hits / 9;
       const at = y * (size * 3 + 1) + 1 + x * 3;
-      [11, 13, 12].forEach((v, c) => {
-        raw[at + c] = Math.round(v + ([198, 246, 91][c] - v) * t);
+      [11, 14, 19].forEach((v, c) => {
+        raw[at + c] = Math.round(v + ([128, 178, 255][c] - v) * t);
       });
     }
   const ihdr = Buffer.alloc(13);

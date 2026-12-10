@@ -144,7 +144,7 @@ export default function Home({
           <div className="orbit orbit-two" />
           <div className="art-word">FORJA</div>
           <svg viewBox="0 0 320 320">
-            <g transform="rotate(-30 160 160)" fill="#c6f65b">
+            <g transform="rotate(-30 160 160)" fill="#80b2ff">
               <rect x="43" y="148" width="234" height="24" rx="8" />
               <rect x="55" y="101" width="25" height="118" rx="7" />
               <rect x="84" y="83" width="35" height="154" rx="10" />

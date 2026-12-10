@@ -487,7 +487,7 @@ export default function Routines({
         </p>
         <div className="actions">
           <button className="button secondary" onClick={() => onGenerate(false)}>
-            Revisar y generar versión
+            Revisar y generar rutina
           </button>
           <button className="button ghost" onClick={() => onGenerate(true)}>
             Proponer semana de descarga

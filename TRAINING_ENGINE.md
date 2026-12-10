@@ -4,6 +4,8 @@ Versión de reglas: 0.5. Fecha: 2026-12-09. Documento normativo para implementar
 
 La interfaz 0.6 añade ilustraciones orientativas por ejercicio. No modifica selección, volumen, métodos, cargas ni progresión; los colores representan los grupos ya declarados en el catálogo y no una medición de activación.
 
+La interfaz 0.7 cambia la paleta y actualiza el software desde Perfil. «Revisar y generar rutina» sigue generando una versión del programa con las mismas reglas; instalar una actualización no genera ni reemplaza planes.
+
 ## Propósito y límites
 
 Motor local y determinista, explicable y sin API de IA. Convierte perfil e historial en un programa revisable. No diagnostica, no prescribe rehabilitación y no estima músculo o grasa a partir de peso corporal o fuerza. El catálogo tiene validación estructural y editorial inicial, **no validación clínica ni revisión profesional independiente completada**.

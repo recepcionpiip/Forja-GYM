@@ -4,6 +4,8 @@ React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-fir
 
 ## Capas y contratos
 
+Actualizaciones 0.7: Vite inyecta versión y un identificador único de compilación, y emite `app-version.json`. `src/pwa/update.ts` consulta ese recurso del mismo origen sin caché y solicita `registration.update()`. Espera instalación completa y confirma el identificador del worker por MessageChannel antes de ofrecer activación. El service worker sólo ejecuta `skipWaiting()` al recibir la acción explícita `FORJA_ACTIVATE_UPDATE`; no activa al descargar. `AppUpdate` vive en Perfil, bloquea instalación con guardado pendiente/error o sesión activa, y recarga al activar. No desregistra workers ni borra IndexedDB. Los errores/tiempos límite permiten reintentar. La prueba funcional sirve dos compilaciones reales desde un servidor local aislado.
+
 Guías visuales 0.6: `src/visuals/exercise-guides.ts` asocia IDs a leyendas; `public/exercise-art/*.webp` contiene recursos locales precacheados por el service worker. `ExerciseIllustration` renderiza imágenes con texto alternativo, `ExerciseGuide` comparte ficha ampliada y botón táctil entre Biblioteca/Rutinas/Workout. El diálogo no escribe en AppData. `BodyMap` separa el modo de volumen del resaltado anatómico cualitativo, evitando etiquetar músculos de una ficha como series. Fuentes y prompts en `EXERCISE_ART.md`. Sin peticiones externas ni dependencia de generación en tiempo de uso.
 
 - `src/domain/types.ts`: contratos serializables versionados.

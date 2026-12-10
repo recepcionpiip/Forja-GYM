@@ -198,3 +198,8 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 
 - [Simply Fitness, guías de ejercicios](https://www.simplyfitness.com/es/pages/workout-exercise-guides) y [remo en barra T](https://www.simplyfitness.com/es/pages/t-bar-rows): referencia de claridad visual solicitada por el usuario, no fuente de validación del motor. Sus [condiciones de uso](https://app.simplyfitness.com/terms-of-service) no conceden permiso general para reproducir las ilustraciones. No se descargan ni distribuyen sus recursos en FORJA.
 - Recursos nuevos generados mediante la herramienta integrada imagegen. Procedencia, prompts, correcciones, alias y límites en [EXERCISE_ART.md](EXERCISE_ART.md). Las zonas coloreadas son orientativas y no miden activación muscular. La inspección visual de desarrollo no equivale a revisión profesional independiente.
+
+## Referencias técnicas 0.7 — consultadas 2026-12-10
+
+- [MDN: ServiceWorkerRegistration.update](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/update): comprobación explícita de cambios del service worker.
+- [MDN: ServiceWorkerGlobalScope.skipWaiting](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/skipWaiting): activación de un worker instalado que espera. FORJA la solicita sólo cuando el usuario elige instalar, después de descargar recursos y verificar el guardado/estado del entrenamiento. La actualización de UI no introduce reglas deportivas nuevas.
