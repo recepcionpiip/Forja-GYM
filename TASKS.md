@@ -6,7 +6,7 @@ VIS-01/05 definidos antes de implementar. Tras rechazar el prototipo SVG, el usu
 
 - Compilación y 297 pruebas unitarias aprobadas. Los 54 recorridos funcionales pasaron en WebKit/iPhone, Chromium/iPhone y Chromium/Android, incluidos seis nuevos de guías. Verifican carga de las 60 imágenes sin red, cierre/foco, campos de series conservados y ancho de 320 px.
 - Inspeccionadas las ilustraciones y capturas móviles. Corregidos pares contralaterales, apoyos y variantes de equipo; revisión profesional independiente pendiente. Recursos locales: 2,86 MB; no requiere regenerar planes ni migra datos. La app no consume servicios de imágenes.
-- Publicación 0.6.0 y comprobación sobre HTTPS en curso. Prueba en iPhone físico pendiente.
+- **0.6.0 publicada y verificada en HTTPS**. Commit [`4e1de35`](https://github.com/recepcionpiip/Forja-GYM/commit/4e1de35e5b90212ce84a08350780ad0eef6dbd2b), [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48561746759) con 297 unitarias y 54 recorridos funcionales, y [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48562478378). `pnpm test:pwa` exigió versión pública 0.6.0 y verificó manifest, iconos, scope, recarga offline, 61 ejercicios y decodificación de las 60 imágenes sin red, sin errores JavaScript ni desbordamiento a 320 px. Los 143 archivos publicados coinciden con los locales. Prueba en iPhone físico pendiente.
 
 ## Corrección 0.5.1 — 2026-12-09
 

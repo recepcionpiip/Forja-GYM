@@ -2,7 +2,7 @@
 
 ## 0.6.0 — 2026-12-10
 
-Guías visuales de los 61 ejercicios con 60 ilustraciones locales originales, dos posiciones o postura isométrica y músculos principales destacados. Miniaturas ampliables en biblioteca, rutina y sesión, con instrucciones y mapa de principales/secundarios. Reemplaza el prototipo visual rechazado por el estilo aprobado por el usuario. Accesibles por toque/teclado y disponibles offline; 2,86 MB de imágenes. No altera rutinas, datos ni cargas. 297 unitarias y 54 recorridos funcionales móviles aprobados localmente; revisión profesional de las ilustraciones y prueba en iPhone físico pendientes. Publicación en curso.
+Guías visuales de los 61 ejercicios con 60 ilustraciones locales originales, dos posiciones o postura isométrica y músculos principales destacados. Miniaturas ampliables en biblioteca, rutina y sesión, con instrucciones y mapa de principales/secundarios. Reemplaza el prototipo visual rechazado por el estilo aprobado por el usuario. Accesibles por toque/teclado y disponibles offline; 2,86 MB de imágenes. No altera rutinas, datos ni cargas. 297 unitarias y 54 recorridos funcionales móviles aprobados localmente y en CI. Publicada y verificada la versión 0.6.0 en HTTPS, incluida carga de todas las imágenes offline. Revisión profesional de las ilustraciones y prueba en iPhone físico pendientes.
 
 ## 0.5.1 — 2026-12-09
 
