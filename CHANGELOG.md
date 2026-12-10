@@ -2,7 +2,7 @@
 
 ## 0.7.3 — 2026-12-10
 
-Perfil comprueba automáticamente y muestra la versión disponible o si ya está actualizado. Instalación explícita con una acción y recarga sólo al confirmar el controlador nuevo; precache con integridad y HTML del paquete activo para evitar mantener el diseño anterior hasta cerrar/reabrir. Un archivo inconsistente conserva la versión anterior. Ficha de ejercicios unificada: cabecera fija, «Cerrar» accesible durante el scroll, safe-area del iPhone y vidrio translúcido con fondo difuminado. Barra inferior más transparente, fallbacks accesibles y datos conservados. 322 unitarias y 15 recorridos focalizados aprobados; publicación y verificación completa pendientes.
+Perfil comprueba automáticamente y muestra la versión disponible o si ya está actualizado. Instalación explícita con una acción y recarga sólo al confirmar el controlador nuevo; precache con integridad y HTML del paquete activo para evitar mantener el diseño anterior hasta cerrar/reabrir. Un archivo inconsistente conserva la versión anterior. Ficha de ejercicios unificada: cabecera fija, «Cerrar» accesible durante el scroll, safe-area del iPhone y vidrio translúcido con fondo difuminado. Barra inferior más transparente, fallbacks accesibles y datos conservados. 322 unitarias y 72 recorridos funcionales aprobados en [CI](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48587210641). [Publicada en Pages](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48588348483) y verificada en HTTPS/offline. Actualización pública 0.7.2 → 0.7.3 comprobada sin cerrar/reabrir la ventana de prueba; versión y ficha nuevas visibles. Prueba en iPhone físico pendiente.
 
 ## 0.7.2 — 2026-12-10
 
