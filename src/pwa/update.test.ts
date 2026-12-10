@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { activateAppUpdate, checkAppUpdate, installedRelease } from './update';
+import {
+  activateAppUpdate,
+  checkAppUpdate,
+  installedRelease,
+  waitForUpdateController,
+} from './update';
 
 class TestWorker extends EventTarget {
   state = 'installed';
@@ -13,15 +18,21 @@ class TestWorker extends EventTarget {
   }
 }
 function setup(release = installedRelease, worker: TestWorker | null = null) {
+  const active = new TestWorker();
+  active.release = release;
+  active.state = 'activated';
   const registration = {
     update: vi.fn().mockResolvedValue(undefined),
     waiting: worker,
-    active: worker,
+    active: worker ?? active,
     installing: null as TestWorker | null,
   };
   vi.stubGlobal('navigator', {
     onLine: true,
-    serviceWorker: { getRegistration: vi.fn().mockResolvedValue(registration) },
+    serviceWorker: Object.assign(new EventTarget(), {
+      controller: active,
+      getRegistration: vi.fn().mockResolvedValue(registration),
+    }),
   });
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => release }));
   return registration;
@@ -56,6 +67,48 @@ describe('actualización explícita de la PWA', () => {
     expect(worker.postMessage.mock.calls.map(([message]) => message.type)).toEqual([
       'FORJA_GET_RELEASE',
     ]);
+  });
+  it('anuncia la versión publicada antes de terminar la descarga', async () => {
+    const worker = new TestWorker();
+    const registration = setup(worker.release, worker);
+    const announced = vi.fn();
+    registration.update.mockImplementation(async () => {
+      expect(announced).toHaveBeenCalledWith(worker.release);
+    });
+    await checkAppUpdate(announced);
+  });
+  it('no confirma versión vigente si el worker corresponde a otra compilación', async () => {
+    const registration = setup();
+    registration.active.release = { ...installedRelease, build: 'stale-worker' };
+    await expect(checkAppUpdate()).rejects.toThrow('publicación todavía');
+  });
+  it('espera que el controlador de esta ventana sea la nueva versión', async () => {
+    setup();
+    const next = new TestWorker();
+    let finished = false;
+    const waiting = waitForUpdateController(next.release).then(() => {
+      finished = true;
+    });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(finished).toBe(false);
+    Object.assign(navigator.serviceWorker, { controller: next });
+    navigator.serviceWorker.dispatchEvent(new Event('controllerchange'));
+    await waiting;
+    expect(finished).toBe(true);
+  });
+  it('confirma un controlador nuevo que ya estaba activo', async () => {
+    setup();
+    await expect(waitForUpdateController(installedRelease)).resolves.toBeUndefined();
+  });
+  it('no recarga ni espera indefinidamente si no obtiene el controlador nuevo', async () => {
+    vi.useFakeTimers();
+    setup();
+    Object.assign(navigator.serviceWorker, { controller: null });
+    const assertion = expect(
+      waitForUpdateController({ version: 'next', build: 'next' }),
+    ).rejects.toThrow('todavía no controla');
+    await vi.advanceTimersByTimeAsync(20000);
+    await assertion;
   });
   it('rechaza una publicación que no coincide con el worker instalado', async () => {
     const worker = new TestWorker();

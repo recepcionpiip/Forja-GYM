@@ -1,5 +1,7 @@
 # Estructura de datos v1
 
+0.7.3: sin migración ni modificación de perfiles, rutinas o sesiones. Estado de actualización y apertura de fichas son transitorios. La caché verificada contiene recursos públicos; IndexedDB y respaldos personales no se eliminan.
+
 Apariencia 0.7.2: sin cambios de datos ni migración. La marca, el material CSS y los iconos son recursos de la aplicación; no se guardan en los respaldos personales.
 
 Continuidad 0.7.1: sin cambios de esquema, migración ni contador adicional. La siguiente sesión se reconstruye con `sessions.finishedAt`, `planId`, `dayId` y las versiones conservadas en `plans`. Exportación/importación mantienen la misma posición; nunca se agregan sesiones ficticias para completar días anteriores.

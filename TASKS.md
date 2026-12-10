@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.7.2
+# Tareas y estado — FORJA GYM 0.7.3
+
+## Actualización y fichas 0.7.3 — 2026-12-10
+
+UPDATE-04/05 y GLASS-03 definidos antes de implementar. Estado automático de versión en Perfil, descarga verificada con SHA-256, navegación desde el paquete activo y confirmación del controlador antes de recargar. Ficha compartida con cierre fijo, safe-area y vidrio; barra inferior más transparente. Sin migraciones ni cambios deportivos. 322 unitarias y 15 recorridos focalizados aprobados en WebKit/iPhone, Chromium/iPhone y Chromium/Android: actualización con HTTP cacheable/otra ventana abierta, conservación del borrador, integridad fallida y reintento, offline, guías y cierre en 320 px/paisaje/insets simulados. PWA local aprobada. Capturas de móvil y Perfil inspeccionadas. Verificación completa y publicación pendientes; iPhone físico pendiente.
 
 ## Apariencia 0.7.2 — 2026-12-10
 

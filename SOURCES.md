@@ -208,3 +208,10 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 
 - [Apple Human Interface Guidelines: Materials](https://developer.apple.com/design/human-interface-guidelines/materials): uso moderado del material de vidrio en controles y navegación, separado del contenido, con adaptación a preferencias de accesibilidad. Se aplica como referencia visual; FORJA implementa CSS web propio, no las APIs nativas ni recursos gráficos de Apple.
 - [Apple Human Interface Guidelines: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): consistencia visual y estados de interacción distinguibles. Se conserva semántica HTML, nombres accesibles y foco de teclado.
+
+## Actualización y fichas 0.7.3 — consulta 2026-12-10
+
+- [MDN Request.integrity](https://developer.mozilla.org/en-US/docs/Web/API/Request/integrity): integridad SHA-256 de recursos precacheados.
+- [MDN Request.cache](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache): reload evita reutilizar respuestas HTTP antiguas durante el precache.
+- [MDN controllerchange](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/controllerchange_event): comprobar el controlador de la ventana antes de recargar.
+- Capturas del iPhone proporcionadas por el usuario como referencia visual de vidrio y evidencia del cierre tapado; no se publican en el repositorio ni se reutilizan como recursos gráficos.

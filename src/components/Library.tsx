@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Search, ArrowUpRight, X, Dumbbell } from 'lucide-react';
+import { useState } from 'react';
+import { Search, ArrowUpRight, Dumbbell } from 'lucide-react';
 import { exercises } from '../domain/exercises';
 import {
   EQUIPMENT,
@@ -11,7 +11,7 @@ import {
   type Exercise,
 } from '../domain/types';
 import ExerciseIllustration from './ExerciseIllustration';
-import { ExerciseGuideContent } from './ExerciseGuide';
+import { GuideDialog } from './ExerciseGuide';
 const normalize = (s: string) =>
   s
     .normalize('NFD')
@@ -23,62 +23,6 @@ export default function Library() {
     [equipment, setEquipment] = useState<Equipment | ''>(''),
     [selected, setSelected] = useState<Exercise | null>(null);
 
-  const dialogRef = useRef<HTMLElement>(null),
-    triggerRef = useRef<HTMLButtonElement | null>(null);
-  const modalOpen = selected !== null;
-  useEffect(() => {
-    if (!modalOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        setSelected(null);
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      const panel = dialogRef.current;
-      const controls = panel?.querySelectorAll<HTMLElement>(
-        'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',
-      );
-      const visible = controls
-        ? [...controls].filter((element) => element.getClientRects().length > 0)
-        : [];
-      if (!visible.length) {
-        event.preventDefault();
-        panel?.focus();
-        return;
-      }
-      const first = visible[0],
-        last = visible[visible.length - 1];
-      if (
-        event.shiftKey &&
-        (document.activeElement === first || !panel?.contains(document.activeElement))
-      ) {
-        event.preventDefault();
-        last.focus();
-      } else if (
-        !event.shiftKey &&
-        (document.activeElement === last || !panel?.contains(document.activeElement))
-      ) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      if (triggerRef.current?.isConnected) triggerRef.current.focus();
-    };
-  }, [modalOpen]);
-  useEffect(() => {
-    if (selected) {
-      dialogRef.current?.scrollTo(0, 0);
-      dialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-    }
-  }, [selected?.id]);
   const filtered = exercises.filter(
     (e) =>
       (!query || normalize(`${e.name} ${e.englishName}`).includes(normalize(query))) &&
@@ -144,7 +88,7 @@ export default function Library() {
             className="exercise-card"
             key={e.id}
             onClick={(event) => {
-              triggerRef.current = event.currentTarget;
+              event.currentTarget.focus();
               setSelected(e);
             }}
           >
@@ -187,43 +131,26 @@ export default function Library() {
         </div>
       )}
       {selected && (
-        <div className="modal-backdrop" onClick={() => setSelected(null)}>
-          <section
-            ref={dialogRef}
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.name}
-            className="modal card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="icon-button modal-close"
-              aria-label="Cerrar ejercicio"
-              onClick={() => setSelected(null)}
-            >
-              <X />
-            </button>
-            <p className="eyebrow">GUÍA DE MOVIMIENTO</p>
-            <h2>{selected.name}</h2>
-            <p className="muted">{selected.englishName}</p>
-            <ExerciseGuideContent exercise={selected} />
-            <h3>Alternativas del catálogo</h3>
-            <p className="muted">Revisá compatibilidad con tu equipo y limitaciones.</p>
-            <div className="chip-group">
-              {selected.alternatives.map((id) => {
-                const e = exercises.find((x) => x.id === id);
-                return (
-                  e && (
-                    <button className="chip" key={id} onClick={() => setSelected(e)}>
-                      {e.name}
-                    </button>
-                  )
-                );
-              })}
-            </div>
-          </section>
-        </div>
+        <GuideDialog
+          exercise={selected}
+          onClose={() => setSelected(null)}
+          closeLabel="Cerrar ejercicio"
+        >
+          <h3>Alternativas del catálogo</h3>
+          <p className="muted">Revisá compatibilidad con tu equipo y limitaciones.</p>
+          <div className="chip-group">
+            {selected.alternatives.map((id) => {
+              const e = exercises.find((x) => x.id === id);
+              return (
+                e && (
+                  <button className="chip" key={id} onClick={() => setSelected(e)}>
+                    {e.name}
+                  </button>
+                )
+              );
+            })}
+          </div>
+        </GuideDialog>
       )}
     </div>
   );

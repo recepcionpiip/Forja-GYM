@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Expand, ShieldCheck, X } from 'lucide-react';
 import { MUSCLES, MUSCLE_LABELS, type Exercise, type Muscle } from '../domain/types';
@@ -81,8 +81,19 @@ export function ExerciseGuideContent({ exercise }: { exercise: Exercise }) {
   );
 }
 
-function GuideDialog({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
+export function GuideDialog({
+  exercise,
+  onClose,
+  closeLabel = 'Cerrar guía',
+  children,
+}: {
+  exercise: Exercise;
+  onClose: () => void;
+  closeLabel?: string;
+  children?: ReactNode;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const dialog = ref.current;
     const previous = document.activeElement as HTMLElement | null;
@@ -95,6 +106,10 @@ function GuideDialog({ exercise, onClose }: { exercise: Exercise; onClose: () =>
       if (previous?.isConnected) previous.focus();
     };
   }, []);
+  useEffect(() => {
+    contentRef.current?.scrollTo(0, 0);
+    ref.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true });
+  }, [exercise.id]);
   return createPortal(
     <dialog
       ref={ref}
@@ -104,27 +119,44 @@ function GuideDialog({ exercise, onClose }: { exercise: Exercise; onClose: () =>
       onClose={onClose}
       onKeyDown={(event) => {
         if (event.key === 'Tab') {
-          event.preventDefault();
-          ref.current?.querySelector<HTMLButtonElement>('button')?.focus();
+          const controls =
+            ref.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
+          if (!controls?.length) return;
+          const first = controls[0],
+            last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       }}
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
     >
-      <div className="guide-dialog-inner" onClick={(event) => event.stopPropagation()}>
+      <header className="guide-dialog-header">
+        <p className="eyebrow">GUÍA DE MOVIMIENTO</p>
         <button
           type="button"
-          className="icon-button modal-close"
-          aria-label="Cerrar guía"
+          className="button secondary guide-close"
+          aria-label={closeLabel}
           onClick={onClose}
         >
-          <X />
+          <X size={18} /> Cerrar
         </button>
-        <p className="eyebrow">GUÍA DE MOVIMIENTO</p>
+      </header>
+      <div
+        ref={contentRef}
+        className="guide-dialog-inner"
+        onClick={(event) => event.stopPropagation()}
+      >
         <h2>{exercise.name}</h2>
         <p className="muted">{exercise.englishName}</p>
         <ExerciseGuideContent exercise={exercise} />
+        {children}
       </div>
     </dialog>,
     document.body,

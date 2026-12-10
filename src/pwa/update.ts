@@ -44,7 +44,7 @@ function deadline<T>(promise: Promise<T>, ms = 30000): Promise<T> {
   });
 }
 
-export async function checkAppUpdate(): Promise<{
+export async function checkAppUpdate(onRelease?: (release: Release) => void): Promise<{
   release: Release;
   worker: ServiceWorker | null;
 } | null> {
@@ -67,6 +67,7 @@ export async function checkAppUpdate(): Promise<{
     typeof release.build !== 'string'
   )
     throw new Error('La información de la actualización no es válida. Intentá más tarde.');
+  onRelease?.(release as Release);
   const registration = await deadline(
     navigator.serviceWorker.getRegistration(import.meta.env.BASE_URL),
   );
@@ -100,12 +101,12 @@ export async function checkAppUpdate(): Promise<{
       changed();
     });
   }
-  if (!registration.waiting && release.build === installedRelease.build) return null;
   const candidate = registration.waiting ?? registration.active;
   if (!candidate || (await workerRelease(candidate)).build !== release.build)
     throw new Error(
       'La publicación todavía se está completando. Tu versión actual sigue disponible; volvé a intentar en un momento.',
     );
+  if (!registration.waiting && release.build === installedRelease.build) return null;
   // A newer worker can already be active while this tab still renders the previous bundle.
   return { release: release as Release, worker: registration.waiting };
 }
@@ -135,5 +136,42 @@ export async function activateAppUpdate(worker: ServiceWorker | null): Promise<v
     worker.addEventListener('statechange', changed);
     worker.postMessage({ type: 'FORJA_ACTIVATE_UPDATE' });
     changed();
+  });
+}
+
+/** An activated worker is not enough: the page must actually be controlled by it. */
+export async function waitForUpdateController(release: Release): Promise<void> {
+  const container = navigator.serviceWorker;
+  await new Promise<void>((resolve, reject) => {
+    let finished = false;
+    const finish = (error?: Error) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      container.removeEventListener('controllerchange', check);
+      error ? reject(error) : resolve();
+    };
+    const check = () => {
+      const controller = container.controller;
+      if (!controller || finished) return;
+      void workerRelease(controller)
+        .then((actual) => {
+          if (controller === container.controller && actual.build === release.build) finish();
+        })
+        .catch(() => {
+          /* A previous controller can disappear during takeover. */
+        });
+    };
+    const timer = setTimeout(
+      () =>
+        finish(
+          new Error(
+            'La nueva versión todavía no controla esta ventana. Volvé a buscar la actualización e intentá nuevamente.',
+          ),
+        ),
+      20000,
+    );
+    container.addEventListener('controllerchange', check);
+    check();
   });
 }

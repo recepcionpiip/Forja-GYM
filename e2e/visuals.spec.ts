@@ -127,3 +127,62 @@ test('miniaturas en rutina y sesión: foco, cierre y conservación de datos', as
     .first()
     .screenshot({ path: info.outputPath('miniatura-sesion-mobile.png') });
 });
+
+test('ficha de vidrio: cierre fijo fuera de áreas seguras y alternativas con teclado', async ({
+  page,
+}, info) => {
+  await page.goto('/');
+  await nav(page, 'Ejercicios');
+  await page.getByRole('searchbox', { name: 'Buscar ejercicios' }).fill('sentadilla sin carga');
+  const trigger = page.locator('.exercise-card').first();
+  await trigger.tap();
+  const dialog = page.getByRole('dialog');
+  const close = page.getByRole('button', { name: 'Cerrar ejercicio', exact: true });
+  // WebKit desktop emulation reports zero safe-area env values. Exercise the same
+  // layout variables with explicit iPhone insets, including landscape side insets.
+  for (const size of [
+    { width: 390, height: 844, top: 59, bottom: 34, side: 0 },
+    { width: 320, height: 700, top: 44, bottom: 34, side: 0 },
+    { width: 844, height: 390, top: 0, bottom: 21, side: 59 },
+  ]) {
+    await page.setViewportSize(size);
+    await dialog.evaluate((el, insets) => {
+      const style = (el as HTMLElement).style;
+      style.setProperty('--guide-safe-top', `${insets.top}px`);
+      style.setProperty('--guide-safe-bottom', `${insets.bottom}px`);
+      style.setProperty('--guide-safe-left', `${insets.side}px`);
+      style.setProperty('--guide-safe-right', `${insets.side}px`);
+    }, size);
+    const box = (await close.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(size.top + 12);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.x).toBeGreaterThanOrEqual(size.side);
+    expect(box.x + box.width).toBeLessThanOrEqual(size.width - size.side);
+    await dialog.locator('.guide-dialog-inner').evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+    });
+    expect((await close.boundingBox())!.y).toBeCloseTo(box.y, 1);
+    const visible = await close.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+    });
+    expect(visible).toBe(true);
+    await noOverflow(page);
+    await page.screenshot({ path: info.outputPath(`ficha-vidrio-${size.width}.png`) });
+  }
+  await close.focus();
+  await page.keyboard.press('Tab');
+  await expect(dialog.locator('.chip').first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(close).toBeFocused();
+  expect(await dialog.locator('.guide-dialog-inner').evaluate((el) => el.scrollTop)).toBe(0);
+  await close.tap();
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await trigger.tap();
+  await page.emulateMedia({ contrast: 'more' });
+  await expect(dialog).toHaveCSS('backdrop-filter', 'none');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});

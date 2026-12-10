@@ -1,5 +1,11 @@
 # Diseño FORJA GYM
 
+## Ficha y estado de versión 0.7.3
+
+Referencias: capturas propias del iPhone enviadas por el usuario. Ficha con capa grafito translúcida, borde luminoso suave y fondo visible desenfocado; barra inferior menos opaca. Cabecera separada del scroll, «Cerrar» con texto y cruz, área táctil >=44 px y espacios safe-area en vertical/horizontal. Fallback opaco cuando se solicita mayor contraste/reducir transparencia o no hay blur. El material sigue siendo CSS, no refracción nativa.
+
+Debajo de la versión instalada se muestra automáticamente versión disponible o confirmación de versión vigente. Estados separados para comprobación, descarga, instalación, error y offline; no ocultar fallos detrás de un mensaje de éxito.
+
 ## Controles de vidrio 0.7.2
 
 El usuario aprobó la comparación visual inspirada en Liquid Glass: botones principales azules con gradiente suave, reflejo superior y radio de 18 px; secundarios grafito translúcido con texto claro; botones de icono circulares y estado de serie completada azul. Navegación móvil flotante con área segura, capa oscura estable y blur moderado. Tarjetas, ejercicios y datos mantienen el fondo opaco. Implementación web CSS propia, sin refracción nativa de iOS ni animaciones continuas. Foco visible, estados de peligro, movimiento reducido, alto contraste y alternativa sólida para navegadores sin blur. El efecto de hover se limita a punteros precisos, para evitar estados pegados en pantallas táctiles. Controles de series e iconos con superficie táctil mínima de 44 px.
@@ -12,7 +18,7 @@ Inicio 0.7.1 explica «Seguís después de [última sesión]. Sesión N de M». 
 
 Paleta elegida por el usuario el 2026-12-10: fondo `#0b0e13`, superficie `#15191f`, superficie elevada `#20262f`, borde `#343d49`, texto `#f4f6fa`, secundario `#a8b2c1` y acento `#80b2ff`. Variables CSS compartidas; se eliminan las dominantes verdes de fondos, botones secundarios y tipografía. Tarjetas y avisos discretos, gradiente del inicio tenue, azul para acciones, selección y progreso. Iconos de aplicación y barra del navegador actualizados. Las ilustraciones y su leyenda muscular mantienen lima/azul para conservar su significado; el mapa de volumen usa azul.
 
-Perfil contiene una tarjeta «Versión y actualizaciones», número instalado y «Actualizar versión de la app». Se informa el resultado de la búsqueda y se ofrece «Instalar actualización y reiniciar» cuando la descarga está completa. Una sesión activa o un guardado pendiente bloquean la instalación, con explicación. La recarga regresa a Perfil. Rutinas llama a su acción «Revisar y generar rutina» para distinguir entrenamiento y software.
+Perfil contiene una tarjeta «Versión y actualizaciones», número instalado y «Actualizar versión de la app». La búsqueda es automática al entrar; se informa la versión disponible y se ofrece «Actualizar a [versión] y reiniciar» cuando la descarga está completa. Una sesión activa o un guardado pendiente bloquean la instalación, con explicación. La recarga regresa a Perfil. Rutinas llama a su acción «Revisar y generar rutina» para distinguir entrenamiento y software.
 
 ## Guías visuales 0.6
 

@@ -6,7 +6,8 @@ import { protocolFixture } from '../src/test-fixtures/protocols';
 
 async function releaseServer() {
   let next = false,
-    fail = false;
+    fail = false,
+    corrupt = false;
   const server = createServer(async (request, response) => {
     try {
       const name = decodeURIComponent(new URL(request.url!, 'http://localhost').pathname);
@@ -22,7 +23,8 @@ async function releaseServer() {
         response.end();
         return;
       }
-      const content = await readFile(file);
+      let content = await readFile(file);
+      if (corrupt && name === '/index.html') content = Buffer.from('incomplete deployment');
       const types: Record<string, string> = {
         '.js': 'application/javascript',
         '.json': 'application/json',
@@ -35,7 +37,9 @@ async function releaseServer() {
       };
       response.writeHead(200, {
         'Content-Type': types[path.extname(file)] || 'application/octet-stream',
-        'Cache-Control': 'no-store',
+        'Cache-Control': ['/sw.js', '/app-version.json'].includes(name)
+          ? 'no-store'
+          : 'public, max-age=3600',
       });
       response.end(content);
     } catch {
@@ -49,6 +53,9 @@ async function releaseServer() {
     url: `http://127.0.0.1:${address.port}/`,
     publish: () => {
       next = true;
+    },
+    corrupt: (value: boolean) => {
+      corrupt = value;
     },
     fail: (value: boolean) => {
       fail = value;
@@ -79,8 +86,8 @@ test('Perfil actualiza una compilación real, conserva el borrador y funciona of
     const nextRelease = JSON.parse(
       await readFile('artifacts/update-next/app-version.json', 'utf8'),
     );
-    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
     await expect(page.locator('.app-update')).toContainText('Ya tenés la última versión');
+    const originalBuild = await page.locator('.app-update').getAttribute('data-build');
     const fixture = protocolFixture();
     page.once('dialog', (d) => d.accept());
     await page.getByLabel('Importar respaldo', { exact: true }).setInputFiles({
@@ -89,11 +96,21 @@ test('Perfil actualiza una compilación real, conserva el borrador y funciona of
       buffer: Buffer.from(JSON.stringify(fixture)),
     });
     await expect(page.getByText('Respaldo importado correctamente.')).toBeVisible();
+    const otherWindow = await context.newPage();
+    await otherWindow.goto(server.url);
     server.publish();
-    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
+    await nav('Inicio');
+    await nav('Perfil');
     await expect(
-      page.getByRole('button', { name: 'Instalar actualización y reiniciar', exact: true }),
+      page.getByRole('button', {
+        name: `Actualizar a ${nextRelease.version} y reiniciar`,
+        exact: true,
+      }),
     ).toBeDisabled();
+    await expect(page.locator('.release-status')).toContainText(
+      `Versión ${nextRelease.version} disponible`,
+    );
+    await expect(page.locator('.app-update')).toHaveAttribute('data-build', originalBuild!);
     await expect(page.locator('.app-update')).toContainText('Pausá o finalizá');
     await page.getByRole('button', { name: 'Continuar entrenamiento', exact: true }).click();
     await page
@@ -102,9 +119,8 @@ test('Perfil actualiza una compilación real, conserva el borrador y funciona of
       .fill('24.5');
     await page.getByRole('button', { name: 'Pausar', exact: true }).click();
     await nav('Perfil');
-    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
     const install = page.getByRole('button', {
-      name: 'Instalar actualización y reiniciar',
+      name: `Actualizar a ${nextRelease.version} y reiniciar`,
       exact: true,
     });
     await expect(install).toBeEnabled();
@@ -117,6 +133,8 @@ test('Perfil actualiza una compilación real, conserva el borrador y funciona of
     );
     await install.click();
     await expect(page.locator('.app-update')).toHaveAttribute('data-build', nextRelease.build);
+    await expect(page.locator('.installed-version')).toContainText(nextRelease.version);
+    expect(otherWindow.isClosed()).toBe(false);
     await expect(page.locator('.app-update')).toBeVisible();
     await expect(
       page.getByRole('heading', { name: 'Persona ficticia', exact: true }),
@@ -129,11 +147,9 @@ test('Perfil actualiza una compilación real, conserva el borrador y funciona of
     await context.setOffline(true);
     await page.reload();
     await nav('Perfil');
-    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
     await expect(page.locator('.app-update')).toContainText('Necesitás conexión');
-    await context.setOffline(false);
     server.fail(true);
-    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
+    await context.setOffline(false);
     await expect(page.locator('.app-update')).toContainText('No pudimos comprobar');
     server.fail(false);
     await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
@@ -145,6 +161,42 @@ test('Perfil actualiza una compilación real, conserva el borrador y funciona of
     await expect(
       page.getByRole('button', { name: 'Revisar y generar rutina', exact: true }),
     ).toBeVisible();
+  } finally {
+    await server.close();
+  }
+});
+
+test('una publicación con HTML inconsistente conserva la versión anterior y permite reintentar', async ({
+  page,
+  context,
+}) => {
+  const server = await releaseServer();
+  try {
+    await page.goto(server.url);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    await page.reload();
+    const nav = async () =>
+      page.getByRole('navigation').getByRole('button', { name: 'Perfil', exact: true }).click();
+    await nav();
+    await expect(page.locator('.app-update')).toContainText('Ya tenés la última versión');
+    const original = await page.locator('.app-update').getAttribute('data-build');
+    server.publish();
+    server.corrupt(true);
+    await page.getByRole('button', { name: 'Actualizar versión de la app', exact: true }).click();
+    await expect(page.locator('.app-update')).toContainText(
+      /descargar la actualización completa|publicación todavía/,
+    );
+    await context.setOffline(true);
+    await page.reload();
+    await nav();
+    await expect(page.locator('.app-update')).toHaveAttribute('data-build', original!);
+    server.corrupt(false);
+    await context.setOffline(false);
+    await expect(page.getByRole('button', { name: /^Actualizar a .+ y reiniciar$/ })).toBeEnabled();
+    await page.getByRole('button', { name: /^Actualizar a .+ y reiniciar$/ }).click();
+    await expect(page.locator('.app-update')).not.toHaveAttribute('data-build', original!);
   } finally {
     await server.close();
   }

@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.7.3 — 2026-12-10
+
+Perfil comprueba automáticamente y muestra la versión disponible o si ya está actualizado. Instalación explícita con una acción y recarga sólo al confirmar el controlador nuevo; precache con integridad y HTML del paquete activo para evitar mantener el diseño anterior hasta cerrar/reabrir. Un archivo inconsistente conserva la versión anterior. Ficha de ejercicios unificada: cabecera fija, «Cerrar» accesible durante el scroll, safe-area del iPhone y vidrio translúcido con fondo difuminado. Barra inferior más transparente, fallbacks accesibles y datos conservados. 322 unitarias y 15 recorridos focalizados aprobados; publicación y verificación completa pendientes.
+
 ## 0.7.2 — 2026-12-10
 
 Aplica la propuesta visual de vidrio aprobada: botones azules/grafito con reflejos suaves, bordes redondeados y navegación móvil flotante. Conserva superficies opacas de contenido, foco, controles táctiles y estados de completado/peligro. Alternativas sólidas para alto contraste, reducción de transparencia o falta de blur; respeta movimiento reducido. Corrige logo verde persistente usando SVG con hash en cabecera/favicon y nuevas rutas de iconos azules. Sin cambios de rutinas ni datos. 317 unitarias y 66 recorridos funcionales aprobados en CI. Versión 0.7.2 publicada y verificada en HTTPS, incluidos marca azul, favicon, iconos y acceso offline. Prueba en teléfono físico pendiente.
