@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.5.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.5.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Carga móvil de series: el campo de peso empieza vacío con una referencia 0. Tocá un valor para seleccionarlo y reemplazarlo; podés borrar el campo completo mientras escribís. Los números válidos se guardan en el borrador, incluidos decimales. La corrección no requiere regenerar rutinas.
 
 Superseries y tempo: durante una sesión, abrí **Superseries → Elegir pareja de ejercicios** o **Métodos → Tempo 3–1–1–0** dentro de un ejercicio. Son opcionales para usuarios con experiencia e historial suficiente; se explican los bloqueos. Superseries enlaza ejercicios presentes en orden A/B y conserva sus registros; tempo guía retorno de 3 s, pausa de 1 s y esfuerzo de 1 s. No hay medición automática ni metrónomo. Esta ampliación no requiere regenerar el plan.
 

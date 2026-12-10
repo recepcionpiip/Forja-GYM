@@ -1,4 +1,11 @@
-# Tareas y estado — FORJA GYM 0.5.0
+# Tareas y estado — FORJA GYM 0.5.1
+
+## Corrección 0.5.1 — 2026-12-09
+
+INPUT-01/03 definidos antes de implementar. Separa texto de edición y dato numérico, permite borrar campos, selecciona el valor al tocar y admite coma/punto decimal. Gestiona el gesto táctil para que WebKit no colapse la selección al colocar el cursor. Conserva límites, guardado y cambios externos de carga.
+
+- Compilación y formato aprobados; 295 unitarias correctas. Los 45 recorridos previos siguieron pasando. La nueva regresión táctil pasó en WebKit/iPhone, Chromium/iPhone y Chromium/Android tras corregir el fallo de selección en WebKit. Cubre cero, borrado, decimales, RIR/flechas, reemplazo, sugerencia, invalidación de serie, recarga offline y finalización con valores reales. Publicación y verificación remota pendientes.
+- Texto intermedio sólo local al campo; el modelo y respaldo siguen numéricos. Sin cambios de reglas deportivas ni esquema. No requiere regenerar planes; prueba en iPhone físico pendiente.
 
 ## Ampliación 0.5.0 — 2026-12-09
 

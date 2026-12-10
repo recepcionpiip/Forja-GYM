@@ -36,6 +36,7 @@ import {
 import { localDate } from '../domain/metrics';
 import WalkCard from './WalkCard';
 import SupersetControls from './SupersetControls';
+import SetNumberInput from './SetNumberInput';
 import { nextSupersetSet, supersetRest } from '../domain/supersets';
 
 interface Props {
@@ -68,12 +69,6 @@ const newSet = (rir: number): LoggedSet => ({
   technique: false,
   pain: false,
 });
-const numeric = (value: string, max: number, integer = false) => {
-  const parsed = Number(value);
-  return Number.isFinite(parsed)
-    ? Math.min(max, Math.max(0, integer ? Math.floor(parsed) : parsed))
-    : 0;
-};
 
 export default function Workout({
   session,
@@ -739,57 +734,39 @@ export default function Workout({
                     </div>
                     <label className="field">
                       kg
-                      <input
-                        aria-label={`${exercise.name}, serie ${setIndex + 1}, peso en kg`}
-                        type="number"
-                        inputMode="decimal"
-                        min={0}
-                        max={1000}
-                        step="0.01"
-                        disabled={paused}
+                      <SetNumberInput
+                        label={`${exercise.name}, serie ${setIndex + 1}, peso en kg`}
                         value={set.weight}
-                        onChange={(event) =>
-                          changeSet(exerciseIndex, setIndex, {
-                            weight: numeric(event.target.value, 1000),
-                          })
-                        }
+                        max={1000}
+                        disabled={paused}
+                        emptyZero
+                        placeholder="0"
+                        onValueChange={(weight) => changeSet(exerciseIndex, setIndex, { weight })}
                       />
                     </label>
                     <label className="field">
                       {exercise.unit === 'seconds' ? 'Segundos' : 'Reps'}
-                      <input
-                        aria-label={`${exercise.name}, serie ${setIndex + 1}, ${exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}`}
-                        type="number"
-                        inputMode="numeric"
+                      <SetNumberInput
+                        label={`${exercise.name}, serie ${setIndex + 1}, ${exercise.unit === 'seconds' ? 'segundos' : 'repeticiones'}`}
+                        value={set.reps}
                         min={1}
                         max={300}
-                        step={1}
+                        integer
                         disabled={paused}
-                        value={set.reps || ''}
+                        emptyZero
                         placeholder="—"
-                        onChange={(event) =>
-                          changeSet(exerciseIndex, setIndex, {
-                            reps: numeric(event.target.value, 300, true),
-                          })
-                        }
+                        onValueChange={(reps) => changeSet(exerciseIndex, setIndex, { reps })}
                       />
                     </label>
                     <label className="field">
                       RIR
-                      <input
-                        aria-label={`${exercise.name}, serie ${setIndex + 1}, RIR`}
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        max={10}
-                        step={1}
-                        disabled={paused}
+                      <SetNumberInput
+                        label={`${exercise.name}, serie ${setIndex + 1}, RIR`}
                         value={set.rir}
-                        onChange={(event) =>
-                          changeSet(exerciseIndex, setIndex, {
-                            rir: numeric(event.target.value, 10, true),
-                          })
-                        }
+                        max={10}
+                        integer
+                        disabled={paused}
+                        onValueChange={(rir) => changeSet(exerciseIndex, setIndex, { rir })}
                       />
                     </label>
                     <button

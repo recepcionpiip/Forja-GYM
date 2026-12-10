@@ -4,6 +4,97 @@ import { protocolFixture } from '../src/test-fixtures/protocols';
 import type { AppData } from '../src/domain/types';
 const A = 'Press de pecho en máquina',
   B = 'Remo en máquina con apoyo';
+
+test('edición móvil: borrar cero, reemplazar al tocar, decimal y guardado offline', async ({
+  page,
+  context,
+}) => {
+  await start(page);
+  const exercise = card(page, A);
+  const weight = page.getByRole('spinbutton', { name: `${A}, serie 1, peso en kg`, exact: true });
+  const repetitions = page.getByRole('spinbutton', {
+    name: `${A}, serie 1, repeticiones`,
+    exact: true,
+  });
+  const rir = page.getByRole('spinbutton', { name: `${A}, serie 1, RIR`, exact: true });
+  await expect(weight).toHaveValue('');
+  await expect(weight).toHaveAttribute('placeholder', '0');
+  await expect(weight).toHaveAttribute('inputmode', 'decimal');
+  await weight.tap();
+  await weight.pressSequentially('12.5');
+  await expect(weight).toHaveValue('12.5');
+  await repetitions.tap();
+  await weight.tap();
+  await weight.press('Backspace');
+  await expect(weight).toHaveValue('');
+  // A session clock rerender and the persisted numeric echo must not reinsert 0.
+  await expect.poll(async () => (await state(page)).draft?.exercises[0].sets[0].weight).toBe(0);
+  await page.waitForTimeout(1100);
+  await expect(weight).toHaveValue('');
+  await weight.pressSequentially('22.75');
+  await repetitions.tap();
+  await repetitions.pressSequentially('10');
+  await rir.tap();
+  await rir.press('Backspace');
+  await expect(rir).toHaveValue('');
+  await rir.pressSequentially('3');
+  await rir.press('ArrowUp');
+  await expect(rir).toHaveValue('4');
+  await rir.press('ArrowDown');
+  await expect(rir).toHaveValue('3');
+  await weight.tap();
+  await weight.pressSequentially('17.5');
+  await expect(weight).toHaveValue('17.5');
+  await weight.pressSequentially('x');
+  await expect(weight).toHaveValue('17.5');
+  await complete(page, A);
+  await expect
+    .poll(async () => (await state(page)).draft?.exercises[0].sets[0])
+    .toMatchObject({ weight: 17.5, reps: 10, rir: 3, completed: true });
+  await page.getByRole('button', { name: 'Cerrar cronómetro de descanso', exact: true }).click();
+  // Editing a saved result invalidates its completion, including clearing the load.
+  await weight.tap();
+  await weight.press('Backspace');
+  await expect
+    .poll(async () => (await state(page)).draft?.exercises[0].sets[0].completed)
+    .toBe(false);
+  await repetitions.tap();
+  await repetitions.press('Backspace');
+  await complete(page, A);
+  await expect(page.getByRole('alert')).toContainText('Ingresá las repeticiones');
+  await repetitions.tap();
+  await repetitions.pressSequentially('8');
+  await weight.tap();
+  await weight.pressSequentially('0');
+  await rir.tap();
+  await expect(weight).toHaveValue('');
+  // External changes must replace the input text in all unfinished sets.
+  await exercise.getByRole('button', { name: 'Usar sugerencia', exact: true }).click();
+  await expect.poll(async () => Number(await weight.inputValue())).toBeGreaterThan(0);
+  await weight.tap();
+  await weight.pressSequentially('25,5');
+  await repetitions.tap();
+  await complete(page, A);
+  await expect
+    .poll(async () => (await state(page)).draft?.exercises[0].sets[0])
+    .toMatchObject({ weight: 25.5, reps: 8, rir: 3, completed: true });
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar entrenamiento', exact: true }).click();
+  await expect(weight).toHaveValue('25.5');
+  await expect(repetitions).toHaveValue('8');
+  await expect(rir).toHaveValue('3');
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Finalizar y guardar', exact: true }).click();
+  await expect
+    .poll(async () => (await state(page)).sessions.at(-1)?.exercises[0].sets[0])
+    .toMatchObject({ weight: 25.5, reps: 8, rir: 3, completed: true });
+  await context.setOffline(false);
+});
 async function nav(page: Page, name: string) {
   await page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
 }

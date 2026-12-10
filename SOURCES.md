@@ -191,3 +191,5 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 
 - Zhang et al. (2025), revisión sistemática/metaanálisis de superseries: https://doi.org/10.1007/s40279-025-02176-8. Menor duración y mayor esfuerzo percibido; adaptaciones crónicas similares en los estudios incluidos. No prueba superioridad universal. Parejas, transición 15 s y límites elegidos en FORJA son heurísticas de producto.
 - Schoenfeld, Ogborn y Krieger (2015), duración de repetición e hipertrofia: https://pubmed.ncbi.nlm.nih.gov/25601394/. No justifica afirmar que un tempo lento específico sea superior. Tempo 3–1–1–0 se incorpora como guía de control, no reproducción de un protocolo clínico.
+
+  0.5.1: corrección de interacción de campos numéricos; no incorpora nuevas reglas deportivas ni afirmaciones científicas.

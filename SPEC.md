@@ -1,6 +1,10 @@
 # FORJA GYM — especificación funcional
 
-Versión objetivo: 0.5.0, 2026-12-09. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
+## Corrección 0.5.1 — entrada numérica móvil
+
+Requisitos previos: INPUT-01 permite borrar por completo peso, repeticiones/segundos y RIR mientras se editan, sin reinsertar cero en cada pulsación. INPUT-02 selecciona el valor al recibir foco para reemplazarlo con un toque; conserva teclados decimal/numérico y etiquetas accesibles. INPUT-03 mantiene números en el modelo y el guardado inmediato existente; el texto intermedio sólo vive durante la edición y se normaliza al salir. Cero kg sigue significando sin carga externa; repeticiones vacías no permiten completar. Conserva límites existentes y cambios externos como Usar sugerencia. Aceptación: borrar/escribir por teclado móvil, carga decimal, reemplazar peso previo, cero explícito, RIR, recarga y finalización con valores reales; regresión móvil y offline.
+
+Versión objetivo: 0.5.1, 2026-12-09. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
 
 ## M1. Perfil y privacidad
 
