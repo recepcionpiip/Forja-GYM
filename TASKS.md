@@ -5,7 +5,8 @@
 UI-07 y UPDATE-01/03 definidos antes de implementar. Usuario eligió grafito neutro + azul. Superficies sin dominante verde, variables de paleta, iconos/tema coherentes y guías musculares conservadas. Perfil muestra versión y actualizador real con búsqueda, descarga completa, instalación explícita y retorno a Perfil. Rutinas distingue generación de programa de actualización del software.
 
 - 305 unitarias y los 57 recorridos funcionales completos aprobados. Nueva actualización entre dos compilaciones reales aprobada en WebKit/iPhone, Chromium/iPhone y Chromium/Android: versión vigente, descarga, bloqueo con sesión activa, activación explícita, peso y borrador pausado conservados, recarga offline, error HTTP y reintento.
-- Inicio, Rutinas y Perfil inspeccionados a ancho móvil. Contrastes medidos en tarjeta de actualización: texto 16,30:1, secundario 8,23:1 y botón 14,07:1. Revisión local completa; publicación en curso. Prueba en dispositivos físicos pendiente.
+- Inicio, Rutinas y Perfil inspeccionados a ancho móvil. Contrastes medidos en tarjeta de actualización: texto 16,30:1, secundario 8,23:1 y botón 14,07:1. Compilación y formato correctos. Prueba en dispositivos físicos pendiente.
+- **0.7.0 publicada y verificada en HTTPS**. Commit [`26ceecd`](https://github.com/recepcionpiip/Forja-GYM/commit/26ceecd895baae8e63644bee862ddf55cf3ed57b), [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48569807299) con 305 unitarias y 57 recorridos funcionales, y [Pages aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48570725450). `pnpm test:pwa` exigió versión pública 0.7.0 y verificó que Perfil confirma la versión vigente, manifest, iconos, scope, recarga offline, 61 ejercicios y las 60 imágenes sin red, sin errores JavaScript ni desbordamiento a 320 px. Los 148 archivos publicados coinciden con los locales. Sin migración de datos ni regeneración de rutinas.
 
 ## Ampliación 0.6.0 — 2026-12-10
 

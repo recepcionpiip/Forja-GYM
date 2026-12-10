@@ -2,7 +2,7 @@
 
 ## 0.7.0 — 2026-12-10
 
-Diseño grafito neutro y azul, con superficies, textos, iconos y navegación más limpios. Nuevo «Actualizar versión de la app» en Perfil: comprueba la publicación, descarga recursos, permite instalar y reiniciar explícitamente, conservando IndexedDB. Estados de versión vigente, offline, error y reintento; bloqueo con entrenamiento activo o guardado sin resolver. Rutinas renombra la generación de plan para evitar confundirla con una actualización del software. Pruebas nuevas con dos compilaciones reales. Publicación en curso.
+Diseño grafito neutro y azul, con superficies, textos, iconos y navegación más limpios. Nuevo «Actualizar versión de la app» en Perfil: comprueba la publicación, descarga recursos, permite instalar y reiniciar explícitamente, conservando IndexedDB. Estados de versión vigente, offline, error y reintento; bloqueo con entrenamiento activo o guardado sin resolver. Rutinas renombra la generación de plan para evitar confundirla con una actualización del software. Pruebas nuevas con dos compilaciones reales. 305 unitarias y 57 recorridos funcionales aprobados localmente y en CI. Publicada y verificada la versión 0.7.0 en HTTPS, incluida comprobación de versión desde Perfil, recarga y todas las imágenes offline. Prueba en iPhone físico pendiente.
 
 ## 0.6.0 — 2026-12-10
 
