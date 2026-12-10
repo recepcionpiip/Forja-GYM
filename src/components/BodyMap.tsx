@@ -38,9 +38,11 @@ const silhouette =
 export default function BodyMap({
   volume,
   compact = false,
+  highlight,
 }: {
   volume: Volume;
   compact?: boolean;
+  highlight?: { primary: Muscle[]; secondary: Muscle[] };
 }) {
   const max = Math.max(1, ...Object.values(volume));
   return (
@@ -48,7 +50,11 @@ export default function BodyMap({
       <svg
         viewBox="0 0 268 255"
         role="img"
-        aria-label="Mapa orientativo de estímulo muscular, vista anterior y posterior"
+        aria-label={
+          highlight
+            ? 'Músculos principales y secundarios, vista anterior y posterior'
+            : 'Mapa orientativo de estímulo muscular, vista anterior y posterior'
+        }
       >
         <path d={silhouette} fill="#242d26" stroke="#3e4c40" />
         <path d={silhouette} transform="translate(144 0)" fill="#242d26" stroke="#3e4c40" />
@@ -56,11 +62,30 @@ export default function BodyMap({
           <path
             key={i}
             d={r.d}
-            fill={volume[r.muscle] > 0 ? '#c6f65b' : '#354037'}
-            fillOpacity={volume[r.muscle] > 0 ? 0.25 + (0.75 * volume[r.muscle]) / max : 1}
+            fill={
+              highlight
+                ? highlight.primary.includes(r.muscle)
+                  ? '#c6f65b'
+                  : highlight.secondary.includes(r.muscle)
+                    ? '#75b7e8'
+                    : '#354037'
+                : volume[r.muscle] > 0
+                  ? '#c6f65b'
+                  : '#354037'
+            }
+            fillOpacity={
+              highlight ? 1 : volume[r.muscle] > 0 ? 0.25 + (0.75 * volume[r.muscle]) / max : 1
+            }
           >
             <title>
-              {MUSCLE_LABELS[r.muscle]}: {volume[r.muscle]} series estimadas
+              {MUSCLE_LABELS[r.muscle]}:{' '}
+              {highlight
+                ? highlight.primary.includes(r.muscle)
+                  ? 'principal'
+                  : highlight.secondary.includes(r.muscle)
+                    ? 'secundario'
+                    : 'sin contribución asignada'
+                : `${volume[r.muscle]} series estimadas`}
             </title>
           </path>
         ))}

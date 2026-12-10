@@ -1,0 +1,315 @@
+{
+  "tool": "imagegen integrada",
+  "date": "2026-12-10",
+  "reference": "dumbbell-curl",
+  "commonPrompt": "Create ONE original professional fitness instruction illustration for FORJA GYM. The attached approved biceps-curl artwork is a STYLE and SAME-CHARACTER reference only. Match its high-quality realistic human proportions, crisp navy editorial contours, pale off-white skin, restrained cool-gray cel shading, navy shorts and shoes. Use the SAME human character and illustration finish, NOT robotic geometry. Replace the exercise and equipment completely as described below. Landscape canvas with two equal side-by-side full-body positions, identical camera, stance and equipment in both panels, no cropping, generous margins. LEFT shows the setup/lengthened phase, RIGHT shows the effort/shortened phase. No text, numbers, logos, arrows or panel borders. Charcoal black background with very subtle soft illumination, no dramatic glow. Clearly understandable equipment and proper grips. Highlight ONLY the listed primary muscles in lime #c6f65b with anatomically plausible boundaries; keep all other muscles off-white. When the primary muscles are on the back, use rear three-quarter view so they can be seen. Images are simplified exercise education, not certified medical diagrams. Show a natural controlled movement, no exaggerated or painful joint positions. Keep the exact machine shape, lever pivot and seat consistent between poses; weights and cable paths must be physically connected.",
+  "entries": [
+    {
+      "id": "dumbbell-curl",
+      "file": "public/exercise-art/dumbbell-curl.webp",
+      "prompt": "Use case: scientific-educational. Create an ORIGINAL professional exercise instruction illustration for the mobile fitness app FORJA GYM. The supplied image is a STYLE AND QUALITY REFERENCE ONLY: clean human athletic anatomy, confident navy contours, off-white body, clear isolated equipment and two distinct movement positions. Do not recreate its person, rowing exercise, composition details, or machine. Draw a new human subject and a different exercise.\nExercise: standing dumbbell biceps curl. Landscape composition with two equally sized full-body illustrations of the SAME realistically proportioned adult athlete, three-quarter front view, facing slightly right, feet hip-width, knees soft, upright neutral torso. LEFT: starting position, upper arms hanging beside ribcage, elbows nearly extended, one dumbbell in each hand by the outer thighs, palms forward. RIGHT: end position of simultaneous curl, both elbows flexed about 110 degrees, dumbbells in front of shoulders, upper arms still beside ribcage and elbows fixed, shoulders down, straight wrists. Two arms and two legs per figure, believable hands wrapping grips, identical dumbbells in both poses. Body position, stance and camera unchanged between poses.\nStyle: polished bespoke fitness-anatomy editorial illustration, crisp ink-like dark navy contour, realistic limb volumes and natural joints, precise subtle anatomical lines, restrained cel shading in cool gray. Human figure, NOT stick figure, NOT mechanical mannequin, NO circular joint markers, NO geometric capsule limbs. Moderately athletic adult, natural seven-and-a-half head proportions, simple short dark hair, navy shorts to mid thigh and neutral trainers. White/very pale cool body; highlight ONLY anterior biceps muscle bellies in vivid lime green #c6f65b with natural anatomical boundaries. Remaining body off-white with navy contours, no green shoulders, no green chest, no green forearms. Dumbbells graphite gray with realistic ends and handles, no weight numbers. Clear visual hierarchy and silhouette readable as a small thumbnail but professionally detailed when enlarged. Adequate margin around both full bodies, equal scale, no clipping.\nOutput: true transparent background, no floor, no setting, no text, no labels, no logos, no watermark, no panels, no title, no arrows. This is an original visual style proposal, not a certified anatomy diagram."
+    },
+    {
+      "id": "chest-press",
+      "file": "public/exercise-art/chest-press.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Machine chest press / Press de pecho en máquina.\nPRIMARY MUSCLES: pecho.\nEquipment: machine.\nExecution to illustrate: Ajustá el asiento para que las empuñaduras queden cerca del pecho. Empujá manteniendo espalda apoyada y muñecas alineadas. Volvé lentamente sin forzar los hombros hacia atrás.\nAvoid: Elevar los hombros hacia las orejas.. Safety: Probá el ajuste con una carga liviana antes de la primera serie.."
+    },
+    {
+      "id": "machine-row",
+      "file": "public/exercise-art/machine-row.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Chest-supported machine row / Remo en máquina con apoyo.\nPRIMARY MUSCLES: espalda-alta, dorsales.\nEquipment: machine.\nExecution to illustrate: Ajustá el apoyo para que el pecho quede estable. Tirá de las empuñaduras llevando los codos atrás sin levantar el pecho. Regresá sin perder el contacto con el apoyo.\nAvoid: Empujar con las piernas para mover el peso.. Safety: No comprimas el pecho de forma incómoda contra la almohadilla.."
+    },
+    {
+      "id": "lat-pulldown",
+      "file": "public/exercise-art/lat-pulldown.webp",
+      "prompt": "Prompt exacto de esta variante no conservado. Generada inicialmente para jalón en máquina y reasignada a jalón en polea tras revisión del equipo representado."
+    },
+    {
+      "id": "leg-press",
+      "file": "public/exercise-art/leg-press.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Leg press / Prensa de piernas.\nPRIMARY MUSCLES: cuadriceps, gluteos.\nEquipment: machine.\nExecution to illustrate: Ajustá asiento y topes con ayuda si no conocés la máquina. Apoyá pies y espalda; bajá la plataforma sin despegar la pelvis. Empujá sin bloquear bruscamente las rodillas.\nAvoid: Bajar tanto que la zona lumbar se redondee.. Safety: Verificá los seguros y evitá un rango que genere dolor.."
+    },
+    {
+      "id": "hammer-curl",
+      "file": "public/exercise-art/hammer-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Hammer curl / Curl martillo.\nPRIMARY MUSCLES: biceps, antebrazos.\nEquipment: dumbbells.\nExecution: Sostené las mancuernas con palmas enfrentadas. Flexioná los codos sin adelantar los hombros. Bajá despacio conservando el mismo agarre.\nAvoid: Flexionar las muñecas para acercar más la carga.. Both hands stay in a neutral hammer grip with palms facing each other, dumbbell handles vertical in side view; never supinate."
+    },
+    {
+      "id": "cable-curl",
+      "file": "public/exercise-art/cable-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Cable biceps curl / Curl de bíceps en polea.\nPRIMARY MUSCLES: biceps.\nEquipment: cable.\nExecution: Ajustá una polea baja y tomá un agarre cómodo. Flexioná codos sin inclinarte atrás. Extendé brazos lentamente hasta tu rango cómodo.\nAvoid: Dar un tirón con la cadera.. "
+    },
+    {
+      "id": "machine-preacher-curl",
+      "file": "public/exercise-art/machine-preacher-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Machine preacher curl / Curl predicador en máquina.\nPRIMARY MUSCLES: biceps.\nEquipment: machine.\nExecution: Ajustá el asiento para apoyar la parte posterior de los brazos sobre la almohadilla sin elevar los hombros. Flexioná los codos acercando el agarre mientras mantenés los brazos apoyados y las muñecas alineadas. Bajá lentamente sin soltar la carga ni forzar el codo al final de la extensión.\nAvoid: Despegar los brazos del apoyo o dejar caer el peso al extender el codo.. ",
+      "correction": "Correct machine mechanics in BOTH panels without changing character/style or exercise: machine's lever ROTATION PIVOT must be fixed at the athlete ELBOW axis beside lower edge of preacher pad, identical height/location in both panels. One rigid lever extends from this fixed pivot to curl handle; only lever rotates. Left handle near lap, right near shoulders. Same fixed frame, seat, pad and pivot between panels. Upper arms stay supported on same pad. Current art has a floating pivot that changes height; replace faulty lever/frame with simple mechanically plausible design. Biceps lime, rest offwhite."
+    },
+    {
+      "id": "cable-triceps",
+      "file": "public/exercise-art/cable-triceps.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Triceps pushdown / Extensión de tríceps en polea.\nPRIMARY MUSCLES: triceps.\nEquipment: cable.\nExecution: Ubicate frente a una polea alta y apoyá codos cerca del torso. Extendé codos llevando el agarre hacia abajo. Volvé sin separar mucho los codos del cuerpo.\nAvoid: Usar el peso del tronco para empujar el agarre.. "
+    },
+    {
+      "id": "lateral-raise",
+      "file": "public/exercise-art/lateral-raise.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell lateral raise / Elevación lateral con mancuernas.\nPRIMARY MUSCLES: hombros.\nEquipment: dumbbells.\nExecution: Sostené mancuernas a los costados con codos levemente flexionados. Elevá los brazos hacia los lados hasta una altura cómoda. Bajá lentamente sin impulso del tronco.\nAvoid: Encoger los hombros o balancear las cargas.. "
+    },
+    {
+      "id": "reverse-fly",
+      "file": "public/exercise-art/reverse-fly.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Reverse pec deck / Apertura inversa en máquina.\nPRIMARY MUSCLES: hombros, espalda-alta.\nEquipment: machine.\nExecution: Ajustá el asiento y apoyá el pecho en el respaldo. Abrí los brazos hacia los lados sin forzar los codos atrás. Regresá de forma controlada.\nAvoid: Arquear la espalda para completar la apertura.. Rear three-quarter view of athlete sitting FACING the chest pad of a reverse pec-deck. Start hands forward at shoulder height, end spread arms outward horizontally with slightly bent elbows. Both hands always grasp the same moving handles."
+    },
+    {
+      "id": "goblet-squat",
+      "file": "public/exercise-art/goblet-squat.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Goblet squat. PRIMARY MUSCLES: cuadriceps, gluteos.\nSostené una mancuerna junto al pecho y separá los pies a un ancho cómodo. Flexioná rodillas y caderas manteniendo todo el pie apoyado. Subí empujando el suelo y conservando el tronco estable.\nSpecific requirements: One dumbbell held vertically by its upper end with both hands at the chest throughout. Feet grounded and knees tracking toes. Left upright, right controlled squat around parallel."
+    },
+    {
+      "id": "body-squat",
+      "file": "public/exercise-art/body-squat.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Bodyweight squat. PRIMARY MUSCLES: cuadriceps, gluteos.\nApoyá ambos pies de forma estable. Llevá caderas atrás y abajo mientras las rodillas siguen la dirección de los pies. Volvé a estar de pie sin impulso.\nSpecific requirements: NO weights and NO equipment. Hands held comfortably forward. Left upright, right controlled bodyweight squat."
+    },
+    {
+      "id": "barbell-squat",
+      "file": "public/exercise-art/barbell-squat.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Barbell squat. PRIMARY MUSCLES: cuadriceps, gluteos.\nColocá la barra sobre la parte alta de la espalda dentro de un rack con seguros. Tomá aire y descendé con pie completo apoyado y torso estable. Subí manteniendo el recorrido de la barra sobre la base de apoyo.\nSpecific requirements: Barbell across muscular upper back, never on neck. Draw a clearly visible squat rack and safety bars just below squat depth. Same bar plates both panels. Left upright, right controlled squat; heels stay down."
+    },
+    {
+      "id": "split-squat",
+      "file": "public/exercise-art/split-squat.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Split squat. PRIMARY MUSCLES: cuadriceps, gluteos.\nColocá un pie delante del otro con separación lateral. Bajá la rodilla posterior verticalmente dentro de un rango cómodo. Subí con control y completá ambos lados.\nSpecific requirements: Bodyweight only, NO dumbbells, NO elevated rear foot, no bench. Stationary staggered stance with both feet on floor. Left near-upright, right lower rear knee toward floor while front knee bends; both feet remain fixed."
+    },
+    {
+      "id": "dumbbell-rdl",
+      "file": "public/exercise-art/dumbbell-rdl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell Romanian deadlift. PRIMARY MUSCLES: femorales, gluteos.\nSostené las mancuernas junto a los muslos con rodillas ligeramente flexionadas. Llevá la cadera atrás y deslizá las cargas cerca de las piernas. Volvé extendiendo la cadera sin arquear la espalda al final.\nSpecific requirements: SIDE THREE-QUARTER view. Two dumbbells close to thighs. LEFT upright, RIGHT hinge hip backward with softly bent knees, neutral long spine, weights close to shins just below knees. Not a deep squat, do not reach the floor. Lime hamstrings and subtle glute overlay on shorts."
+    },
+    {
+      "id": "barbell-rdl",
+      "file": "public/exercise-art/barbell-rdl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Barbell Romanian deadlift. PRIMARY MUSCLES: femorales, gluteos.\nSostené la barra frente a los muslos con agarre firme. Desplazá la cadera hacia atrás manteniendo la barra cerca del cuerpo. Extendé la cadera para volver sin tirones.\nSpecific requirements: SIDE THREE-QUARTER view. One barbell in front of thighs with overhand grip. LEFT upright, RIGHT hip hinge back with soft knees, flat neutral back, bar near shins below knees. Not a squat, not a floor deadlift. Same plates. Lime hamstrings and subtle glute overlay on shorts."
+    },
+    {
+      "id": "dumbbell-bench",
+      "file": "public/exercise-art/dumbbell-bench.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell bench press. PRIMARY: pecho. Acostate en un banco estable y apoyá los pies. Bajá las mancuernas a los lados del pecho con antebrazos aproximadamente verticales. Empujá manteniendo el control de cada lado.\nAthlete lying supine on a FLAT horizontal bench, feet planted on floor, head and butt on bench. LEFT dumbbells beside chest, elbows about 45 degrees from torso. RIGHT press both dumbbells vertically above chest, wrists above elbows. Same flat bench and body posture both views."
+    },
+    {
+      "id": "barbell-bench",
+      "file": "public/exercise-art/barbell-bench.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Barbell bench press. PRIMARY: pecho. Usá banco con soportes y seguros o asistencia. Bajá la barra hacia el pecho con muñecas alineadas y pies firmes. Empujá sin rebotar la barra contra el torso.\nAthlete lying on a FLAT bench inside a rack with safety bars below chest level, feet planted. LEFT bar near chest with forearms vertical. RIGHT arms extended above chest. Same barbell, plates and stable rack in both panels. Do not angle the bench."
+    },
+    {
+      "id": "floor-press",
+      "file": "public/exercise-art/floor-press.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell floor press. PRIMARY: pecho. Acostate con rodillas flexionadas y mancuernas sobre el pecho. Bajá hasta apoyar suavemente los brazos en el piso. Empujá sin despegar el tronco.\nNO bench. Athlete supine directly on exercise mat, bent knees and feet on floor. LEFT upper arms gently contact floor at sides and forearms vertical, dumbbells above elbows. RIGHT dumbbells pressed vertically above chest. Head and butt remain supported."
+    },
+    {
+      "id": "wall-pushup",
+      "file": "public/exercise-art/wall-pushup.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Wall push-up. PRIMARY: pecho. Apoyá las manos en una pared firme a la altura del pecho. Alejá los pies y flexioná codos acercando el pecho con el cuerpo alineado. Empujá para volver sin doblar la cintura.\nBODYWEIGHT ONLY. Standing inclined toward a flat VERTICAL wall, both palms against wall at chest height, feet fixed on floor. LEFT arms extended leaning forward slightly; RIGHT elbows bend and chest approaches wall with whole body straight. NO floor push-up and NO dumbbells."
+    },
+    {
+      "id": "pushup",
+      "file": "public/exercise-art/pushup.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Push-up. PRIMARY: pecho. Apoyá manos y puntas de los pies formando una línea con el cuerpo. Flexioná codos y acercá el pecho al suelo sin hundir la cintura. Empujá manteniendo abdomen activo.\nBODYWEIGHT ONLY. TWO full-body floor push-up positions from a three-quarter side angle. LEFT high plank on palms under shoulders and toes, head-spine-hips-heels aligned; RIGHT elbows bend about45 degrees from torso, lower chest close to floor while body stays in one line. No kneeling, no weights."
+    },
+    {
+      "id": "pec-deck",
+      "file": "public/exercise-art/pec-deck.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Pec deck chest fly. PRIMARY: pecho. Ajustá asiento y posición inicial para que los apoyos queden a una altura cómoda del pecho. Acercá los brazos delante del torso manteniendo espalda apoyada y codos suavemente flexionados. Abrí lentamente hasta el recorrido que puedas controlar sin llevar los hombros hacia atrás de forma forzada.\nSeated FACING AWAY from backrest on pec deck chest fly machine, front three-quarter view. LEFT arms open at shoulder height with soft elbows, RIGHT bring handles together IN FRONT OF CHEST, maintaining elbow bend. Back and hips supported. Highlight pectorals only. Consistent machine fixed overhead pivots and handles."
+    },
+    {
+      "id": "plank",
+      "file": "public/exercise-art/plank.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Forearm plank. PRIMARY: abdominales. Apoyá antebrazos y puntas de los pies en una superficie firme. Formá una línea con el cuerpo manteniendo respiración continua. Terminá la serie antes de hundir la pelvis.\nOVERRIDE TWO-PANEL DEFAULT: draw exactly ONE full-body forearm plank, side three-quarter view, elbows directly under shoulders, forearms on mat, toes supported, straight head-shoulder-hip-heel line, neutral neck looking down. This is a static hold, do NOT invent a second moving pose. Highlight rectus abdominis and obliques only."
+    },
+    {
+      "id": "dead-bug",
+      "file": "public/exercise-art/dead-bug.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dead bug. PRIMARY: abdominales. Acostate con brazos arriba y rodillas flexionadas sobre la cadera. Extendé lentamente un brazo y la pierna contraria sin arquear la espalda. Volvé y alterná; contá cada lado como una repetición.\nSupine dead bug on mat, two positions. LEFT hips and knees bent90 degrees, thighs vertical, shins horizontal; arms reach straight up toward ceiling. RIGHT extend ONE arm overhead near floor and OPPOSITE leg forward almost straight near floor. Other arm remains vertical and other leg remains tabletop. Lower back stays comfortably stable, not arched. Exactly2arms2legs, no extra limbs. Highlight abdomen.",
+      "correction": "Correct ONLY the RIGHT panel so the movement is CONTRALATERAL, currently the near arm and near leg are both extended which is wrong for this guide. Keep the near arm extended overhead, but change the NEAR leg to hip and knee flexed 90 degrees, with thigh clearly in the foreground. Extend the FAR leg toward the right close to mat. Far arm stays vertical. Make limb overlaps unambiguous, near bent thigh overlays far straight leg at hip. Preserve left panel, style, colors, character and composition."
+    },
+    {
+      "id": "bird-dog",
+      "file": "public/exercise-art/bird-dog.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Bird dog. PRIMARY: lumbar, abdominales. Apoyá manos bajo hombros y rodillas bajo caderas. Extendé un brazo y la pierna contraria sin girar la pelvis. Regresá y alterná lados; contá cada lado como una repetición.\nQuadruped bird-dog on mat. LEFT hands under shoulders, knees under hips, neutral straight spine and head looking down. RIGHT extend ONE arm forward horizontally and OPPOSITE leg straight backward at hip height, remaining palm and knee supported. Back stays horizontal, no high kick. Camera elevated three-quarter side to distinguish opposite limbs. Highlight lower spinal erectors, abdomen only if listed primary.",
+      "correction": "Correct ONLY the RIGHT panel for CONTRALATERAL bird dog. Keep the NEAR hand planted on mat beneath shoulder. Keep the FAR arm reaching forward. Change legs: the NEAR leg must extend straight backward at hip height, visibly emerging from NEAR hip in foreground. The FAR knee must support body on mat beneath far hip and be partly occluded by torso. Currently the near knee and near hand are both supports, incorrect for this guide. Make near straight thigh clearly continuous from near buttock. Preserve left panel, neutral spine, style, colors and composition."
+    },
+    {
+      "id": "glute-bridge",
+      "file": "public/exercise-art/glute-bridge.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Glute bridge. PRIMARY: gluteos. Acostate boca arriba con rodillas flexionadas y pies apoyados. Elevá la pelvis apretando glúteos sin arquear la espalda. Bajá de forma controlada.\nSupine bodyweight glute bridge, no equipment except floor mat. LEFT knees bent, feet flat hip-width, arms rest along floor, hips resting on mat. RIGHT lift hips until shoulder-hip-knee line is straight; upper back/head/feet stay on mat, no arching lower back. Highlight glute region with subtle lime overlay on navy shorts."
+    },
+    {
+      "id": "dumbbell-bridge",
+      "file": "public/exercise-art/dumbbell-bridge.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell glute bridge. PRIMARY: gluteos. Acostate con pies firmes y protegé la pelvis bajo una mancuerna. Sostené la carga y elevá cadera hasta alinear torso y muslos. Descendé sin soltar la carga.\nSupine floor glute bridge with exactly ONE dumbbell resting securely on padded hip crease and held by BOTH hands. LEFT hips low, RIGHT hips rise to straight shoulder-hip-knee line. Head and upper back remain on mat, feet fixed. No bench. Same dumbbell lies over pelvis throughout, never abdomen. Glute overlay lime."
+    },
+    {
+      "id": "hip-thrust",
+      "file": "public/exercise-art/hip-thrust.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Barbell hip thrust. PRIMARY: gluteos. Apoyá la parte alta de la espalda en un banco inmóvil y protegé la pelvis. Elevá la cadera manteniendo la barbilla levemente recogida. Bajá sin hiperextender el tronco.\nBarbell hip thrust with upper back resting on firmly anchored flat bench, both feet flat on floor. LEFT hips lowered with knees bent. RIGHT hips rise so shoulders-hips-knees line is near horizontal, knees roughly90degrees, chin slightly tucked. SAME barbell with thick pad rests across hip crease in both positions, hands stabilize it. Neck never supports load. Highlight glutes through tasteful overlay on shorts."
+    },
+    {
+      "id": "dumbbell-overhead",
+      "file": "public/exercise-art/dumbbell-overhead.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell overhead press. PRIMARY: hombros. Sostené mancuernas a la altura de los hombros y afirmá el abdomen. Empujá hacia arriba dentro de un recorrido cómodo. Bajá sin arquear la espalda.\nStanding dumbbell overhead press, feet fixed hip-width, spine neutral, no lumbar arch. LEFT dumbbells beside shoulders, elbows bent under wrists. RIGHT both hands press overhead with arms near ears. Same neutral torso both poses. Highlight deltoids only."
+    },
+    {
+      "id": "machine-overhead",
+      "file": "public/exercise-art/machine-overhead.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Machine shoulder press. PRIMARY: hombros. Ajustá el asiento para iniciar con empuñaduras cerca de los hombros. Empujá con espalda apoyada y muñecas neutras. Bajá hasta un punto controlable sin forzar el hombro.\nSeated shoulder press machine, back and hips supported. Two rigid lever handles pivot from fixed points behind seat. LEFT handles beside shoulders, RIGHT overhead. Keep same machine frame and pivot locations. NOT a Smith barbell machine."
+    },
+    {
+      "id": "machine-pulldown",
+      "file": "public/exercise-art/machine-pulldown.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Machine lat pulldown. PRIMARY: dorsales. Ajustá asiento y apoyos y alcanzá las empuñaduras sin saltar. Bajá los codos hacia los costados del cuerpo. Regresá lentamente hasta un rango cómodo.\nLever plate-loaded lat pulldown machine, NOT a cable lat pulldown: two separate overhead lever arms with individual handgrips connected to fixed upper pivots, weight plates on lever arms, thigh support pad. NO long bar attachment and NO cable. Rear three-quarter view. LEFT arms overhead, RIGHT pull separate grips toward shoulder/upper chest level with elbows down. Highlight lats."
+    },
+    {
+      "id": "cable-row",
+      "file": "public/exercise-art/cable-row.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Seated cable row. PRIMARY: espalda-alta, dorsales. Sentate con pies firmes y pecho erguido. Llevá el agarre hacia el abdomen sin balancear el tronco. Extendé los brazos de forma controlada.\nSeated low pulley row on horizontal bench with feet firmly on angled footplates, knees soft. Neutral torso stable, shoulders not swinging. Double D handle attached by one cable to LOW pulley directly ahead. LEFT arms reach forward, RIGHT handle pulls to abdomen with elbows back. Rear three-quarter view exposes back. SAME cable and bench both frames."
+    },
+    {
+      "id": "dumbbell-row",
+      "file": "public/exercise-art/dumbbell-row.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Supported dumbbell row. PRIMARY: dorsales, espalda-alta. Apoyá una mano y una rodilla en un banco estable. Llevá la mancuerna hacia la cadera sin rotar el torso. Bajá con control y repetí del otro lado.\nONE-ARM supported dumbbell row: near hand holds ONE dumbbell; far palm and far knee rest on flat bench, near foot planted on floor. Back nearly horizontal, neutral head looking down. LEFT working arm hangs vertically, RIGHT elbow travels up/back near torso and dumbbell reaches side of hip. Supporting hand/knee never move. No other weights. Rear three-quarter side view."
+    },
+    {
+      "id": "pullup",
+      "file": "public/exercise-art/pullup.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Pull-up. PRIMARY: dorsales. Tomá una barra fija verificada y colocá los hombros en posición controlada. Subí llevando los codos hacia el torso sin balancearte. Descendé lentamente dentro de tu rango cómodo.\nStrict bodyweight pull-up at sturdy fixed overhead horizontal bar. Rear three-quarter view. LEFT hanging with arms extended and feet off floor; RIGHT body rises until chin clears bar IN FRONT of bar, elbows down. Torso stable, legs quiet and slightly bent, no kipping. Exactly same bar position and same hand locations across frames. Highlight lats."
+    },
+    {
+      "id": "leg-extension",
+      "file": "public/exercise-art/leg-extension.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Machine leg extension. PRIMARY: cuadriceps. Alineá la rodilla con el eje de la máquina y ubicá el rodillo sobre la parte baja de la pierna, por encima del tobillo. Extendé las rodillas de forma controlada manteniendo caderas y espalda apoyadas. Volvé lentamente al inicio sin dejar caer la carga ni despegarte del asiento.\nSeated leg extension machine, back against backrest, thigh rests on seat, machine pivot aligned with knee. SAME fixed pivot stays exactly at knee in both frames. Roller rests against FRONT of lower shin just above ankles. LEFT knees bent90 degrees feet below knees; RIGHT straighten knees to nearly horizontal shins. Upper thighs and body do not move. Highlight quadriceps."
+    },
+    {
+      "id": "seated-leg-curl",
+      "file": "public/exercise-art/seated-leg-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Seated leg curl. PRIMARY: femorales. Sentate con la espalda apoyada, alineá las rodillas con el eje y ajustá la sujeción de los muslos. Llevá los talones hacia abajo y atrás flexionando las rodillas sin levantar la pelvis. Regresá despacio hasta un punto controlable, conservando los muslos bajo el apoyo.\nSeated hamstring curl machine, back supported, padded restraint across TOP of thighs, working roller BEHIND lower calves just above heels. SAME knee-level pivot both panels. LEFT legs nearly straight forward, RIGHT flex knees bringing heels DOWN and UNDER seat; hips remain seated. Side three-quarter view; highlight BACK of thighs, not front quadriceps. No lying prone position.",
+      "correction": "Correct only the ANKLE ROLLER contact and lever: seated hamstring curl, lower roller must contact the BACK/UNDERSIDE of lower legs just ABOVE HEELS, never the FRONT of shins. LEFT extended legs must rest ON TOP of roller with roller visibly underneath Achilles; RIGHT curled legs must push back/down against roller placed BEHIND lower calves. Upper thigh restraint remains on top of thighs. Fixed lever pivot aligned with knees in both poses, same machine. Preserve person/style/background/muscle colors."
+    },
+    {
+      "id": "lying-leg-curl",
+      "file": "public/exercise-art/lying-leg-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Lying leg curl. PRIMARY: femorales. Acostate boca abajo sobre la máquina y alineá las rodillas con su eje; ajustá el rodillo por encima de los talones. Flexioná las rodillas acercando los talones al cuerpo sin levantar la pelvis ni arquear la espalda. Extendé las rodillas lentamente hasta volver al inicio, manteniendo el apoyo del torso.\nProne lying hamstring curl on padded horizontal bench. Chest and hips stay supported, knees just beyond bench edge. Working roller BEHIND ankles/lower calves. LEFT legs nearly straight and horizontal, RIGHT flex knees bringing heels UP toward buttocks, thighs and hips stay still. SAME fixed pivot near knees. Highlight posterior thighs only; no green quadriceps."
+    },
+    {
+      "id": "standing-calf",
+      "file": "public/exercise-art/standing-calf.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Standing calf raise. PRIMARY: gemelos. De pie, apoyá una mano en una pared para equilibrarte. Elevá los talones sin inclinar el cuerpo. Bajá despacio hasta apoyar toda la planta.\nBodyweight standing bilateral calf raise on FLAT ground, one hand lightly resting on sturdy support for balance. LEFT heels on ground, RIGHT lift both HEELS while balls of feet and toes stay in contact with SAME floor, legs straight but not locked. Rear three-quarter view shows lime calves. No dumbbells, no platform or machine. Avoid floating feet."
+    },
+    {
+      "id": "dumbbell-calf",
+      "file": "public/exercise-art/dumbbell-calf.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell calf raise. PRIMARY: gemelos. Sostené una mancuerna a un lado y usá la otra mano como apoyo. Subí ambos talones con rodillas suaves. Bajá con una pausa breve al apoyar.\nStanding calf raise on flat ground with ONE dumbbell hanging from near hand and opposite hand lightly touching fixed support for balance. Rear three-quarter view. LEFT heels down, RIGHT heels raised but balls of feet and toes remain grounded. Knees and torso steady, SAME dumbbell always at side. Highlight calves only."
+    },
+    {
+      "id": "machine-calf",
+      "file": "public/exercise-art/machine-calf.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Machine calf raise. PRIMARY: gemelos. Ajustá los apoyos de la máquina sin comprimir articulaciones. Elevá los talones de manera controlada. Descendé dentro de un rango cómodo.\nSTANDING calf raise machine with shoulder pads on upper shoulders and balls of feet on fixed small platform; hands hold frame handles. LEFT heels lowered to comfortable level, RIGHT heels raised, toes and forefeet stay on platform. Knees almost straight throughout, no squatting. Same machine and shoulder padding. Rear three-quarter view of calves."
+    },
+    {
+      "id": "band-hinge",
+      "file": "public/exercise-art/band-hinge.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band good morning. PRIMARY: femorales, gluteos. Pisá la banda y sostené sus extremos a la altura de los hombros, sin pasarla por el cuello. Con rodillas suaves, llevá la cadera atrás manteniendo la espalda estable. Regresá de pie venciendo la tensión de la banda.\nResistance band under both feet with ends held at shoulders by hands; NO band around neck. Left hip hinge, neutral spine and soft knees; right standing tall. Rear three-quarter view. Highlight hamstrings and glutes."
+    },
+    {
+      "id": "body-hinge",
+      "file": "public/exercise-art/body-hinge.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Bodyweight hip hinge. PRIMARY: femorales, gluteos. Apoyá las manos sobre la cadera y flexioná levemente las rodillas. Empujá la cadera hacia atrás manteniendo el torso largo. Volvé a la posición inicial sin extender de más la zona lumbar.\nBodyweight hip hinge with hands resting across chest, no equipment. Left hips pushed back and torso inclined with neutral spine, right tall stance. Rear three-quarter. Do not turn into a squat."
+    },
+    {
+      "id": "band-chest-press",
+      "file": "public/exercise-art/band-chest-press.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band chest press. PRIMARY: pecho. Pasá una banda amplia alrededor de la espalda, por debajo de los hombros. Sostené ambos extremos junto al pecho. Extendé los brazos hacia delante y regresá lentamente.\nStanding chest press using a resistance band wrapped around the upper back BELOW shoulders and held in both hands, not attached to a wall. Left elbows bent, right hands pushed forwards chest height. Front three-quarter view, pecs highlighted."
+    },
+    {
+      "id": "band-overhead",
+      "file": "public/exercise-art/band-overhead.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band overhead press. PRIMARY: hombros. Pisá la banda con ambos pies y llevá extremos a los hombros. Extendé los brazos sobre la cabeza con abdomen estable. Bajá lentamente hasta la posición inicial.\nStanding overhead press with resistance band secured under both feet, ends held at shoulders on left then overhead on right. Band goes outside arms, never around neck. Highlight deltoids."
+    },
+    {
+      "id": "band-row",
+      "file": "public/exercise-art/band-row.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Seated band row. PRIMARY: espalda-alta, dorsales. Sentate con piernas cómodamente extendidas y pasá una banda larga alrededor de los pies calzados. Llevá los extremos hacia el torso sin inclinarte atrás. Extendé los brazos manteniendo tensión suave.\nSeated on floor with knees slightly bent, resistance band safely looped around soles of shoes, hands holding ends. Left arms extended, right elbows pulled back alongside torso. Upright torso no rounding; rear side view highlights back. No machine."
+    },
+    {
+      "id": "heel-walkout",
+      "file": "public/exercise-art/heel-walkout.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Hamstring walkout. PRIMARY: femorales. Acostate boca arriba y elevá la cadera en un puente corto. Alejá los talones en pasos pequeños sin hundir la pelvis. Acercá los talones para completar una repetición.\nSupine hamstring heel walkout. Both panels shoulders and head supported by mat, arms resting down. LEFT bridge with knees bent and heels near hips. RIGHT heels walked farther away, knees partly extended, hips still held lifted with torso/thighs aligned. Heels contact mat, toes up. Hamstrings highlighted; no weights."
+    },
+    {
+      "id": "cable-core",
+      "file": "public/exercise-art/cable-core.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Cable Pallof press. PRIMARY: abdominales. Ubicate de costado a una polea a la altura del pecho. Sostené el agarre con ambas manos y extendé brazos sin girar. Volvé al pecho y repetí ambos lados.\nStanding Pallof press, one cable tower to athlete's SIDE at chest height. LEFT hands clasp one handle against sternum, RIGHT arms extend directly FORWARD from chest, cable still pulls sideways. Torso and pelvis stay facing forward, no rotation. Abdominals highlighted, front three-quarter view."
+    },
+    {
+      "id": "band-curl",
+      "file": "public/exercise-art/band-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band biceps curl. PRIMARY: biceps. Pisá el centro de la banda y tomá sus extremos. Flexioná codos junto al torso manteniendo muñecas alineadas. Bajá sin perder el control de la tensión.\nStanding biceps curl, band under feet, ends gripped palms forward. LEFT arms down, RIGHT elbows bent hands near shoulders, upper arms fixed next to ribs. Band dark gray, biceps lime."
+    },
+    {
+      "id": "dumbbell-triceps",
+      "file": "public/exercise-art/dumbbell-triceps.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Lying dumbbell triceps extension ON THE FLOOR. NOT standing overhead extension. Both panels show the person LYING SUPINE on a dark exercise mat, head and back resting on floor, knees bent and feet flat. One separate dumbbell in each hand, palms facing each other in NEUTRAL grip, upper arms fixed nearly vertical above shoulders.\nLEFT: elbows bent around 90 degrees with dumbbells positioned beside the temples, OUTSIDE the head, never over face. RIGHT: elbows extended lifting both dumbbells vertically above shoulders, upper arms still fixed.\nSide three-quarter slightly elevated view shows full lying body, mat and both hands distinctly. Triceps on back of upper arms highlighted lime, all other muscles offwhite. No bench, machine, standing, overhead seated, single shared dumbbell or skull contact. Clear two-frame lying elbow extension."
+    },
+    {
+      "id": "band-triceps",
+      "file": "public/exercise-art/band-triceps.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Single-arm band triceps extension. PRIMARY: triceps. Sujetá un extremo de la banda junto al pecho con la mano contraria. Con el codo de trabajo junto al torso, extendé el brazo hacia abajo. Regresá lentamente y cambiá de lado.\nSingle-arm triceps pushdown with resistance band SELF ANCHORED at upper chest by opposite hand. Right upper arm stays against torso; LEFT panel right elbow bent hand near lower chest, RIGHT panel right elbow extends pushing hand down to right hip. Other hand holds top of band at sternum in BOTH panels. NOT overhead extension, NOT external anchor, no neck contact."
+    },
+    {
+      "id": "band-lateral",
+      "file": "public/exercise-art/band-lateral.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band lateral raise. PRIMARY: hombros. Pisá una banda liviana y sujetá sus extremos. Separá los brazos hacia los lados con codos suaves. Volvé lentamente sin perder tensión.\nStanding lateral raise with band under feet, each hand grips end. LEFT arms at sides; RIGHT arms raised out to sides just below shoulder height with soft elbows, wrists neutral. Deltoids highlighted, torso upright."
+    },
+    {
+      "id": "cable-lateral",
+      "file": "public/exercise-art/cable-lateral.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Cable lateral raise. PRIMARY: hombros. Ubicate de costado a una polea baja y tomá el agarre con la mano alejada. Elevá el brazo hacia el costado manteniendo torso estable. Volvé lentamente y repetí del otro lado.\nSingle-arm cable lateral raise beside low pulley. Cable from low pulley on left crosses in front of body to right hand. LEFT right arm down, RIGHT arm raised out to right side just below shoulder level. Same fixed pulley and connected handle in both. Only deltoids lime."
+    },
+    {
+      "id": "band-pull-apart",
+      "file": "public/exercise-art/band-pull-apart.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band pull-apart. PRIMARY: hombros, espalda-alta. Sostené una banda liviana frente al pecho con brazos casi extendidos. Separá las manos hasta abrir los brazos dentro de tu rango cómodo. Regresá manteniendo tensión suave.\nStanding band pull-apart. Left arms extended forward shoulder height holding band shoulder width. Right arms opened out to sides shoulder height stretching band across upper chest. Rear three-quarter camera to see posterior deltoids and upper back highlighted. Band does not wrap around torso."
+    },
+    {
+      "id": "dumbbell-shrug",
+      "file": "public/exercise-art/dumbbell-shrug.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell shrug. PRIMARY: trapecios. Sostené mancuernas a los costados y mirá al frente. Elevá los hombros de forma vertical sin mover los codos. Bajá lentamente sin hacer círculos.\nDumbbell shrug, rear three-quarter view. Arms STRAIGHT down holding one dumbbell each at sides throughout. LEFT shoulders relaxed, RIGHT shoulders elevated toward ears. No arm curl, no circles, only small vertical shoulder movement. Highlight trapezius."
+    },
+    {
+      "id": "band-shrug",
+      "file": "public/exercise-art/band-shrug.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Band shrug. PRIMARY: trapecios. Pisá la banda y tomá extremos con brazos a los costados. Elevá los hombros en dirección vertical. Bajá manteniendo postura y control.\nResistance band shrug. Band under both feet, ends held in hands next to thighs, arms straight. Left shoulders relaxed, right shoulders elevated toward ears. Rear three-quarter view, trapezius lime. Band dark gray, no neck wrapping."
+    },
+    {
+      "id": "farmer-carry",
+      "file": "public/exercise-art/farmer-carry.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Farmer carry. PRIMARY: antebrazos, trapecios. Sostené una mancuerna en cada mano y erguí el torso. Caminá despacio por un trayecto despejado sin inclinarte. Apoyá las cargas flexionando caderas y rodillas con control.\nFarmer carry: two different controlled walking steps, upright torso with one dumbbell hanging at EACH side, arms straight down both panels. No curl and no shrug. Front three-quarter camera. Highlight forearm grip muscles; show whole body and clear walking stance, no arrows."
+    },
+    {
+      "id": "wrist-curl",
+      "file": "public/exercise-art/wrist-curl.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell wrist curl. PRIMARY: antebrazos. Apoyá el antebrazo sobre el muslo y dejá la muñeca libre con palma arriba. Flexioná suavemente la muñeca sosteniendo una carga liviana. Volvé dentro de un rango cómodo.\nSeated wrist curl with ONE dumbbell, working forearm FULLY SUPPORTED along thigh, PALM FACING UP throughout, hand beyond knee. Left wrist gently extended down, right wrist flexed up. Elbow and forearm fixed. Closer three-quarter view seated body, wrist clearly legible. Highlight anterior inner forearm flexors ONLY."
+    },
+    {
+      "id": "reverse-wrist",
+      "file": "public/exercise-art/reverse-wrist.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Dumbbell reverse wrist curl. PRIMARY: antebrazos. Apoyá el antebrazo sobre el muslo con palma hacia abajo. Elevá suavemente el dorso de la mano sin despegar el brazo. Descendé lentamente.\nSeated reverse wrist curl with ONE dumbbell, working forearm FULLY SUPPORTED along thigh, PALM FACING DOWN throughout, hand beyond knee. Left wrist gently flexed down, right wrist extended up. Elbow and forearm fixed. Close three-quarter view seated body and hand clearly legible. Highlight posterior outer forearm extensors only."
+    },
+    {
+      "id": "overhead-cable-triceps",
+      "file": "public/exercise-art/overhead-cable-triceps.webp",
+      "prompt": "[commonPrompt]\nEXERCISE: Overhead cable triceps extension. PRIMARY: triceps. Con una polea baja y un agarre adecuado, colocate de espaldas a la máquina y llevá las manos detrás de la cabeza con una carga liviana. Mantené una postura estable y extendé los codos sin desplazar el torso ni arquear la zona lumbar. Flexioná los codos lentamente hasta un recorrido cómodo, manteniendo control sobre el cable.\nStanding overhead cable triceps extension with rope attachment connected to LOW PULLEY behind athlete. Split stance, torso stable, upper arms beside ears. Left elbows bent hands behind head, right arms extended upward slightly forward. Rear side view shows triceps highlighted. Rope joins single cable which runs down BEHIND body to low pulley, never through body."
+    }
+  ],
+  "alias": {
+    "leg-curl": "seated-leg-curl"
+  }
+}

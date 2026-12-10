@@ -2,6 +2,8 @@
 
 Versión de reglas: 0.5. Fecha: 2026-12-09. Documento normativo para implementar y probar el motor. El estado de entrega se registra en `TASKS.md`; las funciones aún no implementadas deben figurar allí como pendientes.
 
+La interfaz 0.6 añade ilustraciones orientativas por ejercicio. No modifica selección, volumen, métodos, cargas ni progresión; los colores representan los grupos ya declarados en el catálogo y no una medición de activación.
+
 ## Propósito y límites
 
 Motor local y determinista, explicable y sin API de IA. Convierte perfil e historial en un programa revisable. No diagnostica, no prescribe rehabilitación y no estima músculo o grasa a partir de peso corporal o fuerza. El catálogo tiene validación estructural y editorial inicial, **no validación clínica ni revisión profesional independiente completada**.

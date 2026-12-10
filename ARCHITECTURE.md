@@ -4,6 +4,8 @@ React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-fir
 
 ## Capas y contratos
 
+Guías visuales 0.6: `src/visuals/exercise-guides.ts` asocia IDs a leyendas; `public/exercise-art/*.webp` contiene recursos locales precacheados por el service worker. `ExerciseIllustration` renderiza imágenes con texto alternativo, `ExerciseGuide` comparte ficha ampliada y botón táctil entre Biblioteca/Rutinas/Workout. El diálogo no escribe en AppData. `BodyMap` separa el modo de volumen del resaltado anatómico cualitativo, evitando etiquetar músculos de una ficha como series. Fuentes y prompts en `EXERCISE_ART.md`. Sin peticiones externas ni dependencia de generación en tiempo de uso.
+
 - `src/domain/types.ts`: contratos serializables versionados.
 - `src/domain/methods.ts`: catálogo de métodos, metas/descansos por tramo, elegibilidad y transformación inmutable de una sesión. Comparte los topes de volumen del motor y conserva la prescripción original. Métodos especiales sólo por elección explícita; versión de protocolo independiente del esquema de almacenamiento.
 - `src/domain/exercises.ts`: biblioteca original y metadatos.

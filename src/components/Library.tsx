@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Search, ArrowUpRight, X, Dumbbell, ShieldCheck } from 'lucide-react';
+import { Search, ArrowUpRight, X, Dumbbell } from 'lucide-react';
 import { exercises } from '../domain/exercises';
 import {
   EQUIPMENT,
@@ -10,7 +10,8 @@ import {
   type Equipment,
   type Exercise,
 } from '../domain/types';
-import BodyMap from './BodyMap';
+import ExerciseIllustration from './ExerciseIllustration';
+import { ExerciseGuideContent } from './ExerciseGuide';
 const normalize = (s: string) =>
   s
     .normalize('NFD')
@@ -138,7 +139,7 @@ export default function Library() {
         profesional del ejercicio está pendiente.
       </p>
       <div className="exercise-grid">
-        {filtered.map((e, i) => (
+        {filtered.map((e) => (
           <button
             className="exercise-card"
             key={e.id}
@@ -148,11 +149,7 @@ export default function Library() {
             }}
           >
             <div className="exercise-art">
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <Dumbbell size={46} strokeWidth={1} />
-              <span className="exercise-pattern">
-                {e.primary.map((m) => MUSCLE_LABELS[m]).join(' / ')}
-              </span>
+              <ExerciseIllustration exercise={e} />
             </div>
             <div className="exercise-card-copy">
               <p className="eyebrow">
@@ -163,6 +160,9 @@ export default function Library() {
                     : 'AVANZADO'}
               </p>
               <h2>{e.name}</h2>
+              <p className="exercise-muscle-label">
+                {e.primary.map((m) => MUSCLE_LABELS[m]).join(' · ')}
+              </p>
               <p>{e.equipment.map((v) => EQUIPMENT_LABELS[v]).join(' · ')}</p>
               <ArrowUpRight size={20} />
             </div>
@@ -207,44 +207,7 @@ export default function Library() {
             <p className="eyebrow">GUÍA DE MOVIMIENTO</p>
             <h2>{selected.name}</h2>
             <p className="muted">{selected.englishName}</p>
-            <div className="detail-muscles">
-              <BodyMap
-                compact
-                volume={
-                  Object.fromEntries(
-                    MUSCLES.map((m) => [
-                      m,
-                      selected.primary.includes(m) ? 1 : selected.secondary.includes(m) ? 0.5 : 0,
-                    ]),
-                  ) as Record<Muscle, number>
-                }
-              />
-              <div>
-                <h3>Trabajo principal</h3>
-                <p>{selected.primary.map((m) => MUSCLE_LABELS[m]).join(', ')}</p>
-                <h3>Trabajo secundario</h3>
-                <p className="muted">
-                  {selected.secondary.map((m) => MUSCLE_LABELS[m]).join(', ') ||
-                    'Sin contribución indirecta asignada'}
-                </p>
-              </div>
-            </div>
-            <h3>Cómo realizarlo</h3>
-            <ol className="instruction-list">
-              {selected.instructions.map((s, i) => (
-                <li key={i}>{s}</li>
-              ))}
-            </ol>
-            <h3>Errores frecuentes</h3>
-            <ul className="instruction-list">
-              {selected.mistakes.map((s, i) => (
-                <li key={i}>{s}</li>
-              ))}
-            </ul>
-            <div className="notice">
-              <ShieldCheck size={20} />
-              <p>{selected.safety}</p>
-            </div>
+            <ExerciseGuideContent exercise={selected} />
             <h3>Alternativas del catálogo</h3>
             <p className="muted">Revisá compatibilidad con tu equipo y limitaciones.</p>
             <div className="chip-group">

@@ -1,10 +1,16 @@
 # FORJA GYM — especificación funcional
 
+## Ampliación 0.6.0 — guías visuales de ejercicios
+
+Requisitos previos: VIS-01 reemplaza el ícono genérico por una miniatura específica para cada uno de los 61 ejercicios, en biblioteca, rutina diaria y sesión. VIS-02 permite tocar la miniatura para ampliar la ilustración del movimiento (dos posiciones; una postura para isométricos), consultar músculos principales/secundarios y las instrucciones existentes. VIS-03 usa ilustraciones generadas para FORJA y almacenadas localmente como WebP, con equipamiento y postura correspondientes a cada variante; no redistribuye ilustraciones de Simply Fitness ni solicita imágenes a terceros. Cambio visual aceptado por el usuario el 2026-12-10 tras rechazar el prototipo SVG: figura humana y estilo editorial de la muestra de curl aprobada. VIS-04 destaca principales en lima; el mapa anterior/posterior diferencia principales en lima y secundarios en azul, ambos con nombres. Zonas orientativas, no activación fisiológica medida, amplitud obligatoria ni seguimiento del movimiento. VIS-05 funciona offline, respeta teclado/lector de pantalla y devuelve foco al cerrar; abrir la guía no modifica ni pausa automáticamente el entrenamiento. Recursos menores de 250 KB cada uno y catálogo completo menor de 8 MB.
+
+Aceptación: cobertura explícita sin sustitución genérica silenciosa, variantes de máquina/banda/peso corporal diferenciadas, plancha sin movimiento inventado, carga de las guías sin red, apertura/cierre táctil y teclado desde los tres destinos, conservación del registro de series, sin desbordamiento a 320 px. Inspección visual de una lámina de los 61 esquemas y de pantallas móviles. Esquemas educativos simplificados; revisión independiente de técnica por un profesional pendiente. No se agregan métodos, cargas ni cambios al motor.
+
 ## Corrección 0.5.1 — entrada numérica móvil
 
 Requisitos previos: INPUT-01 permite borrar por completo peso, repeticiones/segundos y RIR mientras se editan, sin reinsertar cero en cada pulsación. INPUT-02 selecciona el valor al recibir foco para reemplazarlo con un toque; conserva teclados decimal/numérico y etiquetas accesibles. INPUT-03 mantiene números en el modelo y el guardado inmediato existente; el texto intermedio sólo vive durante la edición y se normaliza al salir. Cero kg sigue significando sin carga externa; repeticiones vacías no permiten completar. Conserva límites existentes y cambios externos como Usar sugerencia. Aceptación: borrar/escribir por teclado móvil, carga decimal, reemplazar peso previo, cero explícito, RIR, recarga y finalización con valores reales; regresión móvil y offline.
 
-Versión objetivo: 0.5.1, 2026-12-09. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
+Versión objetivo: 0.6.0, 2026-12-10. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
 
 ## M1. Perfil y privacidad
 

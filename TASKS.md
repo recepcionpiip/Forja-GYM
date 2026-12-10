@@ -1,4 +1,12 @@
-# Tareas y estado — FORJA GYM 0.5.1
+# Tareas y estado — FORJA GYM 0.6.0
+
+## Ampliación 0.6.0 — 2026-12-10
+
+VIS-01/05 definidos antes de implementar. Tras rechazar el prototipo SVG, el usuario aprobó la muestra ilustrada de curl el 2026-12-10. Catálogo reemplazado por 60 WebP originales generados para los 61 ejercicios, con miniaturas en biblioteca/rutina/sesión y ampliación táctil, instrucciones y mapa con leyenda. Simply Fitness se consultó como referencia visual; no se redistribuyen sus imágenes.
+
+- Compilación y 297 pruebas unitarias aprobadas. Los 54 recorridos funcionales pasaron en WebKit/iPhone, Chromium/iPhone y Chromium/Android, incluidos seis nuevos de guías. Verifican carga de las 60 imágenes sin red, cierre/foco, campos de series conservados y ancho de 320 px.
+- Inspeccionadas las ilustraciones y capturas móviles. Corregidos pares contralaterales, apoyos y variantes de equipo; revisión profesional independiente pendiente. Recursos locales: 2,86 MB; no requiere regenerar planes ni migra datos. La app no consume servicios de imágenes.
+- Publicación 0.6.0 y comprobación sobre HTTPS en curso. Prueba en iPhone físico pendiente.
 
 ## Corrección 0.5.1 — 2026-12-09
 

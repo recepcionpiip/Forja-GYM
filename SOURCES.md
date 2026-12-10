@@ -193,3 +193,8 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 - Schoenfeld, Ogborn y Krieger (2015), duración de repetición e hipertrofia: https://pubmed.ncbi.nlm.nih.gov/25601394/. No justifica afirmar que un tempo lento específico sea superior. Tempo 3–1–1–0 se incorpora como guía de control, no reproducción de un protocolo clínico.
 
   0.5.1: corrección de interacción de campos numéricos; no incorpora nuevas reglas deportivas ni afirmaciones científicas.
+
+## Ilustraciones 0.6 — consultado 2026-12-10
+
+- [Simply Fitness, guías de ejercicios](https://www.simplyfitness.com/es/pages/workout-exercise-guides) y [remo en barra T](https://www.simplyfitness.com/es/pages/t-bar-rows): referencia de claridad visual solicitada por el usuario, no fuente de validación del motor. Sus [condiciones de uso](https://app.simplyfitness.com/terms-of-service) no conceden permiso general para reproducir las ilustraciones. No se descargan ni distribuyen sus recursos en FORJA.
+- Recursos nuevos generados mediante la herramienta integrada imagegen. Procedencia, prompts, correcciones, alias y límites en [EXERCISE_ART.md](EXERCISE_ART.md). Las zonas coloreadas son orientativas y no miden activación muscular. La inspección visual de desarrollo no equivale a revisión profesional independiente.

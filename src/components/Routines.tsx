@@ -19,6 +19,7 @@ import {
 import { formatDate, localDate } from '../domain/metrics';
 import BodyMap from './BodyMap';
 import WalkCard from './WalkCard';
+import ExerciseThumbnail from './ExerciseGuide';
 const weekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const levelNames = { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado' };
 const emphasisNames = {
@@ -296,8 +297,9 @@ export default function Routines({
                   {day.exercises.map((p) => {
                     const e = getExercise(p.exerciseId);
                     return (
-                      <div key={e.id}>
-                        <div>
+                      <div key={e.id} className="prescription-with-visual">
+                        <ExerciseThumbnail exercise={e} />
+                        <div className="prescription-name">
                           <strong>{e.name}</strong>
                           <small>{e.primary.map((m) => MUSCLE_LABELS[m]).join(' · ')}</small>
                         </div>

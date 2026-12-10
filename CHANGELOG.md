@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.6.0 — 2026-12-10
+
+Guías visuales de los 61 ejercicios con 60 ilustraciones locales originales, dos posiciones o postura isométrica y músculos principales destacados. Miniaturas ampliables en biblioteca, rutina y sesión, con instrucciones y mapa de principales/secundarios. Reemplaza el prototipo visual rechazado por el estilo aprobado por el usuario. Accesibles por toque/teclado y disponibles offline; 2,86 MB de imágenes. No altera rutinas, datos ni cargas. 297 unitarias y 54 recorridos funcionales móviles aprobados localmente; revisión profesional de las ilustraciones y prueba en iPhone físico pendientes. Publicación en curso.
+
 ## 0.5.1 — 2026-12-09
 
 Corregida la edición móvil de peso, repeticiones/segundos y RIR: campos borrables mientras se escribe, selección al tocar y coma/punto para decimales. Corregida colocación del cursor tras toque en WebKit. Conserva guardado, límites, sugerencias y validación de series; sin cambios de esquema ni motor deportivo. 295 unitarias y 48 recorridos funcionales aprobados en CI sin reintentos; nueva regresión táctil aprobada también localmente en las tres configuraciones móviles. Publicada y verificada la versión 0.5.1 en HTTPS, incluida recarga offline. Prueba en iPhone físico pendiente.

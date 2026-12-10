@@ -1,5 +1,9 @@
 # Diseño FORJA GYM
 
+## Guías visuales 0.6
+
+Ilustraciones editoriales generadas para FORJA: figura humana proporcionada, cuerpo claro con contornos azul oscuro, equipo gris, pantalón oscuro, fondo grafito y músculos principales lima. Estilo de la muestra de curl aprobado el 2026-12-10. Se reemplazaron los esquemas geométricos rechazados. WebP local con dos posiciones; una postura para plancha. La ampliación conserva proporción sin recortes e incluye nombres y mapa anterior/posterior, principales lima y secundarios azul. Cada miniatura de rutina o sesión es un botón ≥44 px con nombre accesible. El diálogo conserva foco, Escape y cierre visible. No impone tempo ni mide activación. Revisión profesional independiente pendiente; no se carga contenido desde terceros.
+
 Dirección: cuaderno de entrenamiento deportivo, oscuro y editorial, sin estética administrativa. Fondo #0b0d0c, superficies #151a17, bordes #2b322c, texto #f4f6ef, secundario #a5b0a4, acento lima #c6f65b. Rojo claro para dolor/errores; la comunicación no depende únicamente del color.
 
 Tipografía local system-ui, títulos condensados mediante tracking y peso, números tabulares. Sin fuentes remotas. Tarjetas con radio 20–28px y jerarquía clara: objetivo, próxima acción, datos de sesión, contexto. Ilustraciones SVG originales de mapa corporal; no aparentan precisión anatómica clínica.

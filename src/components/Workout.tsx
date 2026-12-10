@@ -37,6 +37,7 @@ import { localDate } from '../domain/metrics';
 import WalkCard from './WalkCard';
 import SupersetControls from './SupersetControls';
 import SetNumberInput from './SetNumberInput';
+import ExerciseThumbnail from './ExerciseGuide';
 import { nextSupersetSet, supersetRest } from '../domain/supersets';
 
 interface Props {
@@ -467,6 +468,7 @@ export default function Workout({
             aria-labelledby={`exercise-${exerciseIndex}`}
           >
             <div className="section-heading">
+              <ExerciseThumbnail exercise={exercise} />
               <div>
                 <p className="eyebrow">EJERCICIO {String(exerciseIndex + 1).padStart(2, '0')}</p>
                 <h2 id={`exercise-${exerciseIndex}`} tabIndex={-1}>
