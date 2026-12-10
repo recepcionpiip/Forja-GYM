@@ -2,7 +2,7 @@
 
 ## 0.7.2 — 2026-12-10
 
-Aplica la propuesta visual de vidrio aprobada: botones azules/grafito con reflejos suaves, bordes redondeados y navegación móvil flotante. Conserva superficies opacas de contenido, foco, controles táctiles y estados de completado/peligro. Alternativas sólidas para alto contraste, reducción de transparencia o falta de blur; respeta movimiento reducido. Corrige logo verde persistente usando SVG con hash en cabecera/favicon y nuevas rutas de iconos azules. Sin cambios de rutinas ni datos. Validación y publicación en curso.
+Aplica la propuesta visual de vidrio aprobada: botones azules/grafito con reflejos suaves, bordes redondeados y navegación móvil flotante. Conserva superficies opacas de contenido, foco, controles táctiles y estados de completado/peligro. Alternativas sólidas para alto contraste, reducción de transparencia o falta de blur; respeta movimiento reducido. Corrige logo verde persistente usando SVG con hash en cabecera/favicon y nuevas rutas de iconos azules. Sin cambios de rutinas ni datos. 317 unitarias y 66 recorridos funcionales aprobados en CI. Versión 0.7.2 publicada y verificada en HTTPS, incluidos marca azul, favicon, iconos y acceso offline. Prueba en teléfono físico pendiente.
 
 ## 0.7.1 — 2026-12-10
 
