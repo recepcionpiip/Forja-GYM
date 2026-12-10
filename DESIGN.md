@@ -1,5 +1,7 @@
 # Diseño FORJA GYM
 
+Inicio 0.7.1 explica «Seguís después de [última sesión]. Sesión N de M». Un borrador activo/pausado mantiene prioridad y muestra su propio número de ejercicios. Si la estructura de la rutina cambió, presenta «Elegí tu próxima sesión» con acceso directo a Rutinas. La secuencia expresa orden de entrenamiento, no obligación de entrenar hoy ni cumplimiento de días no registrados.
+
 ## Apariencia 0.7 — grafito neutro y azul
 
 Paleta elegida por el usuario el 2026-12-10: fondo `#0b0e13`, superficie `#15191f`, superficie elevada `#20262f`, borde `#343d49`, texto `#f4f6fa`, secundario `#a8b2c1` y acento `#80b2ff`. Variables CSS compartidas; se eliminan las dominantes verdes de fondos, botones secundarios y tipografía. Tarjetas y avisos discretos, gradiente del inicio tenue, azul para acciones, selección y progreso. Iconos de aplicación y barra del navegador actualizados. Las ilustraciones y su leyenda muscular mantienen lima/azul para conservar su significado; el mapa de volumen usa azul.

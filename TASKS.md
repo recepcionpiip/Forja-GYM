@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.7.0
+# Tareas y estado — FORJA GYM 0.7.1
+
+## Corrección 0.7.1 — 2026-12-10
+
+NEXT-01/03 definidos antes de implementar. Se reemplaza la búsqueda exclusiva por plan activo y posición en el arreglo por continuidad cronológica sobre sesiones finalizadas con trabajo real, conservada entre versiones equivalentes. Inicio explica la siguiente sesión y prioriza borradores. Si cambia la estructura, permite elegir desde Rutinas. Sin migración ni registros inventados. 317 unitarias aprobadas y seis recorridos nuevos de continuidad en WebKit/iPhone, Chromium/iPhone y Chromium/Android: segundo día como primera sesión, regeneración real, siguiente día, recarga offline, exportación/importación, borrador pausado y cambio de estructura con elección. Verificación completa en CI y publicación en curso.
 
 ## Ampliación 0.7.0 — 2026-12-10
 

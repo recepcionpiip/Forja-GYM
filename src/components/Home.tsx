@@ -12,6 +12,7 @@ import {
 import type { AppData, PlanDay } from '../domain/types';
 import { GOAL_LABELS } from '../domain/types';
 import { calculateSessionVolume } from '../domain/engine';
+import { trainingContinuation } from '../domain/continuation';
 import { completedSets, formatDate, startOfWeek, localDate } from '../domain/metrics';
 import BodyMap from './BodyMap';
 export default function Home({
@@ -29,13 +30,14 @@ export default function Home({
   onResume: () => void;
   onProgress: () => void;
 }) {
-  const profile = data.profile,
-    plan = data.plans.find((p) => p.id === data.activePlanId);
-  const strength = plan?.days.filter((d) => d.kind === 'strength') ?? [];
-  const last = data.sessions.filter((s) => s.planId === plan?.id).at(-1);
-  const next = strength.length
-    ? strength[(strength.findIndex((d) => d.id === last?.dayId) + 1) % strength.length]
+  const profile = data.profile;
+  const { plan, strength, last, next, needsChoice } = trainingContinuation(data);
+  const draftDay = data.draft
+    ? data.plans
+        .find((p) => p.id === data.draft!.planId)
+        ?.days.find((d) => d.id === data.draft!.dayId)
     : undefined;
+  const displayedDay = data.draft ? draftDay : next;
   const week = data.sessions.filter((s) => new Date(s.finishedAt!) >= startOfWeek());
   const attended = new Set(week.map((s) => localDate(new Date(s.startedAt))));
   return (
@@ -81,6 +83,8 @@ export default function Home({
               data.draft.name
             ) : next ? (
               next.name
+            ) : needsChoice ? (
+              'Elegí tu próxima sesión'
             ) : (
               <>
                 La fuerza
@@ -93,19 +97,23 @@ export default function Home({
             {data.draft
               ? 'Tu progreso está guardado. Continuá desde donde lo dejaste.'
               : next
-                ? `${plan?.split}. Un plan adaptado a tu tiempo, tu experiencia y tus objetivos.`
-                : 'Un plan propio. Progreso real. Todo lo que necesitás para empezar y seguir, a tu ritmo.'}
+                ? last
+                  ? `Seguís después de ${last.name}. Sesión ${strength.indexOf(next) + 1} de ${strength.length} de tu rutina.`
+                  : `${plan?.split}. Podés empezar por este día o elegir otro en Rutinas.`
+                : needsChoice
+                  ? `Tu última sesión fue ${last!.name}. La estructura de tu rutina cambió; elegí en Rutinas por dónde seguir.`
+                  : 'Un plan propio. Progreso real. Todo lo que necesitás para empezar y seguir, a tu ritmo.'}
           </p>
           <div className="hero-meta">
-            {next ? (
+            {displayedDay ? (
               <>
                 <span>
                   <Dumbbell size={16} />
-                  {next.exercises.length} ejercicios
+                  {data.draft?.exercises.length ?? displayedDay.exercises.length} ejercicios
                 </span>
                 <span>
                   <Clock3 size={16} />
-                  {next.estimatedMinutes} min
+                  {displayedDay.estimatedMinutes} min
                 </span>
                 <span>
                   <Target size={16} />
@@ -133,9 +141,11 @@ export default function Home({
               ? 'Continuar entrenamiento'
               : next
                 ? 'Empezar sesión'
-                : profile
-                  ? 'Crear mi rutina'
-                  : 'Crear mi perfil'}
+                : needsChoice
+                  ? 'Elegir sesión en Rutinas'
+                  : profile
+                    ? 'Crear mi rutina'
+                    : 'Crear mi perfil'}
             <ArrowRight size={20} />
           </button>
         </div>

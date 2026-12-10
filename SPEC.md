@@ -1,5 +1,11 @@
 # FORJA GYM — especificación funcional
 
+## Corrección 0.7.1 — continuar desde la última sesión
+
+Requisitos previos: NEXT-01 calcula la siguiente sesión de fuerza a partir de la última sesión finalizada con al menos una serie realizada, ordenada por fecha de finalización y no por posición en el respaldo. No exige registrar las sesiones anteriores a empezar a usar la app ni reinicia el ciclo al cambiar de semana. NEXT-02 conserva la posición al regenerar un plan con la misma estructura y secuencia de días de fuerza (mismo split y nombres en el mismo orden), aunque cambien los identificadores o ejercicios. Si la estructura cambió y no puede establecerse la continuidad, pide elegir una sesión en Rutinas; no presupone Pecho ni crea registros ficticios. NEXT-03 prioriza el borrador activo/pausado y muestra sus propios ejercicios; Inicio explica «Seguís después de…» al recomendar el siguiente día. Sesiones vacías y cardio aislado no avanzan el ciclo; una sesión parcial finalizada con trabajo real sí. Sin migración ni modificación del historial.
+
+Criterios de aceptación: registrar sólo el segundo día (Espalda) recomienda el tercero sin inventar Pecho; mismo resultado tras regenerar una rutina equivalente, recargar offline y exportar/importar. Orden cronológico independiente del orden del respaldo, vuelta al primer día después del último, exclusión de recuperación y sesiones vacías, prioridad del borrador, cambio de estructura explicado y elección manual que reanuda el ciclo tras finalizar. Mantener comprobaciones de preparación y recuperación antes de iniciar.
+
 ## Ampliación 0.7.0 — apariencia y actualización de la app
 
 Requisitos previos: UI-07 usa superficies neutras, bordes discretos y jerarquía de contraste para reducir la dominante verde. El acento se reserva para acciones/selección y las ilustraciones conservan su significado muscular. UPDATE-01 ubica «Actualizar versión de la app» en Perfil, con versión instalada y estados de búsqueda, descarga, versión vigente, error y sin conexión. UPDATE-02 comprueba el service worker, activa una nueva versión completa sólo por acción explícita y recarga conservando IndexedDB. Bloquear activación con entrenamiento sin pausar, guardado pendiente o error de persistencia. UPDATE-03 diferencia actualizar software de generar otro plan; Rutinas usa «Revisar y generar rutina», conservando esa función y el historial. Nunca borra cachés de datos ni desregistra el service worker para forzar una actualización.
@@ -16,7 +22,7 @@ Aceptación: cobertura explícita sin sustitución genérica silenciosa, variant
 
 Requisitos previos: INPUT-01 permite borrar por completo peso, repeticiones/segundos y RIR mientras se editan, sin reinsertar cero en cada pulsación. INPUT-02 selecciona el valor al recibir foco para reemplazarlo con un toque; conserva teclados decimal/numérico y etiquetas accesibles. INPUT-03 mantiene números en el modelo y el guardado inmediato existente; el texto intermedio sólo vive durante la edición y se normaliza al salir. Cero kg sigue significando sin carga externa; repeticiones vacías no permiten completar. Conserva límites existentes y cambios externos como Usar sugerencia. Aceptación: borrar/escribir por teclado móvil, carga decimal, reemplazar peso previo, cero explícito, RIR, recarga y finalización con valores reales; regresión móvil y offline.
 
-Versión objetivo: 0.7.0, 2026-12-10. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
+Versión objetivo: 0.7.1, 2026-12-10. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
 
 ## M1. Perfil y privacidad
 

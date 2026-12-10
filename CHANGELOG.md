@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.7.1 — 2026-12-10
+
+Corrige Inicio volviendo al primer día después de generar otra versión de la rutina: continúa desde la última sesión finalizada y conserva la posición entre planes equivalentes. No exige registrar Pecho para avanzar después de Espalda. Historial ordenado por fecha de finalización; sesiones vacías/cardio no alteran la secuencia, borradores tienen prioridad y cambios de estructura piden elegir un día. Inicio explica «Seguís después de…». Sin cambios de datos, cargas ni reglas de recuperación. Validación funcional y publicación en curso.
+
 ## 0.7.0 — 2026-12-10
 
 Diseño grafito neutro y azul, con superficies, textos, iconos y navegación más limpios. Nuevo «Actualizar versión de la app» en Perfil: comprueba la publicación, descarga recursos, permite instalar y reiniciar explícitamente, conservando IndexedDB. Estados de versión vigente, offline, error y reintento; bloqueo con entrenamiento activo o guardado sin resolver. Rutinas renombra la generación de plan para evitar confundirla con una actualización del software. Pruebas nuevas con dos compilaciones reales. 305 unitarias y 57 recorridos funcionales aprobados localmente y en CI. Publicada y verificada la versión 0.7.0 en HTTPS, incluida comprobación de versión desde Perfil, recarga y todas las imágenes offline. Prueba en iPhone físico pendiente.

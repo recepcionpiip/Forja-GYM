@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.7.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.7.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Inicio continúa desde tu última sesión finalizada, aunque hayas empezado a registrar por el segundo día. Si regenerás una rutina con la misma estructura y secuencia, conserva tu posición. No necesitás cargar entrenamientos anteriores a usar la app. Una sesión pausada se ofrece primero; si cambiás la estructura del programa, elegí en Rutinas por dónde seguir. La app no marca días no registrados como realizados.
 
 Diseño grafito neutro con acento azul. Para actualizar el software: **Perfil → Actualizar versión de la app → Instalar actualización y reiniciar** cuando haya una descarga completa. Informa si ya está vigente o si falta conexión; conserva tus rutinas y registros. Pausá o finalizá la sesión antes de instalar y esperá a que termine el guardado. **Revisar y generar rutina**, en Rutinas, crea otro programa deportivo y no actualiza la aplicación. Para recibir este botón por primera vez desde 0.6, abrí con conexión, cerrá todas las ventanas de FORJA y volvé a abrir.
 

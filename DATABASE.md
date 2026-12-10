@@ -1,5 +1,7 @@
 # Estructura de datos v1
 
+Continuidad 0.7.1: sin cambios de esquema, migración ni contador adicional. La siguiente sesión se reconstruye con `sessions.finishedAt`, `planId`, `dayId` y las versiones conservadas en `plans`. Exportación/importación mantienen la misma posición; nunca se agregan sesiones ficticias para completar días anteriores.
+
 Actualización de aplicación 0.7: conserva el esquema y los datos de IndexedDB. La marca `forja-update-return` en sessionStorage sólo indica volver a Perfil después de la recarga; se consume al iniciar y no forma parte del respaldo. Versión/build del software no se confunden con versiones de planes.
 
 Guías visuales 0.6: imágenes estáticas vinculadas al ID del catálogo; no se guardan en IndexedDB ni se incluyen en respaldos personales. Sin migración de esquema. Sesiones y rutinas existentes muestran la guía actual por exerciseId; abrir/cerrar la ficha no modifica resultados. El service worker conserva los archivos para uso offline.
