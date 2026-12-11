@@ -1,7 +1,7 @@
 {
   "name": "forja-gym",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.8.1",
   "packageManager": "pnpm@11.25.0",
   "type": "module",
   "scripts": {
@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "test:pwa": "node scripts/check-pwa.mjs",
     "server:check": "tsc -p server/tsconfig.json",
+    "test:server:runtime": "node scripts/check-worker-runtime.mjs",
     "server:dev": "wrangler dev --config server/wrangler.jsonc --port 8787",
     "server:deploy": "wrangler deploy --config server/wrangler.jsonc",
     "format": "prettier --write .",

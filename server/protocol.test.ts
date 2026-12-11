@@ -24,6 +24,20 @@ const device = (): Device => ({
   count: 0,
 });
 describe('contrato de avisos', () => {
+  it('acepta subdominios Apple documentados sin aceptar dominios parecidos', () => {
+    for (const endpoint of ['https://web.push.apple.com/x', 'https://region.push.apple.com/x'])
+      expect(subscriptionSchema.safeParse({ ...device().subscription, endpoint }).success).toBe(
+        true,
+      );
+    for (const endpoint of [
+      'https://push.apple.com.evil.test/x',
+      'https://evilpush.apple.com/x',
+      'https://region.push.apple.com.evil.test/x',
+    ])
+      expect(subscriptionSchema.safeParse({ ...device().subscription, endpoint }).success).toBe(
+        false,
+      );
+  });
   it('mantiene descanso e inactividad independientes y cancela ambos', () => {
     const d = device();
     setSchedule(d, { revision: 1, idle: now + 900000, rest: now + 90000 }, now);

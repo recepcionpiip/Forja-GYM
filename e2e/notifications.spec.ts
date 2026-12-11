@@ -52,6 +52,11 @@ test('activación, prueba, preferencias, persistencia y baja (proveedor simulado
         method: options?.method,
         data: JSON.parse(String(options?.body || 'null')),
       });
+      if (path === '/test') {
+        const count = (window as any).__pushCalls.filter((c: any) => c.path === '/test').length;
+        if (count > 2) return Response.json({ code: 'RATE_LIMITED' }, { status: 429 });
+        if (count === 2) return Response.json({ ok: true, alreadyScheduled: true });
+      }
       return Response.json(path === '/config' ? { publicKey: 'a'.repeat(87) } : { ok: true });
     };
     Object.defineProperty(window, 'PushManager', { configurable: true, value: class {} });
@@ -100,6 +105,11 @@ test('activación, prueba, preferencias, persistencia y baja (proveedor simulado
   ]);
   await panel.getByRole('button', { name: 'Enviar aviso de prueba' }).click();
   await expect(panel.getByRole('status')).toContainText('15 segundos');
+  await panel.getByRole('button', { name: 'Enviar aviso de prueba' }).click();
+  await expect(panel.getByRole('status')).toContainText('Ya hay una prueba programada');
+  await panel.getByRole('button', { name: 'Enviar aviso de prueba' }).click();
+  await expect(panel.getByRole('alert')).toContainText('Esperá un minuto');
+  await expect(panel.getByRole('alert')).not.toContainText('conexión');
   await panel.getByLabel('Avisarme cuando termine el descanso').uncheck();
   await page.reload();
   await page.getByRole('navigation').getByRole('button', { name: 'Perfil', exact: true }).click();

@@ -33,7 +33,9 @@ Servidor: https://forja-gym-notifications.forja-gym-recepcionpiip.workers.dev
 
 No garantiza entrega exactamente una vez: conectividad y Enfoque pueden demorar/suprimir mensajes. Cancelar offline no retira mensajes entregados o pendientes remotos. El servidor no modifica IndexedDB; el recordatorio no afirma que la pausa ya se guardó.
 
-## Verificación física pendiente
+## Verificación física
+
+2026-12-11: después de corregir `redirect: error` a `manual`, se observó Apple 201 y el usuario confirmó recepción con iPhone bloqueado. La corrección no requiere cambiar VAPID ni renovar permisos. `pnpm test:server:runtime` verifica cifrado y opciones de producción en workerd local con claves sintéticas; no envía mensajes. Logs operativos sólo muestran códigos de estado, nunca headers/cuerpos/credenciales.
 
 PWA instalada en iPhone → Perfil → Activar avisos → permitir. Enviar prueba, bloquear y esperar. Después comprobar descanso real, +30 s, cerrar descanso, pausa, finalización, 15 min sin actividad y toque del aviso. Debe volver al borrador sin reanudarlo. Probar sin conexión y bajo Enfoque. Registrar estos resultados separados de los tests automáticos.
 

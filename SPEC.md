@@ -136,6 +136,8 @@ Aceptación: planes de niveles/objetivos/tiempos diferentes, recuperación y res
 
 ## Ampliación 0.8 — avisos opcionales (requisitos previos, 2026-12-11)
 
+Corrección 0.8.1 (requisitos previos): distinguir fallos de red, registro, agenda, cuota y servidor con códigos sin secretos; aceptar subdominios HTTPS de `push.apple.com` según la documentación oficial, manteniendo bloqueo de dominios parecidos y redirecciones. Diferenciar validación de fallas de almacenamiento; registrar sólo códigos operativos sin suscripciones, credenciales ni datos deportivos. Aceptación: pruebas de dominios Apple y ataques de sufijo, mensajes de error por etapa, fallas de almacenamiento y comprobación del backend real. No atribuir el error del usuario a una causa hasta reproducirla u observar su código.
+
 - PUSH-01: activación explícita en Perfil y permiso del sistema desde un toque. iPhone requiere la PWA instalada e iOS 16.4 o posterior. Mostrar estado real, prueba de aviso y desactivación. Sin permiso no se envía información al servidor.
 - PUSH-02: servidor gratuito Cloudflare Workers + Durable Objects SQLite. Almacenar sólo suscripción push, credencial aleatoria y vencimientos; nunca perfil, series, pesos, fotos ni datos médicos. Credenciales fuera de respaldos personales. Eliminar suscripción y alarmas al desactivar/borrar datos.
 - PUSH-03: programar recordatorio a los 15 minutos desde la última actividad y aviso de descanso terminado. Reprogramar ante actividad y cambios del descanso; cancelar al pausar, terminar o descartar. Revisiones crecientes impiden que solicitudes antiguas reviertan cancelaciones. Actualizaciones fallidas se muestran y reintentan al recuperar conexión.

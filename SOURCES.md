@@ -226,6 +226,8 @@ Umbral de 15 minutos solicitado por el usuario para prevenir sesiones olvidadas.
 
 ## Avisos 0.8 — consulta 2026-12-11
 
+Corrección 0.8.1: [Cloudflare Fetch](https://developers.cloudflare.com/workers/runtime-apis/fetch/) y [Request](https://developers.cloudflare.com/workers/runtime-apis/request/) documentan que `redirect: error` requiere flag antes de compatibility_date 2026-12-22. Reproducido con 2026-12-01 en workerd: TypeError antes del envío. `manual` no sigue redirecciones y mantiene el límite de destinos. [Apple Web Push](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers) indica permitir `https://*.push.apple.com` y que 201 confirma aceptación del proveedor. Se observó ese código y confirmación del usuario de recepción física con pantalla bloqueada.
+
 - [WebKit: Web Push para apps de pantalla de inicio](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/): iOS 16.4+, permiso desde interacción y presentación en pantalla bloqueada sujeta a ajustes/Enfoque.
 - [Cloudflare: precios de Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/): Free admite SQLite; exceder cuota Free causa fallos, sin contratar plan pago. Se verificó cuenta conectada con suscripciones Free y precio cero.
 - [Cloudflare: alarmas](https://developers.cloudflare.com/durable-objects/api/alarms/): una alarma por objeto, ejecución al menos una vez. Motiva agenda persistente e idempotencia.

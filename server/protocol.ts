@@ -15,11 +15,12 @@ export const subscriptionSchema = z
           !u.username &&
           !u.password &&
           !u.port &&
-          [
-            'web.push.apple.com',
-            'fcm.googleapis.com',
-            'updates.push.services.mozilla.com',
-          ].includes(u.hostname)
+          (u.hostname.endsWith('.push.apple.com') ||
+            [
+              'web.push.apple.com',
+              'fcm.googleapis.com',
+              'updates.push.services.mozilla.com',
+            ].includes(u.hostname))
         );
       }),
     keys: z

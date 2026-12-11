@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.8.1 — 2026-12-11
+
+Corregido el error de compatibilidad de Cloudflare que impedía enviar las notificaciones programadas. Transporte sin redirecciones, probado en runtime real. Apple respondió 201 y el usuario confirmó la prueba recibida con el iPhone bloqueado. Pruebas repetidas conservan una sola alarma; los errores ya distinguen cuota, suscripción y servidor en lugar de atribuirlos todos a conexión.
+
 ## 0.8.0 — 2026-12-11
 
 Avisos push opcionales de inactividad y descanso terminado mediante Cloudflare Workers Free. Permiso y preferencias en Perfil, aviso de prueba, desactivación y cancelación de alarmas al pausar/finalizar. Credenciales fuera del respaldo; no envía datos deportivos. Mensajes caducan y las revisiones protegen contra solicitudes antiguas. Tocar un aviso abre la sesión sin reanudarla automáticamente. El contador vivo de pantalla bloqueada requiere una app nativa y no está implementado. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48790416835), con [383 unitarias y 93 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48789450579), API HTTPS y PWA offline verificadas. Entrega real en iPhone pendiente de permiso y prueba física; detalles y límites de validación en TASKS.md.

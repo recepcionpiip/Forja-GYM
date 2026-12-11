@@ -4,6 +4,8 @@ React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-fir
 
 ## Capas y contratos
 
+Corrección 0.8.1: `server/transport.ts` usa `redirect: manual`; con compatibility_date 2026-12-01, `error` no está habilitado y falla antes del envío. `scripts/check-worker-runtime.mjs` arranca workerd local con claves sintéticas, ejecuta cifrado real y construcción de Request con las opciones de producción, sin contactar a un proveedor. CI lo ejecuta además de mocks. POST /test repetido devuelve 200/`alreadyScheduled` conservando el vencimiento; errores estructurados distinguen validación, cuota y almacenamiento. Logs sólo contienen códigos HTTP y constantes operativas, sin suscripciones ni credenciales.
+
 Avisos 0.8: `src/notifications/` deriva sólo vencimientos desde el último borrador guardado. Configuración/credencial aleatoria de 256 bits en localStorage separado de AppData, cola persistente de última revisión y solicitudes serializadas con keepalive. Reintento cada 30 segundos mientras la app ejecuta y en online/visibilitychange/pagehide; el servidor no depende de estos intervalos para disparar. Permiso solicitado desde el toque antes de cualquier espera. La suscripción se publica sólo tras permiso explícito.
 
 `server/` despliega en Workers Free con un Durable Object SQLite por hash SHA-256 de credencial. Bearer no se almacena en servidor. CORS fijo; destinos push HTTPS limitados a Apple, FCM y Mozilla, redirecciones bloqueadas. Cuerpos ≤4 KiB, esquemas estrictos, revisión creciente, altas limitadas por IP en el borde (sin almacenar IP en la base), solicitudes por dispositivo y máximo 120 intentos de avisos/día. La credencial es una capacidad secreta; no se publica/exporta.

@@ -1,5 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { buildPushPayload } from '@block65/webcrypto-web-push';
+import { ZodError } from 'zod';
+import { pushRequestOptions } from './transport';
 import {
   DAY,
   EXPIRY,
@@ -23,6 +25,10 @@ interface Env {
 }
 const json = (value: unknown, status = 200) =>
   Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
+const failure = (code: string, error: string, status: number) => {
+  console.warn(`FORJA_PUSH_${code}`);
+  return json({ code, error }, status);
+};
 async function body(request: Request) {
   if (!request.headers.get('Content-Type')?.startsWith('application/json'))
     throw new Error('JSON requerido.');
@@ -90,7 +96,7 @@ export default {
         response =
           allowed.success && registerAllowed
             ? await env.DEVICES.get(env.DEVICES.idFromName(name)).fetch(request)
-            : json({ error: 'Demasiadas solicitudes. Reintentá en un minuto.' }, 429);
+            : failure('RATE_LIMITED', 'Demasiadas solicitudes. Reintentá en un minuto.', 429);
       }
     }
     const result = new Response(response.body, response);
@@ -114,7 +120,11 @@ export class NotificationDevice extends DurableObject<Env> {
           const subscription = subscriptionSchema.parse(await body(request));
           // Reusing the capability must not replace another subscription or reset revisions.
           if (device && JSON.stringify(subscription) !== JSON.stringify(device.subscription))
-            return json({ error: 'Desactivá los avisos antes de cambiar la suscripción.' }, 409);
+            return failure(
+              'SUBSCRIPTION_CHANGED',
+              'Desactivá los avisos antes de cambiar la suscripción.',
+              409,
+            );
           device ??= {
             subscription,
             revision: -1,
@@ -127,23 +137,57 @@ export class NotificationDevice extends DurableObject<Env> {
           device.expires = now + EXPIRY;
         } else {
           if (!device || device.expires <= now)
-            return json({ error: 'Volvé a activar los avisos.' }, 410);
+            return failure('EXPIRED', 'Volvé a activar los avisos.', 410);
           if (request.method === 'PUT' && path === '/schedule') {
             setSchedule(device, scheduleSchema.parse(await body(request)), now);
           } else if (request.method === 'POST' && path === '/test') {
-            if (
-              device.jobs.some((j) => j.kind === 'test') ||
-              (device.day === Math.floor(now / DAY) && device.count >= 120)
-            )
-              return json({ error: 'Esperá antes de enviar otra prueba.' }, 429);
+            const pending = device.jobs.find((j) => j.kind === 'test');
+            if (pending)
+              return json({ ok: true, alreadyScheduled: true, scheduledAt: pending.due });
+            if (device.day === Math.floor(now / DAY) && device.count >= 120)
+              return failure(
+                'DAILY_LIMIT',
+                'Se alcanzó el límite diario de avisos. Probá mañana.',
+                429,
+              );
             device.jobs.push({ kind: 'test', at: now + 15000, due: now + 15000, attempts: 0 });
           } else return json({ error: 'Método no permitido.' }, 405);
         }
         await this.ctx.storage.put('device', device);
         await this.ctx.storage.setAlarm(nextAlarm(device));
-        return json({ ok: true, revision: device.revision });
-      } catch {
-        return json({ error: 'Datos inválidos. Revisá la hora automática y la suscripción.' }, 400);
+        return json({
+          ok: true,
+          revision: device.revision,
+          ...(path === '/test'
+            ? { scheduledAt: device.jobs.find((j) => j.kind === 'test')?.due }
+            : {}),
+        });
+      } catch (error) {
+        if (error instanceof ZodError) {
+          const code =
+            path === '/device'
+              ? error.issues.some((i) => i.path[0] === 'endpoint')
+                ? 'SUBSCRIPTION_ENDPOINT'
+                : 'SUBSCRIPTION_KEYS'
+              : 'INVALID_SCHEDULE';
+          return failure(code, 'Datos de avisos incompatibles. Volvé a activar los avisos.', 400);
+        }
+        if (error instanceof SyntaxError)
+          return failure('INVALID_JSON', 'Solicitud inválida.', 400);
+        if (error instanceof Error && error.message.startsWith('Horario fuera de rango'))
+          return failure('CLOCK_RANGE', 'Revisá la fecha y hora automáticas del dispositivo.', 400);
+        if (
+          error instanceof Error &&
+          ['JSON requerido.', 'Falta el cuerpo.', 'Cuerpo demasiado grande.'].includes(
+            error.message,
+          )
+        )
+          return failure('INVALID_BODY', 'Solicitud inválida.', 400);
+        return failure(
+          'STORAGE_ERROR',
+          'El servidor no pudo guardar el aviso. Reintentá en un momento.',
+          503,
+        );
       }
     });
   }
@@ -187,11 +231,9 @@ export class NotificationDevice extends DurableObject<Env> {
               privateKey: this.env.VAPID_PRIVATE_KEY,
             },
           );
-          const response = await fetch(device.subscription.endpoint, {
-            ...payload,
-            redirect: 'error',
-            signal: AbortSignal.timeout(8000),
-          });
+          const response = await fetch(device.subscription.endpoint, pushRequestOptions(payload));
+          // Operational codes only: never log endpoint, keys, payload, bearer or provider body.
+          console.info(`FORJA_PUSH_PROVIDER_${response.status}`);
           if ([404, 410].includes(response.status)) {
             await this.ctx.storage.deleteAll();
             return;
@@ -204,7 +246,10 @@ export class NotificationDevice extends DurableObject<Env> {
             device.sent = device.sent.filter((k) => k !== key);
             device.jobs.push({ ...job, due: Date.now() + 15000, attempts: job.attempts + 1 });
           }
-        } catch {
+        } catch (error) {
+          console.warn(
+            error instanceof TypeError ? 'FORJA_PUSH_SEND_TYPE_ERROR' : 'FORJA_PUSH_SEND_ERROR',
+          );
           /* Ambiguous network result: do not duplicate a possibly delivered alert. */
         }
       }

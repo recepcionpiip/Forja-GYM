@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.8.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.8.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Entrega de prueba confirmada por el usuario en iPhone bloqueado tras corregir el transporte de Cloudflare. Si ya hay una prueba programada, repetir el toque conserva el mismo aviso. Los errores indican si se alcanzó una cuota, venció la suscripción o falló el servidor.
 
 **Avisos opcionales:** en la app instalada, abrí **Perfil → Avisos del entrenamiento → Activar avisos** y aceptá el permiso del iPhone. Elegí recordatorio tras 15 minutos sin registros y/o aviso al terminar el descanso. **Enviar aviso de prueba** programa uno para 15 segundos después: bloqueá el teléfono para comprobarlo. Requiere iOS 16.4 o posterior, Internet y notificaciones habilitadas; Enfoque puede silenciar o demorar la recepción. No hay contador en vivo en pantalla bloqueada: Live Activities requiere una app nativa. Al tocar un aviso se abre el entrenamiento sin reanudarlo automáticamente.
 

@@ -14,7 +14,7 @@ import {
 export function PushSyncNotice() {
   const [state, setState] = useState(pushSnapshot);
   useEffect(() => subscribePush(() => setState(pushSnapshot())), []);
-  if (!state.enabled || !/No se|Sin conexión|Permiso|venció|offline/i.test(state.status))
+  if (!state.enabled || !/No se|Sin conexión|Permiso|venció|offline|· \d{3}/i.test(state.status))
     return null;
   return (
     <p className="notice" role="status">

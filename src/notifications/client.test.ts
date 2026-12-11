@@ -130,3 +130,14 @@ it('baja fallida conserva credencial para reintentar sin fingir éxito', async (
   expect(store.size).toBe(1);
   expect(subscription.unsubscribe).not.toHaveBeenCalled();
 });
+it('prueba repetida informa que sigue programada y límite real explica la espera', async () => {
+  const client = await import('./client');
+  await client.enablePush({ idle: true, rest: true });
+  vi.mocked(fetch).mockResolvedValueOnce(
+    Response.json({ ok: true, alreadyScheduled: true, scheduledAt: Date.now() + 15000 }),
+  );
+  await client.testPush();
+  expect(client.pushSnapshot().status).toContain('Ya hay una prueba programada');
+  vi.mocked(fetch).mockResolvedValueOnce(Response.json({ code: 'RATE_LIMITED' }, { status: 429 }));
+  await expect(client.testPush()).rejects.toThrow('Esperá un minuto');
+});

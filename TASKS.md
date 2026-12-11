@@ -1,4 +1,10 @@
-# Tareas y estado — FORJA GYM 0.8.0
+# Tareas y estado — FORJA GYM 0.8.1
+
+## Corrección de entrega 0.8.1 — 2026-12-11
+
+Fallo reproducido en workerd real: `redirect: error` lanza TypeError con compatibility_date 2026-12-01 sin flag adicional, antes de contactar al proveedor. Node y los mocks anteriores no detectaban esa diferencia. Transporte corregido a `manual`, conservando bloqueo de redirecciones. Diagnóstico limitado a códigos HTTP/operativos sin headers, cuerpos, endpoints ni claves. El servidor registró respuesta Apple **201**, y el usuario confirmó **recepción de la prueba con el iPhone bloqueado** después del arreglo. No equivale a certificación de cada combinación de Enfoque/conectividad.
+
+Prueba repetida ahora idempotente: conserva alarma pendiente, sin devolver un falso problema de conexión. Errores de cuota, suscripción, reloj y servidor se distinguen por etapa/código. Subdominios Apple admitidos según documentación, manteniendo bloqueo de dominios similares. 390 unitarias y seis recorridos focalizados en WebKit/iPhone y Chromium/iPhone/Android aprobados, incluyendo repetición de prueba y error 429 explícito. Prueba de cifrado/VAPID y construcción de solicitud en runtime Cloudflare real aprobada con claves sintéticas, sin envíos. TypeScript y compilación verificados; publicación de interfaz mejorada en curso. Corrección de entrega ya aplicada en servidor.
 
 ## Avisos 0.8.0 — 2026-12-11
 

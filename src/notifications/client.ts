@@ -1,6 +1,7 @@
 import { PUSH_SERVER } from './config';
 import { deadlines, type Deadlines, type Preferences } from './schedule';
 import type { Session } from '../domain/types';
+import { pushHttpError } from './errors';
 
 const KEY = 'forja-push-v1';
 type State = Preferences & {
@@ -81,9 +82,13 @@ async function request(path: string, method: string, token?: string, data?: unkn
     clearTimeout(timeout);
   }
   if (!response.ok) {
-    if (response.status === 410)
-      throw new Error('La suscripción venció. Desactivá y volvé a activar los avisos.');
-    throw new Error('No se pudo sincronizar el aviso. Verificá la conexión y reintentá.');
+    let code: unknown;
+    try {
+      code = (await response.json()).code;
+    } catch {
+      /* Non-JSON infrastructure failure. */
+    }
+    throw new Error(pushHttpError(path, response.status, code));
   }
   return response.json();
 }
@@ -200,9 +205,11 @@ export async function disablePush() {
 export async function testPush() {
   const state = read();
   if (!state?.enabled) throw new Error('Primero activá los avisos.');
-  await request('/test', 'POST', state.token);
+  const result = await request('/test', 'POST', state.token);
   emit(
-    'Prueba programada para dentro de 15 segundos. Bloqueá el iPhone para comprobar la recepción.',
+    result.alreadyScheduled
+      ? 'Ya hay una prueba programada. Esperá el aviso; no hace falta volver a tocar el botón.'
+      : 'Prueba programada para dentro de 15 segundos. Bloqueá el iPhone para comprobar la recepción.',
   );
 }
 export function changePushPreferences(preferences: Preferences) {

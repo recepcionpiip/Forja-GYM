@@ -30,6 +30,8 @@ jobs:
         run: pnpm test
       - name: Verificar servidor de avisos
         run: pnpm server:check
+      - name: Verificar cifrado y transporte en Cloudflare local
+        run: pnpm test:server:runtime
       - name: Verificar formato
         run: pnpm format:check
       - name: Compilar aplicación y service worker

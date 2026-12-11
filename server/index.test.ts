@@ -178,3 +178,32 @@ it('no entrega avisos viejos si el servidor despierta tarde', async () => {
   await device.alarm();
   expect(fetch).not.toHaveBeenCalled();
 });
+it('usa redirect manual compatible con Workers y nunca sigue un destino redirigido', async () => {
+  await register();
+  await request('/test', 'POST');
+  vi.mocked(fetch).mockResolvedValue(
+    new Response(null, { status: 302, headers: { Location: 'https://private.invalid' } }),
+  );
+  vi.spyOn(Date, 'now').mockReturnValue(now + 15000);
+  await device.alarm();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(vi.mocked(fetch).mock.calls[0][1]).toMatchObject({ redirect: 'manual' });
+  expect((map.get('device') as Device).jobs).toEqual([]);
+});
+it('doble toque de prueba conserva una sola alarma sin devolver error de conexión', async () => {
+  await register();
+  const first = await (await request('/test', 'POST')).json();
+  const repeated = await request('/test', 'POST');
+  expect(repeated.status).toBe(200);
+  expect(await repeated.json()).toMatchObject({
+    alreadyScheduled: true,
+    scheduledAt: first.scheduledAt,
+  });
+  expect((map.get('device') as Device).jobs).toHaveLength(1);
+});
+it('una falla de almacenamiento se informa como servidor, no como datos inválidos', async () => {
+  ctx.storage.put.mockRejectedValueOnce(new Error('storage unavailable'));
+  const response = await request('/device', 'POST', subscription);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toMatchObject({ code: 'STORAGE_ERROR' });
+});
