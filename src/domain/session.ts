@@ -32,10 +32,13 @@ export function prepareSession(
   plan: Plan,
   day: PlanDay,
   history: Session[],
-  readiness: 'good' | 'tired' | 'poor',
+  readiness: 'good' | 'tired' | 'poor' | 'symptoms',
   now = Date.now(),
-): { session: Session | null; warnings: string[] } {
+  options: { allowRecoveryOverride?: boolean } = {},
+): { session: Session | null; warnings: string[]; canOverrideRecovery?: boolean } {
   const warnings: string[] = [];
+  const override = options.allowRecoveryOverride === true;
+  let recoveryRestricted = false;
   if (!Number.isFinite(now)) throw new Error('La fecha de inicio no es válida.');
   if (day.kind !== 'strength') {
     return {
@@ -67,12 +70,24 @@ export function prepareSession(
       'Registraste molestias en las últimas 24 horas. Hoy no se prepara fuerza: detené la actividad dolorosa y buscá orientación profesional antes de retomarla.',
     );
   }
+  if (readiness === 'symptoms') {
+    warnings.push(
+      'Indicás dolor, mareo o malestar. No inicies fuerza; detenete y buscá orientación si los síntomas persisten o son intensos.',
+    );
+    return { session: null, warnings };
+  }
+  if (recentPain) return { session: null, warnings };
   if (readiness === 'poor') {
     warnings.push(
       'Indicás recuperación muy baja. Se propone descanso; sólo actividad suave si te sentís bien y sin dolor.',
     );
   }
-  if (recentPain || readiness === 'poor') return { session: null, warnings };
+  if (readiness === 'poor' && !override)
+    return { session: null, warnings, canOverrideRecovery: true };
+  if (override)
+    warnings.push(
+      'Elegiste entrenar pese a la recomendación de descanso: una serie por ejercicio y al menos RIR 4. No aumentes cargas ni fuerces ante dolor o malestar.',
+    );
 
   const sameDayMuscles = new Set<Muscle>();
   const recentMuscles = new Set<Muscle>();
@@ -99,7 +114,8 @@ export function prepareSession(
   const prepared: SessionExercise[] = [];
   for (const original of day.exercises) {
     const exercise = getExercise(original.exerciseId);
-    if (exercise.primary.some((muscle) => sameDayMuscles.has(muscle))) {
+    if (!override && exercise.primary.some((muscle) => sameDayMuscles.has(muscle))) {
+      recoveryRestricted = true;
       warnings.push(
         `${exercise.name}: se omite porque comparte un músculo principal trabajado hace menos de 24 horas. El intervalo es una precaución, no una medición de recuperación.`,
       );
@@ -107,6 +123,14 @@ export function prepareSession(
     }
 
     const prescription = { ...original };
+    if (override) {
+      prescription.sets = 1;
+      prescription.rir = Math.max(prescription.rir, 4);
+      prescription.reduced = true;
+      prescription.method = 'standard';
+      delete prescription.methodVersion;
+      delete prescription.supersetPartnerId;
+    }
     if (readiness === 'tired') {
       prescription.sets = Math.max(1, Math.ceil(prescription.sets / 2));
       prescription.rir = Math.max(prescription.rir, 4);
@@ -115,21 +139,31 @@ export function prepareSession(
       prescription.sets = Math.min(prescription.sets, 1);
       prescription.rir = Math.max(prescription.rir, 4);
       warnings.push(
-        `${exercise.name}: una serie y al menos RIR 4 por trabajo del mismo músculo principal entre 24 y 48 horas atrás. Ajustá según cómo te sientas; no garantiza recuperación.`,
+        `${exercise.name}: una serie y al menos RIR 4 por trabajo del mismo músculo principal en las últimas 48 horas. Ajustá según cómo te sientas; no garantiza recuperación.`,
       );
     }
 
     const factors = contributions(exercise);
     const requested = prescription.sets;
     while (
+      !override &&
       prescription.sets > 0 &&
       [...factors].some(([muscle, factor]) => volume[muscle] + prescription.sets * factor > cap)
     ) {
       prescription.sets -= 1;
     }
     if (prescription.sets < requested) {
+      recoveryRestricted = true;
       warnings.push(
         `${exercise.name}: ${prescription.sets ? `se ajusta a ${prescription.sets} series` : 'se omite'} para respetar el presupuesto móvil de ${cap} series equivalentes por músculo en siete días, incluido trabajo indirecto. Es una estimación de planificación.`,
+      );
+    }
+    if (
+      override &&
+      [...factors].some(([muscle, factor]) => volume[muscle] + prescription.sets * factor > cap)
+    ) {
+      warnings.push(
+        `${exercise.name}: la sesión voluntaria supera el presupuesto orientativo de siete días. Sigue recomendándose descansar; ese presupuesto no mide tu recuperación real.`,
       );
     }
     if (!prescription.sets) continue;
@@ -156,7 +190,7 @@ export function prepareSession(
     warnings.push(
       'No queda trabajo de fuerza compatible con la recuperación reciente y el presupuesto de volumen. Se propone recuperación o descanso, sin crear una sesión vacía.',
     );
-    return { session: null, warnings };
+    return { session: null, warnings, canOverrideRecovery: !override && recoveryRestricted };
   }
 
   return {
@@ -174,7 +208,9 @@ export function prepareSession(
       difficulty: 0,
       discomfort: '',
       readiness,
+      ...(override ? { recoveryOverride: true } : {}),
     },
     warnings,
+    canOverrideRecovery: !override && recoveryRestricted,
   };
 }

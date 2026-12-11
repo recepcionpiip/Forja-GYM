@@ -199,3 +199,10 @@ Aceptación: catálogo de 69 ejercicios/68 imágenes; integridad de metadatos y 
 - STRETCH-05: miniaturas ampliables, texto accesible y cierre fijo respetando áreas seguras, grafito/azul y vidrio existentes. Imágenes e instrucciones offline. Cambios de rutina/series recalculan el bloque sin tocar datos previos.
 
 Aceptación: selección de torso/piernas/full body y brazos, ningún duplicado, tiempos por lado correctos, exclusiones por limitaciones/dolor, sesión vacía/incompleta y reemplazos; ausencia de cambios en datos y métricas; accesibilidad móvil a 320 px, ampliar/cerrar y guías completas offline. Verificación científica y procedencia en SOURCES.md/EXERCISE_ART.md. Revisión profesional independiente pendiente.
+
+## 0.10.1 — decidir entrenar ante recuperación estimada baja
+
+- FAT-01: conservar recomendación de descanso, con botón explícito «Entrenar igual, con menos series» cuando cansancio declarado, ventana de 24 h o presupuesto estimado impiden preparar trabajo. No cambia la preferencia global.
+- FAT-02: opción voluntaria prepara una serie por ejercicio con RIR mínimo 4, sin cargas sugeridas automáticas, y advierte que puede superar el presupuesto orientativo. No modifica programa/historial y no permite agregar series que anulen esta reducción.
+- FAT-03: separar cansancio de dolor/malestar en la elección inicial. El permiso por cansancio no ignora síntomas actuales o molestias recientes registradas ni permite días de recuperación o ajenos al programa.
+- FAT-04: mostrar durante la sesión la decisión de continuar con volumen reducido; persistirla/exportarla/importarla mediante campo opcional compatible con datos anteriores. Probar inicio voluntario, volver a descansar sin crear borrador, síntomas no anulables y reanudación offline.

@@ -136,6 +136,7 @@ const sessionSchema = z.object({
   difficulty: finite.int().min(0).max(10),
   discomfort: z.string().max(1000),
   readiness: z.enum(['good', 'tired', 'poor']),
+  recoveryOverride: z.boolean().optional(),
 });
 const measure = finite.positive().max(400).optional();
 const date = z

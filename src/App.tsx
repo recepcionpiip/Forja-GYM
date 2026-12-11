@@ -73,7 +73,7 @@ export default function App() {
     [message, setMessage] = useState(''),
     [actionError, setActionError] = useState('');
   const [selectedDay, setSelectedDay] = useState<PlanDay | null>(null),
-    [readiness, setReadiness] = useState<Session['readiness']>('good'),
+    [readiness, setReadiness] = useState<Session['readiness'] | 'symptoms'>('good'),
     [installOpen, setInstallOpen] = useState(false);
   const [reviewIdle, setReviewIdle] = useState(false);
   useEffect(() => {
@@ -259,13 +259,20 @@ export default function App() {
     selectedDay && activePlan && data
       ? prepareSession(activePlan, selectedDay, data.sessions, readiness)
       : null;
-  async function begin() {
-    if (!prepared?.session) {
-      setActionError(prepared?.warnings.join(' ') || 'Hoy priorizá la recuperación.');
+  async function begin(allowRecoveryOverride = false) {
+    if (saving) return;
+    const proposal =
+      selectedDay && activePlan && data
+        ? prepareSession(activePlan, selectedDay, data.sessions, readiness, Date.now(), {
+            allowRecoveryOverride: allowRecoveryOverride && prepared?.canOverrideRecovery === true,
+          })
+        : null;
+    if (!proposal?.session) {
+      setActionError(proposal?.warnings.join(' ') || 'Hoy priorizá la recuperación.');
       setSelectedDay(null);
       return;
     }
-    if (await update((d) => ({ ...d, draft: prepared.session }))) {
+    if (await update((d) => ({ ...d, draft: proposal.session }))) {
       setSelectedDay(null);
       setWorkout(true);
       window.scrollTo(0, 0);
@@ -799,8 +806,13 @@ export default function App() {
                       },
                       {
                         id: 'poor',
-                        label: 'Necesito recuperar',
-                        desc: 'Dolor, malestar o fatiga importante: hoy evitá fuerza.',
+                        label: 'Muy cansado',
+                        desc: 'Fatiga importante, sin dolor ni malestar. Se recomienda descansar.',
+                      },
+                      {
+                        id: 'symptoms',
+                        label: 'Tengo dolor o malestar',
+                        desc: 'Dolor, mareo u otros síntomas: hoy no inicies fuerza.',
                       },
                     ] as const
                   ).map((r) => (
@@ -830,6 +842,22 @@ export default function App() {
                 <button className="button" disabled={saving} onClick={() => void begin()}>
                   {prepared?.session ? 'Comenzar entrenamiento' : 'Volver y recuperar'}
                 </button>
+                {prepared?.canOverrideRecovery && (
+                  <div className="stack">
+                    <p className="muted">
+                      Te recomendamos descansar. Si te sentís en condiciones y no tenés dolor ni
+                      malestar, podés elegir una sesión reducida: una serie por ejercicio y RIR 4
+                      como mínimo. Puede superar el presupuesto semanal orientativo.
+                    </p>
+                    <button
+                      className="button secondary"
+                      disabled={saving}
+                      onClick={() => void begin(true)}
+                    >
+                      Entrenar igual, con menos series
+                    </button>
+                  </div>
+                )}
               </>
             )}
           </div>

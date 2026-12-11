@@ -212,6 +212,7 @@ export interface Session {
   difficulty: number;
   discomfort: string;
   readiness: 'good' | 'tired' | 'poor';
+  recoveryOverride?: boolean;
 }
 export interface Measurement {
   id: string;

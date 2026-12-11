@@ -403,6 +403,13 @@ export default function Workout({
           <p className="muted">Una serie a la vez. Registrá lo que realmente hiciste.</p>
         </div>
       </header>
+      {session.recoveryOverride && (
+        <p className="notice" role="status">
+          Elegiste entrenar pese a la recomendación de descanso. Sesión reducida: una serie por
+          ejercicio y RIR mínimo 4. Puede superar tu presupuesto semanal orientativo. Podés pausar o
+          terminar cuando quieras; detenete si aparece dolor o malestar.
+        </p>
+      )}
       <div className="card session-summary">
         <div>
           <span className="muted">

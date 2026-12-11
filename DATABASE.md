@@ -66,3 +66,7 @@ No hay claves de API ni backend. Datos aislados por origen/navegador; Safari y P
 ## Estiramientos (0.10)
 
 Sin cambios de esquema: las guías y el estado expandido son de presentación, no registros de fuerza. No se guardan como series ni suman volumen/tonelaje. No hay registro de cumplimiento o cronómetro específico de estiramientos en esta versión. En sesiones abiertas se derivan de los IDs reales y series completadas válidas; las molestias inhiben las sugerencias. Historial y respaldos existentes se conservan.
+
+## 0.10.1 — decisión de continuar
+
+`Session.recoveryOverride?: boolean` conserva la decisión voluntaria de entrenar pese a la recomendación de recuperación. Campo opcional validado en IndexedDB y respaldos; los registros previos sin campo mantienen su significado. No cambia schemaVersion. La sesión mantiene la preparación declarada y prescripciones reducidas; el permiso no se aplica a futuras sesiones.

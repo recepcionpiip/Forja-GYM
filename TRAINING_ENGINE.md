@@ -222,3 +222,7 @@ Variante de aducción de pecho, misma familia que aperturas en máquina. Mismo a
 ### Estiramientos al terminar (0.10, diseño previo)
 
 Módulo de lectura derivado del día o de las series realmente completadas. Catálogo separado, sin persistencia nueva ni migración. Se muestran las zonas principales para evitar convertir todo aporte estabilizador en una obligación extra. Se deduplican variantes con cobertura compartida. Tiempos orientativos de 20–30 s por posición/lado y 10 s de transición por guía; una vuelta. Tiempo adicional explícito, fuera del presupuesto ya guardado del plan. No modifica volumen, progresión ni duración registrada; el tiempo real de la sesión sigue bajo control del usuario. Filtrar etiquetas de limitación; bloquear sugerencias ante dolor o notas sin aclaración profesional.
+
+## 0.10.1 — excepción voluntaria de recuperación
+
+Las ventanas 24/48 h y topes móviles son heurísticas orientativas, no una medición de cansancio. La preparación predeterminada conserva sus recortes; una decisión explícita permite una sesión reducida de una serie por ejercicio, RIR >=4, incluso cuando el presupuesto orientativo ya se consumió (aviso explícito). Es una política de producto, no una dosis científicamente validada ni garantía de recuperación. No hay excepción para síntomas actuales o molestias registradas en las últimas 24 h. La selección de cansancio alto se separa de dolor/malestar. Los controles de series adicionales y métodos continúan reconociendo la prescripción reducida.

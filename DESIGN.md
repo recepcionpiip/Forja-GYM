@@ -83,3 +83,7 @@ Conservar el estilo editorial de las guías existentes en ocho imágenes origina
 ### Estiramientos 0.10
 
 Tarjeta final «Estiramientos del día», opcional, con duración adicional visible y grupos principales. Guías en tarjetas compactas con miniatura local, nombre, segundos por lado y expansión mediante el diálogo existente de vidrio y cierre fijo. Estiramientos separados visualmente de las series; sin botones ficticios de completado. Ilustraciones originales, una postura por ejercicio salvo antebrazos (dos posiciones). Mostrar de forma explícita zonas sin opción compatible y pausa de recomendaciones ante molestias.
+
+## 0.10.1 — descanso recomendado y elección
+
+El diálogo inicial conserva la recomendación y agrega una acción secundaria «Entrenar igual, con menos series», con dosis y excepción al presupuesto explícitas. «Muy cansado» se separa de «Tengo dolor o malestar». En la sesión aparece un aviso persistente de la elección; no se pide cambiar el perfil ni borrar entrenamientos para poder continuar.

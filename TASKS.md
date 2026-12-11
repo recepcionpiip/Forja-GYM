@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.10.0
+# Tareas y estado — FORJA GYM 0.10.1
+
+## Elección ante cansancio 0.10.1 — 2026-12-11
+
+Requisitos FAT-01–04 previos al código. Excepción explícita para recuperación/volumen estimados; sesión reducida, avisos persistentes y síntomas separados. Campo opcional de sesión compatible con respaldos previos. 416 unitarias aprobadas, incluyendo decisión, restricciones no anulables, topes, inmutabilidad y persistencia. Pruebas móviles y publicación en curso.
 
 ## Estiramientos 0.10.0 — 2026-12-11
 

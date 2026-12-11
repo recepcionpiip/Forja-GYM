@@ -72,3 +72,7 @@ Superseries: módulo de dominio `supersets.ts` valida pareja, transformación at
 ## Cierre con estiramientos (0.10)
 
 `domain/stretching.ts` contiene catálogo y funciones puras de selección/duración, independientes del motor de fuerza. `StretchingCard` consume esa selección en Rutinas y Workout, con modal `MovementDialog` compartido con las guías de ejercicios. Los WebP de `public/stretch-art/` entran en el precache estático. La selección se recalcula desde el perfil y día/sesión actuales; no hace solicitudes externas ni modifica planes.
+
+## 0.10.1 — elección de recuperación
+
+`prepareSession` devuelve `canOverrideRecovery` y acepta una opción explícita `allowRecoveryOverride`. Recalcula restricciones al iniciar. La UI separa síntomas actuales (estado transitorio, nunca genera sesión) de cansancio alto, ofrece la excepción sólo ante restricciones de recuperación y muestra el estado guardado al retomar. El dominio sigue rechazando síntomas y días inválidos incluso si recibe la opción directamente.
