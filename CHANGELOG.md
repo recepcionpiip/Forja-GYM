@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-12-11
 
-Agrega ocho ejercicios de abdominales con ilustraciones originales locales, instrucciones, niveles y limitaciones. Disponibles en biblioteca, generación y alternativas compatibles sin repetir ejercicios del día. Plancha lateral: registrar segundos totales de ambos lados; alternos: cada toque/lado cuenta una repetición. Indicaciones visibles en guía y entrenamiento. Mantiene volumen y programas guardados. Investigación y procedencia documentadas; publicación pendiente de verificaciones funcionales.
+Agrega ocho ejercicios de abdominales con ilustraciones originales locales, instrucciones, niveles y limitaciones. Disponibles en biblioteca, generación y alternativas compatibles sin repetir ejercicios del día. Plancha lateral: registrar segundos totales de ambos lados; alternos: cada toque/lado cuenta una repetición. Indicaciones visibles en guía y entrenamiento. Mantiene volumen y programas guardados. Investigación y procedencia documentadas. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48816911043) tras [398 unitarias y 111 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48815917210). Versión pública, catálogo completo y 68 imágenes verificados offline y a 320 px.
 
 ## 0.8.4 — 2026-12-11
 
