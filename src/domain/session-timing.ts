@@ -1,5 +1,6 @@
 import { localDate, sessionSeconds } from './metrics';
 import type { Session } from './types';
+import { reconcileInactivity } from './inactivity';
 
 export interface SessionTiming {
   minutes: number;
@@ -42,6 +43,7 @@ export function correctSessionTiming(
 
 export function finishSession(session: Session, timing?: SessionTiming, now = Date.now()): Session {
   if (session.status === 'finished') throw new Error('La sesión ya está finalizada.');
+  session = reconcileInactivity(session, now);
   if (!session.exercises.some((e) => e.sets.some((s) => s.completed)))
     throw new Error('Completá al menos una serie antes de finalizar.');
   if (timing) return correctSessionTiming(session, timing, now);

@@ -11,6 +11,12 @@ import {
 const NOW = Date.parse('2026-12-11T15:00:00Z');
 const draft = () => ({ ...protocolFixture(NOW).draft!, lastActivityAt: NOW, elapsedSeconds: 120 });
 describe('pausa automática por inactividad', () => {
+  it('finalizar justo al volver también reconcilia aunque el intervalo no haya ejecutado', () => {
+    const s = draft();
+    s.exercises[0].sets[0].completed = true;
+    s.exercises[0].sets[0].reps = 10;
+    expect(() => finishSession(s, undefined, NOW + 20 * 60000)).toThrow('Revisá');
+  });
   it('mantiene actividad a 14:59 y pausa exactamente a 15:00', () => {
     const s = draft();
     expect(reconcileInactivity(s, NOW + INACTIVITY_MS - 1)).toBe(s);

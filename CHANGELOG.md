@@ -2,7 +2,7 @@
 
 ## 0.7.5 — 2026-12-11
 
-Pausa automática a los 15 minutos sin registrar datos de entrenamiento, aviso para continuar o revisar y terminar, y exclusión del tiempo posterior incluso al reabrir tras suspensión de iOS. Conserva series, marcas en respaldos y pausas manuales. Borradores antiguos empiezan a vigilarse sin recortar tiempo previo. No finaliza ni envía notificaciones externas. 350 unitarias y nueve recorridos nuevos de inactividad aprobados, además de regresión de entrenamiento/duración. Publicación pendiente.
+Pausa automática a los 15 minutos sin registrar datos de entrenamiento, aviso para continuar o revisar y terminar, y exclusión del tiempo posterior incluso al reabrir tras suspensión de iOS. Conserva series, marcas en respaldos y pausas manuales. Borradores antiguos empiezan a vigilarse sin recortar tiempo previo. No finaliza ni envía notificaciones externas. 351 unitarias y nueve recorridos nuevos de inactividad aprobados, además de regresión de entrenamiento/duración. Publicación pendiente.
 
 ## 0.7.4 — 2026-12-11
 
