@@ -2,7 +2,7 @@
 
 ## 0.8.0 — 2026-12-11
 
-Avisos push opcionales de inactividad y descanso terminado mediante Cloudflare Workers Free. Permiso y preferencias en Perfil, aviso de prueba, desactivación y cancelación de alarmas al pausar/finalizar. Credenciales fuera del respaldo; no envía datos deportivos. Mensajes caducan y las revisiones protegen contra solicitudes antiguas. Tocar un aviso abre la sesión sin reanudarla automáticamente. El contador vivo de pantalla bloqueada requiere una app nativa y no está implementado. Validación y estado de publicación en TASKS.md.
+Avisos push opcionales de inactividad y descanso terminado mediante Cloudflare Workers Free. Permiso y preferencias en Perfil, aviso de prueba, desactivación y cancelación de alarmas al pausar/finalizar. Credenciales fuera del respaldo; no envía datos deportivos. Mensajes caducan y las revisiones protegen contra solicitudes antiguas. Tocar un aviso abre la sesión sin reanudarla automáticamente. El contador vivo de pantalla bloqueada requiere una app nativa y no está implementado. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48790416835), con [383 unitarias y 93 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48789450579), API HTTPS y PWA offline verificadas. Entrega real en iPhone pendiente de permiso y prueba física; detalles y límites de validación en TASKS.md.
 
 ## 0.7.5 — 2026-12-11
 
