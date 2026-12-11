@@ -1,5 +1,9 @@
 # Diseño FORJA GYM
 
+## Avisos 0.8
+
+Tarjeta accesible en Perfil con dos preferencias independientes, explicación de datos compartidos y botón Activar avisos que solicita permiso desde el toque. Estado real, errores recuperables, prueba con 15 segundos para bloquear el teléfono y Desactivar avisos. Se mantiene grafito/azul y controles de vidrio. Problemas de sincronización también visibles durante entrenamiento. No ofrecer un contador nativo de pantalla bloqueada ni confundir permiso otorgado con entrega comprobada.
+
 ## Pausa por inactividad 0.7.5
 
 Aviso persistente «¿Seguís entrenando?» en entrenamiento y otras pestañas cuando transcurren 15 minutos sin registros. Acciones grandes: «Seguir entrenando» y «Revisar y terminar». Se explica que el exceso no suma tiempo y las series se conservan. Terminar presenta los minutos contabilizados y el fin de referencia en la pausa, ambos revisables, sin anunciar que se conoce el fin real. Una pausa manual conserva su aviso habitual. No requiere permiso de notificaciones.

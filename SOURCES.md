@@ -223,3 +223,14 @@ Corrección de registro motivada por el caso del usuario: sesión abierta por ol
 ## Inactividad 0.7.5 — 2026-12-11
 
 Umbral de 15 minutos solicitado por el usuario para prevenir sesiones olvidadas. No es una regla científica. La pausa se reconcilia con marcas persistidas cuando el navegador vuelve a ejecutar; no se promete ejecución puntual ni notificaciones con iOS suspendido.
+
+## Avisos 0.8 — consulta 2026-12-11
+
+- [WebKit: Web Push para apps de pantalla de inicio](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/): iOS 16.4+, permiso desde interacción y presentación en pantalla bloqueada sujeta a ajustes/Enfoque.
+- [Cloudflare: precios de Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/): Free admite SQLite; exceder cuota Free causa fallos, sin contratar plan pago. Se verificó cuenta conectada con suscripciones Free y precio cero.
+- [Cloudflare: alarmas](https://developers.cloudflare.com/durable-objects/api/alarms/): una alarma por objeto, ejecución al menos una vez. Motiva agenda persistente e idempotencia.
+- [Cloudflare: límites de solicitudes](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/): límites aproximados por ubicación; no equivalen a defensa completa contra abuso distribuido.
+- [Biblioteca WebCrypto Web Push](https://github.com/block65/webcrypto-web-push): implementación MIT de AES128GCM/VAPID compatible con Workers y Apple; se utiliza versión 2.0.0.
+- [Apple: Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities): requiere extensión WidgetKit/SwiftUI y ActivityKit. Esta PWA no ofrece contador vivo de pantalla bloqueada; sí aviso push de fin de descanso.
+
+Límites de 17 min por agenda, 120 intentos/día, 30 días de retención y TTL son políticas operativas de FORJA, no reglas de entrenamiento. Pruebas emuladas no certifican recepción física en iPhone.

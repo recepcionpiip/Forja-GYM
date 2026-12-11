@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.7.5
+# Tareas y estado — FORJA GYM 0.8.0
+
+## Avisos 0.8.0 — 2026-12-11
+
+PUSH-01/05 y LOCK-01 definidos antes de implementar. Servidor Workers Free + SQLite Durable Objects publicado, claves VAPID privadas en Secrets. Perfil con opt-in, dos preferencias, prueba y baja; sólo suscripción y horarios salen del teléfono. Revisiones y cola persistente evitan sobrescrituras; pausa local conserva autoridad. Live Activities nativo fuera del alcance PWA. Verificación HTTPS del backend: clave pública, CORS, autenticación, suscripción sintética eliminada, cancelaciones/revisiones y rechazo de campos personales aprobados. 383 pruebas unitarias, TypeScript cliente/servidor, compilación y seis recorridos nuevos de interfaz en iPhone/WebKit, iPhone/Chromium y Android/Chromium; nueve regresiones de inactividad aprobadas. Proveedor/permiso simulados sólo en pruebas; WebKit keepalive no admite interceptación Playwright, por lo que el test simula ese transporte en fetch. Publicación frontend en curso; entrega real en iPhone bloqueado pendiente de permiso/prueba en el dispositivo del usuario.
 
 ## Inactividad 0.7.5 — 2026-12-11
 

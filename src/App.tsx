@@ -44,6 +44,8 @@ import Library from './components/Library';
 import Progress from './components/Progress';
 import AppUpdate from './components/AppUpdate';
 import IdleSessionNotice from './components/IdleSessionNotice';
+import PushSettings, { PushSyncNotice } from './components/PushSettings';
+import { disablePush } from './notifications/client';
 import { recordSessionActivity, resumeSession } from './domain/inactivity';
 type Tab = 'home' | 'routines' | 'exercises' | 'progress' | 'profile';
 const nav = [
@@ -74,6 +76,29 @@ export default function App() {
     [readiness, setReadiness] = useState<Session['readiness']>('good'),
     [installOpen, setInstallOpen] = useState(false);
   const [reviewIdle, setReviewIdle] = useState(false);
+  useEffect(() => {
+    const openNotification = () => {
+      if (location.hash !== '#entrenamiento') return;
+      setTab('home');
+      setWorkout(true);
+      setEditing(false);
+      history.replaceState(null, '', location.pathname + location.search);
+    };
+    const message = (event: MessageEvent) => {
+      if (event.data?.type === 'FORJA_OPEN_WORKOUT') {
+        setTab('home');
+        setWorkout(true);
+        setEditing(false);
+      }
+    };
+    openNotification();
+    window.addEventListener('hashchange', openNotification);
+    navigator.serviceWorker?.addEventListener('message', message);
+    return () => {
+      window.removeEventListener('hashchange', openNotification);
+      navigator.serviceWorker?.removeEventListener('message', message);
+    };
+  }, []);
   const importRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -349,6 +374,12 @@ export default function App() {
       )
     )
       return;
+    try {
+      await disablePush();
+    } catch (e) {
+      notifyError(e);
+      return;
+    }
     if (await update(() => emptyData())) {
       go('home');
       setMessage('Tus datos personales fueron eliminados.');
@@ -425,6 +456,7 @@ export default function App() {
         ))}
       </nav>
       <main id="main" className="main-content">
+        {workout && <PushSyncNotice />}
         {!workout && data.draft?.idlePausedAt !== undefined && (
           <IdleSessionNotice
             disabled={saving}
@@ -600,8 +632,9 @@ export default function App() {
                   <ShieldCheck size={23} />
                 </div>
                 <p className="muted">
-                  Tu información se guarda en este navegador. Sin cuenta, sin telemetría ni envío a
-                  servidores. Exportá respaldos: el navegador puede borrar el almacenamiento.
+                  Tu información se guarda en este navegador. Sin cuenta ni telemetría. Si activás
+                  avisos, sólo se envían la suscripción y sus horarios al servidor. Exportá
+                  respaldos: el navegador puede borrar el almacenamiento.
                 </p>
                 <button className="button secondary" onClick={exportData}>
                   <Download size={18} /> Exportar respaldo
@@ -646,6 +679,7 @@ export default function App() {
                 <p className="fine-print">Biblioteca original · Sin APIs pagas</p>
               </section>
             </div>
+            <PushSettings />
             <AppUpdate
               blocked={
                 saving
@@ -739,8 +773,8 @@ export default function App() {
                   Exportá e importá tu respaldo.
                 </div>
                 <p className="fine-print">
-                  El cronómetro conserva su hora de fin en segundo plano; no se garantizan sonidos
-                  ni avisos con la app cerrada.
+                  El cronómetro conserva su hora de fin en segundo plano. Podés activar los avisos
+                  de descanso en Perfil; requieren Internet y permiso de notificaciones.
                 </p>
               </>
             ) : (

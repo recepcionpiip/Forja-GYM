@@ -1,7 +1,7 @@
 {
   "name": "forja-gym",
   "private": true,
-  "version": "0.7.5",
+  "version": "0.8.0",
   "packageManager": "pnpm@11.25.0",
   "type": "module",
   "scripts": {
@@ -12,6 +12,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:pwa": "node scripts/check-pwa.mjs",
+    "server:check": "tsc -p server/tsconfig.json",
+    "server:dev": "wrangler dev --config server/wrangler.jsonc --port 8787",
+    "server:deploy": "wrangler deploy --config server/wrangler.jsonc",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -22,6 +25,8 @@
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0",
+    "@cloudflare/workers-types": "^5.20261208.1",
     "@playwright/test": "^1.57.0",
     "@tailwindcss/vite": "^4.1.0",
     "@types/node": "^24.0.0",
@@ -33,6 +38,7 @@
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.3",
     "vite": "^7.2.0",
-    "vitest": "^3.2.0"
+    "vitest": "^3.2.0",
+    "wrangler": "^4.172.1"
   }
 }

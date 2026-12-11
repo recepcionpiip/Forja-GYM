@@ -28,6 +28,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Pruebas de dominio y persistencia
         run: pnpm test
+      - name: Verificar servidor de avisos
+        run: pnpm server:check
       - name: Verificar formato
         run: pnpm format:check
       - name: Compilar aplicación y service worker

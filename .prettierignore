@@ -5,3 +5,5 @@ artifacts
 test-results
 playwright-report
 pnpm-lock.yaml
+.wrangler
+.dev.vars*

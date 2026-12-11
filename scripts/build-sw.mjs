@@ -43,6 +43,8 @@ self.addEventListener('fetch',event=>{
  if(request.mode==='navigate'){event.respondWith(match(new URL('./index.html',self.registration.scope)).then(cached=>cached||fetch(request,{cache:'no-store'})));return;}
  if(!ASSETS.some(asset=>new URL(asset,self.registration.scope).href===url.href))return;
  event.respondWith(match(request).then(cached=>cached||fetch(request)));
-});`,
+});` +
+    '\n' +
+    (await readFile(new URL('./push-sw.js', import.meta.url), 'utf8')),
 );
 console.log(`Service worker ${version}: ${assets.length} archivos locales precacheados.`);

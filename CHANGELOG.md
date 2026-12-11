@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.8.0 — 2026-12-11
+
+Avisos push opcionales de inactividad y descanso terminado mediante Cloudflare Workers Free. Permiso y preferencias en Perfil, aviso de prueba, desactivación y cancelación de alarmas al pausar/finalizar. Credenciales fuera del respaldo; no envía datos deportivos. Mensajes caducan y las revisiones protegen contra solicitudes antiguas. Tocar un aviso abre la sesión sin reanudarla automáticamente. El contador vivo de pantalla bloqueada requiere una app nativa y no está implementado. Validación y estado de publicación en TASKS.md.
+
 ## 0.7.5 — 2026-12-11
 
 Pausa automática a los 15 minutos sin registrar datos de entrenamiento, aviso para continuar o revisar y terminar, y exclusión del tiempo posterior incluso al reabrir tras suspensión de iOS. Conserva series, marcas en respaldos y pausas manuales. Borradores antiguos empiezan a vigilarse sin recortar tiempo previo. No finaliza ni envía notificaciones externas. [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48782884035): 351 unitarias y 87 recorridos funcionales. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48783712538) y verificada en HTTPS/offline: retorno tardío con corte exacto, aviso persistente y continuación sin sumar pausa ni perder cargas. Prueba física con suspensión real de iOS pendiente.

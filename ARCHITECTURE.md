@@ -1,8 +1,16 @@
 # Arquitectura
 
-React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-first. El motor es una biblioteca de funciones puras independiente de React y de IndexedDB. Sin autenticación ni APIs pagas.
+React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-first. El motor es una biblioteca de funciones puras independiente de React y de IndexedDB. Sin cuentas de usuario ni APIs pagas; avisos remotos opcionales con credencial por dispositivo.
 
 ## Capas y contratos
+
+Avisos 0.8: `src/notifications/` deriva sólo vencimientos desde el último borrador guardado. Configuración/credencial aleatoria de 256 bits en localStorage separado de AppData, cola persistente de última revisión y solicitudes serializadas con keepalive. Reintento cada 30 segundos mientras la app ejecuta y en online/visibilitychange/pagehide; el servidor no depende de estos intervalos para disparar. Permiso solicitado desde el toque antes de cualquier espera. La suscripción se publica sólo tras permiso explícito.
+
+`server/` despliega en Workers Free con un Durable Object SQLite por hash SHA-256 de credencial. Bearer no se almacena en servidor. CORS fijo; destinos push HTTPS limitados a Apple, FCM y Mozilla, redirecciones bloqueadas. Cuerpos ≤4 KiB, esquemas estrictos, revisión creciente, altas limitadas por IP en el borde (sin almacenar IP en la base), solicitudes por dispositivo y máximo 120 intentos de avisos/día. La credencial es una capacidad secreta; no se publica/exporta.
+
+Una alarma ejecuta el vencimiento más próximo entre inactividad, descanso, prueba y expiración. Eventos marcados antes del envío evitan repeticiones por reejecución; 429/5xx explícitos se reintentan como máximo dos veces dentro de vigencia. Resultados de red ambiguos no se reintentan. No garantiza entrega exactamente una vez ni horario exacto. TTL 60 s descanso/prueba y 300 s inactividad. Destinos 404/410 y suscripciones inactivas 30 días se eliminan. AES128GCM/VAPID mediante `@block65/webcrypto-web-push`, claves en Cloudflare Secrets. Sin logs de aplicación ni telemetría propia.
+
+`scripts/push-sw.js` se incorpora al worker de caché: cada push muestra una notificación visible; el toque enfoca/abre sólo el scope propio y consulta el borrador. El servidor nunca modifica sesiones ni afirma una pausa ya persistida. IndexedDB reconcilia la inactividad al volver. Live Activities/contador nativo de pantalla bloqueada queda fuera de la PWA.
 
 Inactividad 0.7.5: inactivity.ts reconcilia sesiones activas usando lastActivityAt + 15 minutos (nunca antes de runningSince). Conserva el tiempo acumulado y suma sólo hasta el corte, fija idlePausedAt y elimina runningSince/restEndsAt. useAppData reconcilia al cargar/importar, cada segundo y en focus/pageshow/visibilitychange, escribiendo únicamente al cambiar estado. Las marcas se guardan junto con datos reales; eventos visuales y navegación no cuentan. App registra cambios de sesión/caminata vinculada; entradas tardías conservan datos pero no reactivan el reloj. Resume explícito limpia el aviso y comienza un tramo nuevo; doble toque no resetea una sesión ya activa. Finalización de pausa automática pasa por revisión de minutos/fin, usando el corte como referencia editable. Sin push, alarmas de fondo ni temporizadores del service worker.
 
@@ -45,7 +53,7 @@ Entidades con UUID y fechas ISO. Agregar adaptador remoto opt-in, cola outbox, r
 
 ## Seguridad y ciclo de vida
 
-Importación validada íntegramente antes del reemplazo. React escapa texto; sin HTML arbitrario. Service worker sólo cachea recursos del mismo origen; actualización versionada, sin telemetría. Borradores escritos al editar, cronómetro por fecha absoluta. HTTPS en producción y localhost en desarrollo. El servidor no recibe datos personales.
+Importación validada íntegramente antes del reemplazo. React escapa texto; sin HTML arbitrario. Service worker sólo cachea recursos del mismo origen; actualización versionada, sin telemetría propia. Borradores escritos al editar, cronómetro por fecha absoluta. HTTPS en producción y localhost en desarrollo. El backend opcional recibe identificadores de suscripción y horarios, nunca perfil ni registros deportivos; Cloudflare y el proveedor push procesan metadatos de transporte necesarios.
 
 ## Verificación
 

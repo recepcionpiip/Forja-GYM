@@ -134,7 +134,18 @@ Aceptación: planes de niveles/objetivos/tiempos diferentes, recuperación y res
 
 ## Límites y siguientes entregas
 
-Biblioteca semilla menor a 200 ejercicios, ampliable; contenido redactado originalmente, sin medios externos de licencia incierta. Revisión por profesional del ejercicio pendiente. Sin backend, sincronización, diagnóstico, nutrición prescriptiva, wearables ni IA generativa. El estado exacto de las funciones y pruebas se mantiene en TASKS.md.
+## Ampliación 0.8 — avisos opcionales (requisitos previos, 2026-12-11)
+
+- PUSH-01: activación explícita en Perfil y permiso del sistema desde un toque. iPhone requiere la PWA instalada e iOS 16.4 o posterior. Mostrar estado real, prueba de aviso y desactivación. Sin permiso no se envía información al servidor.
+- PUSH-02: servidor gratuito Cloudflare Workers + Durable Objects SQLite. Almacenar sólo suscripción push, credencial aleatoria y vencimientos; nunca perfil, series, pesos, fotos ni datos médicos. Credenciales fuera de respaldos personales. Eliminar suscripción y alarmas al desactivar/borrar datos.
+- PUSH-03: programar recordatorio a los 15 minutos desde la última actividad y aviso de descanso terminado. Reprogramar ante actividad y cambios del descanso; cancelar al pausar, terminar o descartar. Revisiones crecientes impiden que solicitudes antiguas reviertan cancelaciones. Actualizaciones fallidas se muestran y reintentan al recuperar conexión.
+- PUSH-04: el servidor recuerda; IndexedDB sigue siendo autoridad de la sesión y reconcilia la pausa al volver. Texto sin afirmar que el dispositivo recibió/guardó una pausa. Mensajes caducan, no se repiten indefinidamente. No garantizar horario exacto ni recepción sin Internet o con permisos/Enfoque restrictivos.
+- PUSH-05: al tocar una notificación abrir la sesión existente, sin crear ni reanudar automáticamente. Ningún permiso ni solicitud de prueba simulados en producción. Validar origen, cuerpos, autenticación por dispositivo, destinos push HTTPS permitidos, límites de envío y caducidad.
+- LOCK-01: la PWA ofrece un aviso al terminar el descanso; no implementa un contador vivo en pantalla bloqueada. Live Activities exige componente nativo iOS con ActivityKit/WidgetKit, fuera de esta entrega.
+
+Aceptación: pruebas de autenticación, validación, alarmas independientes, revisiones, cancelación, caducidad, reintentos y suscripción expirada; opt-in/denegación/desactivación, persistencia local sin datos personales remotos, navegación al toque y fallas de red. Compilación y pruebas PWA anteriores intactas. Verificación real de entrega con iPhone bloqueado requiere activación y permiso del propietario del teléfono; se documentará separadamente de pruebas automatizadas.
+
+Biblioteca semilla menor a 200 ejercicios, ampliable; revisión profesional pendiente. Backend opcional exclusivo de avisos, sin sincronización deportiva, diagnóstico, nutrición prescriptiva, wearables ni IA generativa. El estado exacto de funciones y pruebas se mantiene en TASKS.md.
 
 ## Ampliación 0.5 — superseries y tempo (requisitos previos)
 

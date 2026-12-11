@@ -1,0 +1,29 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "forja-gym-notifications",
+  "account_id": "38a9e364eb989267c85043a4d66270a5",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "ratelimits": [
+    {
+      "name": "REGISTER_LIMIT",
+      "namespace_id": "80611201",
+      "simple": { "limit": 5, "period": 60 },
+    },
+    {
+      "name": "DEVICE_LIMIT",
+      "namespace_id": "80611202",
+      "simple": { "limit": 120, "period": 60 },
+    },
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://recepcionpiip.github.io",
+    "VAPID_SUBJECT": "https://recepcionpiip.github.io/Forja-GYM/",
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "DEVICES", "class_name": "NotificationDevice" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["NotificationDevice"] }],
+}

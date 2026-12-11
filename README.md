@@ -2,7 +2,11 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.7.5**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.8.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+**Avisos opcionales:** en la app instalada, abrí **Perfil → Avisos del entrenamiento → Activar avisos** y aceptá el permiso del iPhone. Elegí recordatorio tras 15 minutos sin registros y/o aviso al terminar el descanso. **Enviar aviso de prueba** programa uno para 15 segundos después: bloqueá el teléfono para comprobarlo. Requiere iOS 16.4 o posterior, Internet y notificaciones habilitadas; Enfoque puede silenciar o demorar la recepción. No hay contador en vivo en pantalla bloqueada: Live Activities requiere una app nativa. Al tocar un aviso se abre el entrenamiento sin reanudarlo automáticamente.
+
+Cloudflare Workers Free conserva sólo suscripción push, vencimientos y controles de entrega; los datos de entrenamiento siguen locales. Sincroniza tras guardar, reintenta al recuperar conexión y cancela al pausar/terminar/descartar. Si una cancelación no pudo llegar por falta de red, puede recibirse el recordatorio anterior; el mensaje no afirma que la sesión terminó. Desactivar avisos/borrar datos elimina la suscripción remota y requiere conexión si fue activada. La suscripción expira tras 30 días sin actualizar horarios. Los avisos no sincronizan entrenamientos entre dispositivos.
 
 La sesión se pausa automáticamente tras **15 minutos sin registrar actividad**. Aparece «¿Seguís entrenando?» con **Seguir entrenando** o **Revisar y terminar**. Conserva series y excluye el tiempo posterior al vencimiento; continuar empieza un nuevo tramo. Si iOS suspendió la app, aplica la pausa al volver/reabrir con las marcas guardadas; no garantiza alertas en la pantalla bloqueada. Navegar o mirar la guía no reinicia el plazo. Los borradores anteriores sin marca empiezan a vigilarse al actualizar, sin recortar su tiempo pasado.
 
@@ -151,7 +155,7 @@ El motor y el catálogo residen en `src/domain/`; la persistencia se concentra e
 
 - Biblioteca inicial ampliable; llegar a más de 200 ejercicios y obtener revisión profesional independiente permanece pendiente. Las instrucciones son originales y no se importan imágenes protegidas.
 - El motor utiliza reglas y autoinforme; no observa técnica, diagnostica fatiga ni garantiza resultados. No cubre programación clínica, rehabilitación o competición especializada.
-- No hay backend, sincronización, cuentas, cifrado propio, fusión de cambios concurrentes ni integración con dispositivos de salud. Web Locks bloquea una segunda pestaña editora cuando la plataforma lo permite.
+- Hay un backend opcional exclusivo de avisos, sin sincronización de entrenamientos, cuentas de usuario, fusión de cambios concurrentes ni integración con dispositivos de salud. Web Locks bloquea una segunda pestaña editora cuando la plataforma lo permite.
 - La adaptación implementada cubre doble progresión, recortes por recuperación/volumen y descarga revisable. La periodización competitiva y el aumento automático de volumen a largo plazo están pendientes; el objetivo secundario sólo ajusta cardio compatible.
 - Las fotografías opcionales se guardan localmente; no se hace análisis de composición corporal ni procesamiento inteligente de imágenes.
 - PWA offline depende de una carga inicial completa y almacenamiento disponible. La instalación y uso diario en iPhone/Android físicos requieren validación manual; las pruebas de navegador no constituyen certificación de dispositivos.

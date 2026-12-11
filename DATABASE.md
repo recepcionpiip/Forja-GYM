@@ -1,5 +1,9 @@
 # Estructura de datos v1
 
+0.8 no cambia AppData ni el esquema de respaldos. `localStorage['forja-push-v1']` es exclusivo del dispositivo: enabled, preferencias idle/rest, token aleatorio, revisión monotónica, último objetivo y solicitud pendiente. No se exporta/importa con datos personales ni se comparte entre celulares. Borrar datos primero cancela la suscripción remota (requiere conexión cuando existe).
+
+Durable Object SQLite: registro `device` con endpoint/keys de suscripción, revisión, jobs `{kind,at,due,attempts}`, expiración, últimas 64 claves de envío y contador diario. Ningún nombre, ID de sesión, ejercicio, carga, imagen, email ni dato médico. Hash del bearer como nombre del objeto, sin guardar el bearer. Alarmas sólo hasta 17 minutos desde solicitud (margen de reloj); suscripción expira a 30 días sin actualización de horarios. Sin réplicas de AppData ni sincronización. Claves VAPID permanecen en Secrets, fuera del repositorio.
+
 0.7.5: Session incorpora lastActivityAt e idlePausedAt opcionales, números finitos no negativos en milisegundos UTC. El primero registra interacción y el segundo el corte por inactividad. Respaldo/exportación los conservan. Esquema 1 compatible: borrador activo sin lastActivityAt comienza vigilancia al cargar/importar sin inferir actividad histórica; sesiones terminadas no se migran. Pausa automática elimina runningSince/restEndsAt; continuar limpia idlePausedAt, finalizar también. No se altera el registro de series.
 
 0.7.4: corrección explícita de elapsedSeconds y finishedAt sobre Session existente; startedAt y ejercicios se conservan. Se reutiliza el esquema 1 y los respaldos sin nuevos campos. El historial sigue siendo único por ID. La duración editada debe ser positiva, finita, <=604800 segundos y caber entre inicio y fin; fin no futuro. El instante de corrección no reemplaza el instante de entrenamiento.
