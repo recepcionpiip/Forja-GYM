@@ -210,3 +210,7 @@ No cambia prescripciones, volumen ni progresión. El umbral de 180 minutos y el 
 ## Inactividad 0.7.5
 
 Quince minutos sin registros es una política de interfaz solicitada por el usuario, no un indicador de fatiga ni una prescripción de descansos. No modifica series, cargas ni recuperación; el usuario confirma el fin real al terminar una sesión pausada automáticamente.
+
+### Ampliación de abdominales 0.9 (diseño previo)
+
+Ocho variantes adicionales amplían opciones, no la dosis del programa. Las planchas laterales registran segundos totales de ambos lados dentro de una serie; repartir el objetivo por igual evita duplicar el tiempo estimado. Los alternos cuentan cada toque/lado como una repetición. Esta convención de registro, niveles y etiquetas de limitaciones son decisiones conservadoras de producto, no una prescripción clínica. Músculo principal abdominales; las planchas apoyadas también contabilizan hombros y glúteos como secundarios. Se mantienen compatibilidad por unidad, tope de volumen y reserva temporal. No migrar planes históricos ni forzar cambios por variedad.

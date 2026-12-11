@@ -75,3 +75,7 @@ Superseries: bloque opcional antes de ejercicios, nombres A/B y próximo paso ac
 ## Entrada móvil 0.5.1
 
 Peso vacío con placeholder 0; el placeholder no es un dígito que haya que borrar. Al tocar un campo de serie se selecciona su contenido. Se usa texto con teclado decimal/numérico, rol spinbutton y flechas accesibles: Safari no selecciona de forma fiable inputs de tipo number. El texto de edición se mantiene separado del número para poder borrar y escribir decimales con coma o punto. Al perder foco se normaliza; peso/repeticiones cero quedan vacíos y RIR cero se muestra como 0. Letras y separadores repetidos se rechazan sin reemplazar el valor.
+
+### Abdominales 0.9 (criterios previos)
+
+Conservar el estilo editorial de las guías existentes en ocho imágenes originales. Isométricos: una postura mantenida; ejercicios dinámicos: dos posiciones. Mostrar una indicación de conteo junto a los datos de la sesión y en la guía (cada toque/lado es una repetición; planchas laterales: segundos totales de ambos lados). No cargar imágenes externas ni confundir el color muscular orientativo con una medida fisiológica.

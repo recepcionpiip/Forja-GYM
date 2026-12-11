@@ -2,8 +2,45 @@
 export interface ExerciseGuide {
   captions: readonly string[];
   note?: string;
+  counting?: string;
 }
 export const exerciseGuides: Record<string, ExerciseGuide> = {
+  crunch: {
+    captions: ['Posición inicial', 'Elevación corta del tronco'],
+    note: 'Despegá sólo los omóplatos. No te sientes ni tires del cuello.',
+  },
+  'reverse-crunch': {
+    captions: ['Rodillas flexionadas', 'Pequeña elevación de la pelvis'],
+    note: 'La cabeza y los hombros siguen apoyados; evitá balancear las piernas.',
+  },
+  'heel-taps': {
+    captions: ['Un lado', 'Lado contrario'],
+    counting: 'Cada toque cuenta como 1 repetición. Repartí el total entre ambos lados.',
+  },
+  'bicycle-crunch': {
+    captions: ['Preparación', 'Giro hacia la rodilla contraria'],
+    note: 'Alterná el giro hacia ambos lados; no hace falta tocar la rodilla con el codo.',
+    counting: 'Cada lado cuenta como 1 repetición. Repartí el total entre ambos lados.',
+  },
+  'side-plank-knees': {
+    captions: ['Sostén con rodillas apoyadas'],
+    counting:
+      'Registrá segundos totales de ambos lados: 30 s = 15 s por lado. Ambos lados forman 1 serie.',
+  },
+  'side-plank': {
+    captions: ['Sostén lateral'],
+    counting:
+      'Registrá segundos totales de ambos lados: 30 s = 15 s por lado. Ambos lados forman 1 serie.',
+  },
+  'hollow-hold-tuck': {
+    captions: ['Sostén con rodillas flexionadas'],
+    counting: 'Registrá segundos manteniendo la postura, no repeticiones.',
+    note: 'Respirá con normalidad y mantené la espalda baja apoyada.',
+  },
+  'plank-shoulder-taps': {
+    captions: ['Toque al hombro contrario', 'Alterná la mano'],
+    counting: 'Cada toque cuenta como 1 repetición. Repartí el total entre ambos lados.',
+  },
   'goblet-squat': {
     captions: ['De pie', 'Descenso'],
   },

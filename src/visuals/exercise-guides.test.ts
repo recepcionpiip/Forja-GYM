@@ -14,7 +14,9 @@ describe('guías visuales locales', () => {
       const imageId = e.id === 'leg-curl' ? 'seated-leg-curl' : e.id;
       imageIds.add(imageId);
       const guide = exerciseGuides[e.id];
-      expect(guide.captions).toHaveLength(e.id === 'plank' ? 1 : 2);
+      expect(guide.captions).toHaveLength(
+        ['plank', 'side-plank', 'side-plank-knees', 'hollow-hold-tuck'].includes(e.id) ? 1 : 2,
+      );
       const html = renderToStaticMarkup(
         createElement(ExerciseIllustration, { exercise: e, detailed: true }),
       );

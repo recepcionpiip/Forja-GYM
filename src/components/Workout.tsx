@@ -47,6 +47,7 @@ import WalkCard from './WalkCard';
 import SupersetControls from './SupersetControls';
 import SetNumberInput from './SetNumberInput';
 import ExerciseThumbnail from './ExerciseGuide';
+import { exerciseGuides } from '../visuals/exercise-guides';
 import SessionTimingEditor from './SessionTimingEditor';
 import IdleSessionNotice from './IdleSessionNotice';
 import { needsTimingReview, type SessionTiming } from '../domain/session-timing';
@@ -768,6 +769,11 @@ export default function Workout({
                 </p>
                 <p className="muted">{exercise.safety}</p>
               </details>
+              {exerciseGuides[entry.exerciseId]?.counting && (
+                <p className="notice exercise-counting">
+                  {exerciseGuides[entry.exerciseId].counting}
+                </p>
+              )}
               <div className="previous-performance">
                 <p className="eyebrow">ÚLTIMA VEZ</p>
                 {previous && previousSession ? (

@@ -1,7 +1,9 @@
 // Technical format/size conversion only; no changes to illustration content.
 import { chromium } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
-const entries = JSON.parse(await readFile('artifacts/exercise-art/generated.json', 'utf8'));
+const entries = JSON.parse(
+  await readFile(process.argv[2] ?? 'artifacts/exercise-art/generated.json', 'utf8'),
+);
 const browser = await chromium.launch();
 const output = [];
 try {

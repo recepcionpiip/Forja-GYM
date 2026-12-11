@@ -24,7 +24,7 @@ test('guías visuales: catálogo completo, ampliación, músculos y navegación 
   });
   await page.goto('/');
   await nav(page, 'Ejercicios');
-  await expect(page.locator('.exercise-card .exercise-illustration')).toHaveCount(61);
+  await expect(page.locator('.exercise-card .exercise-illustration')).toHaveCount(69);
   await expect(page.locator('.visual-unavailable')).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Buscar ejercicios' }).fill('curl martillo');
   await page.locator('.exercise-card').tap();
@@ -68,10 +68,13 @@ test('guías visuales: catálogo completo, ampliación, músculos y navegación 
         }),
       );
     });
-  expect(offlineImages).toHaveLength(60);
+  expect(offlineImages).toHaveLength(68);
   expect(offlineImages.every((width) => width > 0)).toBe(true);
   await page.getByRole('searchbox', { name: 'Buscar ejercicios' }).fill('plancha');
-  await page.locator('.exercise-card').tap();
+  await page
+    .locator('.exercise-card')
+    .filter({ has: page.getByRole('heading', { name: 'Plancha de antebrazos', exact: true }) })
+    .tap();
   await expect(dialog.locator('[data-exercise-guide="plank"]')).toContainText('Isométrico');
   await expect
     .poll(() =>

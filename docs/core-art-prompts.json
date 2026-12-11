@@ -1,0 +1,45 @@
+{
+  "tool": "imagegen integrada",
+  "date": "2026-12-11",
+  "recordType": "Resumen de indicaciones de generación y correcciones; no transcripción literal de cada llamada",
+  "style": "Ilustración anatómica editorial original para FORJA GYM, formato horizontal, figura adulta de piel blanca/gris con contornos azul oscuro, pantalón azul marino, colchoneta gris, fondo grafito, abdomen y oblicuos lima. Sin texto, marcas ni flechas. Figuras completas, apoyos y anatomía coherentes.",
+  "entries": [
+    {
+      "id": "crunch",
+      "poses": "Inicio supino con pies apoyados, rodillas flexionadas y brazos cruzados; elevación corta de omóplatos con pelvis y espalda baja apoyadas."
+    },
+    {
+      "id": "reverse-crunch",
+      "poses": "Inicio supino con cadera/rodillas a 90 grados; pequeña elevación de pelvis hacia costillas, cabeza y hombros apoyados. Sin impulso ni piernas sobre la cabeza."
+    },
+    {
+      "id": "heel-taps",
+      "poses": "Dos alcances laterales alternos hacia talón del mismo lado; pies apoyados, pelvis estable, brazos al costado.",
+      "correction": "Reducir elevación del tronco y elevar punto de vista de cámara; sólo despegar ligeramente los omóplatos."
+    },
+    {
+      "id": "bicycle-crunch",
+      "poses": "Preparación con ambas rodillas flexionadas y giro suave hacia rodilla contraria, otra pierna alejada a altura controlable; manos sin tirar del cuello.",
+      "correction": "El primer resultado repetía la misma fase. Cambiar primera figura a preparación simétrica; segunda a giro. La guía indica alternar."
+    },
+    {
+      "id": "side-plank-knees",
+      "poses": "Una postura: apoyo en antebrazo bajo hombro y rodillas flexionadas apiladas; pelvis elevada, línea hombros/cadera/rodillas, mano superior en cadera."
+    },
+    {
+      "id": "side-plank",
+      "poses": "Una postura: apoyo en antebrazo bajo hombro y lateral del pie, piernas estiradas y pies apilados; cadera alineada y mano superior en cadera."
+    },
+    {
+      "id": "hollow-hold-tuck",
+      "poses": "Una postura supina, espalda baja y pelvis apoyadas, omóplatos ligeramente elevados, piernas arriba con rodillas flexionadas, brazos extendidos al costado sin apoyo."
+    },
+    {
+      "id": "plank-shoulder-taps",
+      "poses": "Dos toques alternos de mano al hombro contrario en plancha alta; mano de apoyo bajo hombro, pies separados, pelvis estable y rodillas estiradas."
+    }
+  ],
+  "output": "public/exercise-art/{id}.webp",
+  "conversion": "Canvas sólo para cambio técnico de formato y tamaño; ancho máximo 1100 px, calidad WebP 0.86.",
+  "limitations": "Inspección visual de desarrollo, no validación clínica o profesional independiente. Músculos resaltados orientativos. Sin reutilización de imágenes de Myprotein, Nutrium u otros sitios."
+}

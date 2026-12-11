@@ -20,6 +20,7 @@ export function ExerciseGuideContent({ exercise }: { exercise: Exercise }) {
           ))}
         </div>
         {guide?.note && <p className="guide-cue">{guide.note}</p>}
+        {guide?.counting && <p className="guide-cue">{guide.counting}</p>}
         <p className="visual-legend">
           <span>
             <i className="primary-key" />

@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.8.4
+# Tareas y estado — FORJA GYM 0.9.0
+
+## Biblioteca de abdominales 0.9.0 — 2026-12-11
+
+Ocho variantes nuevas: crunch, crunch inverso, toques de talón, bicicleta, plancha lateral con rodillas, plancha lateral, hollow hold flexionado y toques de hombro. Catálogo de 69 ejercicios y 68 imágenes locales (3.232.906 bytes). Instrucciones originales y criterios previos en SPEC.md; fuentes y heurísticas en SOURCES.md/TRAINING_ENGINE.md. Conteo de alternos y segundos totales laterales visible en guía y sesión. Selección por nivel y restricciones, alternativas con misma unidad sin repetidos y límites de volumen conservados. Planes y registros existentes intactos. 398 pruebas unitarias y 15 recorridos funcionales focalizados aprobados en WebKit/iPhone y Chromium/iPhone/Android. Búsqueda, guías de las ocho variantes a 320 px, sustitución y persistencia offline verificadas. Capturas móviles inspeccionadas. Se corrigieron dos selectores de pruebas (filtro por nombre accesible y búsqueda de plancha que ahora devuelve varias variantes). Compilación y formato aprobados; publicación y CI completo pendientes. Revisión profesional independiente pendiente.
 
 ## Contraste del resumen 0.8.4 — 2026-12-11
 

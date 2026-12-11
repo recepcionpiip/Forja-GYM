@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.9.0 — 2026-12-11
+
+Agrega ocho ejercicios de abdominales con ilustraciones originales locales, instrucciones, niveles y limitaciones. Disponibles en biblioteca, generación y alternativas compatibles sin repetir ejercicios del día. Plancha lateral: registrar segundos totales de ambos lados; alternos: cada toque/lado cuenta una repetición. Indicaciones visibles en guía y entrenamiento. Mantiene volumen y programas guardados. Investigación y procedencia documentadas; publicación pendiente de verificaciones funcionales.
+
 ## 0.8.4 — 2026-12-11
 
 Corrige contraste de «Ver series» en el resumen completado cuando se solicita contraste aumentado o transparencia reducida. Regresión funcional del color de texto y fondo. Entorno CI fijado a Ubuntu 24.04, conservando todas las verificaciones, tras descargas prolongadas de dependencias con ubuntu-latest/26.04. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48810983464) tras [395 unitarias y 105 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48809980144). PWA pública/offline, resumen y sustitución verificados con datos ficticios.

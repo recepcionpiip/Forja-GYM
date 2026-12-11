@@ -173,3 +173,13 @@ Biblioteca semilla menor a 200 ejercicios, ampliable; revisión profesional pend
 - DATA-04: respaldo schema 1 compatible, métodos versionados y pareja recíproca validada. Historial identifica pareja/tempo; gráficos separados de tradicionales.
 
 Aceptación: elegibilidad y rechazo por nivel/dolor/historial/equipo/tiempo, pareja sin aumento de volumen, orden A/B, restauración atómica, tempo en presupuesto, importación inválida sin reemplazo, persistencia offline, registros parciales y recorridos móviles. No se modifican automáticamente programas existentes.
+
+## Ampliación 0.9 — biblioteca de abdominales (requisitos previos, 2026-12-11)
+
+- CORE-01: incorporar ocho ejercicios propios: crunch, crunch inverso, toques de talón, bicicleta abdominal, plancha lateral con rodillas, plancha lateral, hollow hold con rodillas flexionadas y plancha con toques de hombro. Cada uno incluye nivel, equipo, músculos, restricciones, técnica, errores, precauciones e ilustración local original; no copiar textos ni imágenes de las referencias.
+- CORE-02: distinguir repeticiones de segundos. En alternos cada toque/lado vale una repetición. En planchas laterales, registrar el tiempo total de ambos lados, repartido por igual dentro de una serie. Mostrar la regla en la guía y junto al registro; no duplicar tiempo ni volumen implícitamente.
+- CORE-03: integrar variantes en búsqueda, filtro de abdominales, selección por nivel y alternativas sin repetir ejercicios del día. Sustituir conserva unidad, restricciones y presupuesto muscular existentes. No habilitar cambios entre repeticiones y segundos ni asignar variantes intermedias a principiantes.
+- CORE-04: mantener límites de volumen, frecuencia y tiempo; ampliar opciones no agrega automáticamente series ni modifica planes o sesiones guardados. No atribuir pérdida de grasa localizada ni diferencias de sexo a estos ejercicios.
+- CORE-05: imágenes, instrucciones y selección disponibles offline. Revisar visualmente las ocho ilustraciones; documentar procedencia y revisión profesional independiente pendiente.
+
+Aceptación: catálogo de 69 ejercicios/68 imágenes; integridad de metadatos y alternativas; principiantes/intermedios, limitaciones y equipo corporal; sustitución válida sin duplicados; registro correcto de segundos/repeticiones; búsqueda y guía móvil, persistencia y funcionamiento sin conexión. Compilación y matriz de planes existente sin regresiones.

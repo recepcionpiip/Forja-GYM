@@ -2,7 +2,7 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.8.4**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.9.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
 
 Entrega de prueba confirmada por el usuario en iPhone bloqueado tras corregir el transporte de Cloudflare. Si ya hay una prueba programada, repetir el toque conserva el mismo aviso. Los errores indican si se alcanzó una cuota, venció la suscripción o falló el servidor.
 
@@ -22,7 +22,7 @@ Inicio continúa desde tu última sesión finalizada, aunque hayas empezado a re
 
 Diseño grafito neutro con acento azul. Para actualizar el software: **Perfil → Versión y actualizaciones**. Al entrar comprueba automáticamente y muestra la versión disponible o «Ya tenés la última versión de la app». Cuando la descarga está completa, tocá **Actualizar a [versión] y reiniciar**; abre el paquete nuevo sin tener que cerrar otras ventanas. Si falta conexión no afirma estar actualizado; conserva tus rutinas y registros. Pausá o finalizá la sesión antes de instalar y esperá a que termine el guardado. **Revisar y generar rutina**, en Rutinas, crea otro programa deportivo y no actualiza la aplicación. Para recibir este botón por primera vez desde 0.6, abrí con conexión, cerrá todas las ventanas de FORJA y volvé a abrir.
 
-Guías visuales: los 61 ejercicios tienen ilustraciones del movimiento y músculos principales destacados. Tocá una miniatura en Rutinas o en la sesión, o abrí un ejercicio de la biblioteca, para ver la imagen ampliada, instrucciones y mapa de músculos principales/secundarios. Las 60 imágenes WebP (el curl femoral genérico comparte la variante sentada) ocupan 2,86 MB y quedan disponibles offline después de instalar la versión. No hace falta regenerar la rutina. Son ilustraciones orientativas generadas para FORJA; revisión profesional independiente pendiente. Procedencia y prompts en [EXERCISE_ART.md](EXERCISE_ART.md).
+Guías visuales: los 69 ejercicios tienen ilustraciones del movimiento y músculos principales destacados. Tocá una miniatura en Rutinas o en la sesión, o abrí un ejercicio de la biblioteca, para ver la imagen ampliada, instrucciones y mapa de músculos principales/secundarios. Las 68 imágenes WebP (el curl femoral genérico comparte la variante sentada) ocupan 3,23 MB y quedan disponibles offline después de instalar la versión. No hace falta regenerar la rutina. Son ilustraciones orientativas generadas para FORJA; revisión profesional independiente pendiente. Procedencia y prompts en [EXERCISE_ART.md](EXERCISE_ART.md).
 
 Carga móvil de series: el campo de peso empieza vacío con una referencia 0. Tocá un valor para seleccionarlo y reemplazarlo; podés borrar el campo completo mientras escribís. Los números válidos se guardan en el borrador, incluidos decimales. La corrección no requiere regenerar rutinas.
 

@@ -108,9 +108,12 @@ const definitions: Record<FocusKey, FocusDefinition> = {
     name: 'Abdominales',
     muscles: ['abdominales'],
     families: [
-      family('Control de extensión', 'dead-bug', 'plank'),
-      family('Antirrotación', 'cable-core'),
+      family('Control de extensión', 'dead-bug', 'plank', 'hollow-hold-tuck'),
+      family('Antirrotación', 'cable-core', 'plank-shoulder-taps'),
       family('Control cruzado', 'bird-dog'),
+      family('Flexión controlada', 'crunch', 'reverse-crunch'),
+      family('Flexión y rotación', 'bicycle-crunch'),
+      family('Control lateral', 'heel-taps', 'side-plank-knees', 'side-plank'),
     ],
   },
   antebrazos: {
