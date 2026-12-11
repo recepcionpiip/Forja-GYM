@@ -2,7 +2,7 @@
 
 ## 0.10.0 — 2026-12-11
 
-Cierre opcional de estiramientos al final de cada día y sesión. Doce guías con ilustraciones originales locales, duración por lado, instrucciones y precauciones. Selección por músculos principales programados o realmente completados; filtra limitaciones y suspende sugerencias ante molestias. Tiempo adicional explícito, sin modificar rutinas, volumen ni historial. Publicación pendiente de validación completa.
+Cierre opcional de estiramientos al final de cada día y sesión. Doce guías con ilustraciones originales locales, duración por lado, instrucciones y precauciones. Selección por músculos principales programados o realmente completados; filtra limitaciones y suspende sugerencias ante molestias. Tiempo adicional explícito, sin modificar rutinas, volumen ni historial. [Publicada en Pages](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48827108514) tras [411 unitarias y 120 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48825946322). HTTPS 0.10.0, 70 ejercicios/69 imágenes de fuerza y 12 guías ilustradas de estiramiento verificados offline a 320 px. Actualización pública 0.9.1 → 0.10.0 probada sin cerrar la app, conservando el borrador ficticio pausado, peso, repeticiones y serie completada. Validación física de esta versión en iPhone pendiente.
 
 ## 0.9.1 — 2026-12-11
 
