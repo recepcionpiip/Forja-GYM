@@ -2,7 +2,7 @@
 
 ## Elección ante cansancio 0.10.1 — 2026-12-11
 
-Requisitos FAT-01–04 previos al código. Excepción explícita para recuperación/volumen estimados; sesión reducida, avisos persistentes y síntomas separados. Campo opcional de sesión compatible con respaldos previos. 416 unitarias aprobadas, incluyendo decisión, restricciones no anulables, topes, inmutabilidad y persistencia. Pruebas móviles y publicación en curso.
+Requisitos FAT-01–04 previos al código. Excepción explícita para recuperación/volumen estimados; sesión reducida, avisos persistentes y síntomas separados. Campo opcional de sesión compatible con respaldos previos. 416 unitarias aprobadas, incluyendo decisión, restricciones no anulables, topes, inmutabilidad y persistencia. 416 unitarias y 126 recorridos funcionales aprobados en [CI](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48867709876), además de seis recorridos focalizados locales en WebKit/iPhone y Chromium/iPhone/Android. [Publicada en Pages](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48868860070). PWA HTTPS 0.10.1 verificada; inicio voluntario ante trabajo reciente y reanudación offline comprobados con datos ficticios. Conserva programas y respaldos. Prueba física de esta versión en iPhone pendiente.
 
 ## Estiramientos 0.10.0 — 2026-12-11
 

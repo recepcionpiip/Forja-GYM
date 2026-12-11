@@ -2,7 +2,7 @@
 
 ## 0.10.1 — 2026-12-11
 
-Opción «Entrenar igual, con menos series» ante cansancio o restricciones estimadas de recuperación/volumen. Prepara una serie por ejercicio, RIR mínimo 4, conserva la recomendación y registra la elección para retomar/exportar. Separa cansancio de dolor/malestar; la excepción no elimina esas restricciones. No modifica programas ni registros anteriores. Publicación en verificación.
+Opción «Entrenar igual, con menos series» ante cansancio o restricciones estimadas de recuperación/volumen. Prepara una serie por ejercicio, RIR mínimo 4, conserva la recomendación y registra la elección para retomar/exportar. Separa cansancio de dolor/malestar; la excepción no elimina esas restricciones. No modifica programas ni registros anteriores. 416 unitarias y 126 recorridos funcionales aprobados en [CI](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48867709876), además de seis recorridos focalizados locales en WebKit/iPhone y Chromium/iPhone/Android. [Publicada en Pages](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48868860070). PWA HTTPS 0.10.1 verificada; inicio voluntario ante trabajo reciente y reanudación offline comprobados con datos ficticios. Conserva programas y respaldos. Prueba física de esta versión en iPhone pendiente.
 
 ## 0.10.0 — 2026-12-11
 
