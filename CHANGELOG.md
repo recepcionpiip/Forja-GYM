@@ -2,7 +2,7 @@
 
 ## 0.10.2 — 2026-12-11
 
-Permite revisar molestias anteriores y declarar el estado actual, sin imponer una espera de 24 horas. Ante cansancio o recortes orientativos, ofrece todas las series del plan además de la sesión reducida. Un borrador voluntario reducido puede recuperar sus series pendientes conservando cargas, resultados y sustituciones. Avisos persistentes y elección por sesión; no asigna pesos ni elimina antecedentes. Publicación pendiente de verificación.
+Permite revisar molestias anteriores y declarar el estado actual, sin imponer una espera de 24 horas. Ante cansancio o recortes orientativos, ofrece todas las series del plan además de la sesión reducida. Un borrador voluntario reducido puede recuperar sus series pendientes conservando cargas, resultados y sustituciones. Avisos persistentes y elección por sesión; no asigna pesos ni elimina antecedentes. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48872409476) tras [423 unitarias y 132 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48871302901). Versión pública, elección completa tras revisar molestias y reanudación offline verificadas a 320 px con datos ficticios.
 
 ## 0.10.1 — 2026-12-11
 
