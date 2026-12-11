@@ -2,7 +2,7 @@
 
 ## 0.8.1 — 2026-12-11
 
-Corregido el error de compatibilidad de Cloudflare que impedía enviar las notificaciones programadas. Transporte sin redirecciones, probado en runtime real. Apple respondió 201 y el usuario confirmó la prueba recibida con el iPhone bloqueado. Pruebas repetidas conservan una sola alarma; los errores ya distinguen cuota, suscripción y servidor en lugar de atribuirlos todos a conexión.
+Corregido el error de compatibilidad de Cloudflare que impedía enviar las notificaciones programadas. Transporte sin redirecciones, probado en runtime real. Apple respondió 201 y el usuario confirmó la prueba recibida con el iPhone bloqueado. Pruebas repetidas conservan una sola alarma; los errores ya distinguen cuota, suscripción y servidor en lugar de atribuirlos todos a conexión. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48796851647) tras [390 unitarias, runtime Cloudflare y 93 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48796055022).
 
 ## 0.8.0 — 2026-12-11
 
