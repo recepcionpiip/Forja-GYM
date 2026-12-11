@@ -1,8 +1,12 @@
 # Historial de FORJA GYM
 
+## 0.8.4 — 2026-12-11
+
+Corrige contraste de «Ver series» en el resumen completado cuando se solicita contraste aumentado o transparencia reducida. Regresión funcional del color de texto y fondo. Entorno CI fijado a Ubuntu 24.04, conservando todas las verificaciones, tras descargas prolongadas de dependencias con ubuntu-latest/26.04. Validación y publicación en curso.
+
 ## 0.8.3 — 2026-12-11
 
-Ejercicios completados se reducen automáticamente a una tarjeta azul Liquid Glass con progreso y «Ver series» para revisar/corregir. El estado se deriva de las series guardadas. Botón textual «Cambiar ejercicio» con alternativas compatibles sin repetidos en la sesión, equipo visible, cancelación y confirmación antes de descartar datos pendientes. Validación de sustitución en dominio, preservando sesiones/programas e impidiendo borrar series completadas. Validación y publicación en curso; resultados en TASKS.md.
+Ejercicios completados se reducen automáticamente a una tarjeta azul Liquid Glass con progreso y «Ver series» para revisar/corregir. El estado se deriva de las series guardadas. Botón textual «Cambiar ejercicio» con alternativas compatibles sin repetidos en la sesión, equipo visible, cancelación y confirmación antes de descartar datos pendientes. Validación de sustitución en dominio, preservando sesiones/programas e impidiendo borrar series completadas. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48809463475) tras [395 unitarias y 105 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48806505285).
 
 ## 0.8.2 — 2026-12-11
 

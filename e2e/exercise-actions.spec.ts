@@ -67,6 +67,11 @@ test('completar reduce el ejercicio; revisar, corregir y volver offline conserva
   await expect(card.locator('.exercise-body')).toBeHidden();
   await card.scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath('ejercicio-completado.png'), scale: 'css' });
+  await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' });
+  const expand = card.getByRole('button', { name: `Ver series de ${A}`, exact: true });
+  await expect(expand).toHaveCSS('background-color', 'rgb(219, 234, 255)');
+  await expect(expand).toHaveCSS('color', 'rgb(7, 19, 38)');
+  await page.emulateMedia({ contrast: 'no-preference', reducedMotion: 'no-preference' });
   await card.getByRole('button', { name: `Ver series de ${A}`, exact: true }).click();
   await expect(
     card.getByRole('spinbutton', { name: `${A}, serie 1, peso en kg`, exact: true }),

@@ -437,6 +437,11 @@ dialog.exercise-guide-dialog[open] {
     border-color: #102e5b;
     box-shadow: none;
   }
+  .exercise-completed.is-collapsed .exercise-expand {
+    background: #dbeaff !important;
+    color: #071326 !important;
+    border-color: #102e5b;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .button:enabled:active,
