@@ -38,6 +38,8 @@ import WalkCard from './WalkCard';
 import SupersetControls from './SupersetControls';
 import SetNumberInput from './SetNumberInput';
 import ExerciseThumbnail from './ExerciseGuide';
+import SessionTimingEditor from './SessionTimingEditor';
+import { needsTimingReview, type SessionTiming } from '../domain/session-timing';
 import { nextSupersetSet, supersetRest } from '../domain/supersets';
 
 interface Props {
@@ -45,7 +47,7 @@ interface Props {
   profile: Profile;
   history: Session[];
   onChange: (session: Session) => void;
-  onFinish: () => void;
+  onFinish: (timing?: SessionTiming) => Promise<boolean>;
   onClose: () => void;
   walk?: PlanDay['walk'];
   cardio: CardioLog[];
@@ -91,6 +93,8 @@ export default function Workout({
   const [substituting, setSubstituting] = useState<string | null>(null);
   const [pendingMethods, setPendingMethods] = useState<Record<string, TrainingMethod>>({});
   const [methodStatus, setMethodStatus] = useState('');
+  const [editingTime, setEditingTime] = useState(false);
+  const [finishing, setFinishing] = useState(false);
   useEffect(() => {
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
@@ -225,7 +229,8 @@ export default function Workout({
       });
     setNow(timestamp);
   }
-  function finish() {
+  async function finish(review = false) {
+    if (finishing || walkSaving) return;
     if (!completed) {
       setError(
         'Completá al menos una serie para guardar el entrenamiento. Podés volver y continuar más tarde.',
@@ -239,7 +244,19 @@ export default function Workout({
       )
     )
       return;
-    onFinish();
+    if (review || needsTimingReview(session)) {
+      setEditingTime(true);
+      requestAnimationFrame(() =>
+        document.getElementById('finish-session-time')?.scrollIntoView({ block: 'center' }),
+      );
+      return;
+    }
+    setFinishing(true);
+    try {
+      await onFinish();
+    } finally {
+      setFinishing(false);
+    }
   }
   function addSeries(exerciseIndex: number) {
     if ((session.exercises[exerciseIndex].prescription.method ?? 'standard') !== 'standard') {
@@ -365,6 +382,21 @@ export default function Workout({
           Sesión en pausa. Continuá para registrar series. Tu borrador se conserva en este
           dispositivo.
         </p>
+      )}
+      {needsTimingReview(session, now) && (
+        <div className="notice stack" role="status">
+          <p>
+            Esta sesión lleva más de 3 horas o empezó otro día. Si olvidaste finalizarla, corregí
+            los minutos y cuándo terminaste. No vamos a estimar ese tiempo por vos.
+          </p>
+          <button
+            className="button secondary"
+            disabled={editingTime || finishing || walkSaving}
+            onClick={() => void finish(true)}
+          >
+            Revisar tiempo y finalizar
+          </button>
+        </div>
       )}
       {hasPain && (
         <div className="notice danger" role="alert">
@@ -894,10 +926,31 @@ export default function Workout({
             placeholder="Dejá vacío si no hubo molestias. Si las hubo, indicá dónde y en qué ejercicio."
           />
         </label>
-        <button className="button" onClick={finish}>
+        <button
+          className="button"
+          disabled={editingTime || finishing || walkSaving}
+          onClick={() => void finish()}
+        >
           <Save size={19} aria-hidden="true" />
           Finalizar y guardar
         </button>
+        <button
+          className="button secondary"
+          disabled={editingTime || finishing || walkSaving}
+          onClick={() => void finish(true)}
+        >
+          Corregir duración y horario
+        </button>
+        {editingTime && (
+          <div id="finish-session-time">
+            <SessionTimingEditor
+              session={session}
+              finishing
+              onSave={onFinish}
+              onCancel={() => setEditingTime(false)}
+            />
+          </div>
+        )}
         <p className="muted">
           Se guardan las series completadas. Podés finalizar una sesión parcial sin perder lo
           realizado.

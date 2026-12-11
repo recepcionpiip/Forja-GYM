@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.7.3
+# Tareas y estado — FORJA GYM 0.7.4
+
+## Duración 0.7.4 — 2026-12-11
+
+TIME-01/03 definidos previamente. Corrección explícita de minutos y fecha/hora de fin al finalizar o desde historial, revisión obligatoria de borradores >3 horas u otro día, validación de intervalos y preservación de series. Sin migración, autoestimación ni cierre por inactividad. Compilación y 339 unitarias aprobadas. 21 recorridos focalizados aprobados en WebKit/iPhone y Chromium/iPhone/Android: sesión olvidada, corrección de historial, cancelación, validación, fallo de guardado/reintento, respaldo y recarga offline; también regresión de alta/entrenamiento. Corregido un selector de prueba que buscaba 60 sin la unidad min. Formato y revisión visual de editor móvil correctos. Verificación completa, publicación y prueba física pendientes.
 
 ## Actualización y fichas 0.7.3 — 2026-12-10
 

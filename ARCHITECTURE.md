@@ -4,6 +4,8 @@ React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-fir
 
 ## Capas y contratos
 
+Duración 0.7.4: session-timing.ts valida corrección explícita de minutos/finishedAt y detecta borradores que requieren revisión (>180 min activos o cambio de fecha local). SessionTimingEditor comparte formulario de finalización e historial con datetime-local convertido a ISO UTC. App finaliza/corrige sobre el estado vigente por ID, sin duplicar ni modificar series. El guardado mantiene los errores/reintentos del repositorio. Estadísticas, continuación y recuperación consumen el fin corregido; no hay temporizador de inactividad ni sincronización externa.
+
 Actualizaciones 0.7.3: Perfil consulta al montarse y al recuperar conexión. Informa metadatos durante la descarga, ignora resultados tras desmontarse y nunca activa automáticamente. El precache usa Request con cache reload e integridad SHA-256 por archivo: un recurso inconsistente rechaza la instalación. Navegación cache-first desde el paquete validado activo, evitando HTML HTTP antiguo combinado con assets nuevos. Tras activación explícita se espera que el controller de esta ventana responda con el build esperado antes de recargar. Pruebas con HTML HTTP cacheable, dos builds reales, segunda ventana abierta y error de integridad. FORJA_RELEASE_VERSION es un override de compilación sólo usado en el segundo bundle de pruebas; producción toma package.json.
 
 Ficha 0.7.3: GuideDialog nativo y portaled compartido por biblioteca y miniaturas. Cabecera fuera del scroll, cuerpo desplazable, insets safe-area en cuatro lados y foco atrapado/restaurado. Las alternativas reinician el scroll y enfocan Cerrar. Vidrio CSS y fondos difuminados con fallback opaco; no escribe en IndexedDB.

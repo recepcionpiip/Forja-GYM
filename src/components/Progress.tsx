@@ -7,6 +7,8 @@ import { exercises } from '../domain/exercises';
 import { completedSets, formatDate, inPeriod, localDate, tonnage } from '../domain/metrics';
 import BodyMap from './BodyMap';
 import TrendChart from './TrendChart';
+import SessionTimingEditor from './SessionTimingEditor';
+import type { SessionTiming } from '../domain/session-timing';
 const cardioLabels: Record<CardioLog['type'], string> = {
   walk: 'Caminata',
   incline: 'Cinta con inclinación',
@@ -20,11 +22,13 @@ export default function Progress({
   onMeasurement,
   onCardio,
   onDeleteMeasurement,
+  onCorrectTiming,
 }: {
   data: AppData;
   onMeasurement: (m: Measurement) => void;
   onCardio: (c: CardioLog) => void;
   onDeleteMeasurement: (id: string) => void;
+  onCorrectTiming: (id: string, timing: SessionTiming) => Promise<boolean>;
 }) {
   const [period, setPeriod] = useState<'week' | 'month' | 'year'>('month');
   const [form, setForm] = useState<'measure' | 'cardio' | null>(null);
@@ -32,6 +36,7 @@ export default function Progress({
   const [photo, setPhoto] = useState<string>();
   const [exerciseId, setExerciseId] = useState('');
   const [method, setMethod] = useState<TrainingMethod>('standard');
+  const [timingId, setTimingId] = useState<string | null>(null);
   const sessions = data.sessions
     .filter((s) => inPeriod(s.finishedAt!, period))
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt));
@@ -486,6 +491,22 @@ export default function Progress({
                   <span>Ver sesión</span>
                 </summary>
                 <div className="stack">
+                  {timingId === s.id ? (
+                    <SessionTimingEditor
+                      key={s.id}
+                      session={s}
+                      onCancel={() => setTimingId(null)}
+                      onSave={async (timing) => {
+                        const saved = await onCorrectTiming(s.id, timing);
+                        if (saved) setTimingId(null);
+                        return saved;
+                      }}
+                    />
+                  ) : (
+                    <button className="button secondary" onClick={() => setTimingId(s.id)}>
+                      Corregir duración y horario
+                    </button>
+                  )}
                   {s.exercises.map((e, i) => (
                     <div key={i}>
                       <h3>{e.exerciseName}</h3>

@@ -23,6 +23,24 @@
   -webkit-font-smoothing: antialiased;
   color-scheme: dark;
 }
+.timing-editor {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+}
+.timing-editor input {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.timing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.timing-actions .button {
+  white-space: normal;
+}
 * {
   box-sizing: border-box;
 }

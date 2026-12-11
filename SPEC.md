@@ -1,5 +1,11 @@
 # FORJA GYM — especificación funcional
 
+## Duración 0.7.4 — sesiones olvidadas
+
+TIME-01 permite indicar minutos reales y fecha/hora de fin al finalizar una sesión, sin alterar inicio, series, cargas, RIR ni molestias. TIME-02 exige revisión explícita si el tiempo activo supera 180 minutos o cambió el día local desde el inicio; es un umbral de interfaz, no un límite deportivo. No corta ni estima automáticamente el tiempo por inactividad o bloqueo de pantalla. TIME-03 permite corregir esos mismos campos desde Progreso → Historial, guardando por ID sin duplicar sesiones y recalculando estadísticas/recuperación según el fin corregido. Datos originales no se modifican hasta guardar; cancelar conserva el registro. Sólo admitir fin válido entre inicio y ahora, minutos finitos positivos (máximo 10080 existente) que quepan en el intervalo. El cronómetro normal sigue excluyendo pausas. La edición funciona offline y con respaldos existentes, sin migración; fallos de persistencia permanecen visibles y permiten reintentar.
+
+Aceptación previa: borrador de ayer con 900 minutos no se finaliza silenciosamente; usuario confirma 60 minutos y fin de ayer, se preservan todas las series y el historial contiene una sola sesión. Registro ya guardado de 900 minutos puede corregirse, cancelar, recargar offline y exportar/importar conservando la corrección. Rechazar negativos, NaN, fecha anterior al inicio/futura y duración mayor al intervalo. Sesión normal/pausada mantiene duración real del cronómetro; la revisión permite confirmar explícitamente una sesión larga real. Controles accesibles a 320 px e iPhone/Android.
+
 ## Actualización 0.7.3 — estado automático y reinicio coherente
 
 GLASS-03: ficha de ejercicio compartida por biblioteca y miniaturas, con cabecera y cierre visibles permanentemente, contenido desplazable independiente y espacio para las áreas seguras del iPhone en ambas orientaciones. Cierre táctil de al menos 44 px, Escape, foco restituido y alternativas navegables por teclado. Superficie de vidrio translúcido con fondo difuminado y barra inferior más transparente según referencias del usuario; no reproduce el material nativo de iOS. Fallback opaco para alto contraste/reducción de transparencia. Aceptación: abrir desde biblioteca/rutina/sesión, desplazar hasta el final y cerrar sin volver arriba; verificar 320 px, paisaje y áreas seguras simuladas, conservación de datos y foco. Sin cambios de entrenamiento.
@@ -36,7 +42,7 @@ Aceptación: cobertura explícita sin sustitución genérica silenciosa, variant
 
 Requisitos previos: INPUT-01 permite borrar por completo peso, repeticiones/segundos y RIR mientras se editan, sin reinsertar cero en cada pulsación. INPUT-02 selecciona el valor al recibir foco para reemplazarlo con un toque; conserva teclados decimal/numérico y etiquetas accesibles. INPUT-03 mantiene números en el modelo y el guardado inmediato existente; el texto intermedio sólo vive durante la edición y se normaliza al salir. Cero kg sigue significando sin carga externa; repeticiones vacías no permiten completar. Conserva límites existentes y cambios externos como Usar sugerencia. Aceptación: borrar/escribir por teclado móvil, carga decimal, reemplazar peso previo, cero explícito, RIR, recarga y finalización con valores reales; regresión móvil y offline.
 
-Versión objetivo: 0.7.3, 2026-12-10. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
+Versión objetivo: 0.7.4, 2026-12-11. Estado: implementación inicial con ampliaciones versionadas. Método: Spec Driven Development. Los requisitos y criterios siguientes preceden a la implementación; TASKS.md y CHANGELOG.md registran su verificación. Esta versión es una herramienta de planificación general para adultos, no una evaluación médica ni un entrenador clínico.
 
 ## M1. Perfil y privacidad
 

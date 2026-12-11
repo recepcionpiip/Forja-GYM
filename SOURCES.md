@@ -215,3 +215,7 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 - [MDN Request.cache](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache): reload evita reutilizar respuestas HTTP antiguas durante el precache.
 - [MDN controllerchange](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/controllerchange_event): comprobar el controlador de la ventana antes de recargar.
 - Capturas del iPhone proporcionadas por el usuario como referencia visual de vidrio y evidencia del cierre tapado; no se publican en el repositorio ni se reutilizan como recursos gráficos.
+
+## Duración 0.7.4 — 2026-12-11
+
+Corrección de registro motivada por el caso del usuario: sesión abierta por olvido con aproximadamente 900 minutos. El umbral de revisión (>180 minutos o cambio de día) es una política de interfaz, no una regla científica sobre duración del entrenamiento. No se introducen recomendaciones médicas ni nuevas prescripciones.

@@ -25,7 +25,8 @@ import { emptyData, parseBackup, serializeBackup } from './data/repository';
 import { generatePlan } from './domain/engine';
 import { prepareSession } from './domain/session';
 import { upsertDayWalk, removeDayWalk } from './domain/day-walk';
-import { localDate, sessionSeconds } from './domain/metrics';
+import { localDate } from './domain/metrics';
+import { correctSessionTiming, finishSession, type SessionTiming } from './domain/session-timing';
 import {
   GOAL_LABELS,
   EQUIPMENT_LABELS,
@@ -242,22 +243,40 @@ export default function App() {
       window.scrollTo(0, 0);
     }
   }
-  async function finish() {
-    if (!data?.draft) return;
-    const draft = data.draft;
-    const done: Session = {
-      ...draft,
-      status: 'finished',
-      finishedAt: new Date().toISOString(),
-      elapsedSeconds: Math.floor(sessionSeconds(draft)),
-      runningSince: undefined,
-      restEndsAt: undefined,
-    };
-    if (await update((d) => ({ ...d, sessions: [...d.sessions, done], draft: null }))) {
+  async function finish(timing?: SessionTiming): Promise<boolean> {
+    if (!data?.draft || saving) return false;
+    const id = data.draft.id;
+    let saved = false;
+    try {
+      saved = await update((d) => {
+        if (!d.draft || d.draft.id !== id || d.sessions.some((s) => s.id === id))
+          throw new Error('La sesión ya cambió. Revisá el historial antes de intentar nuevamente.');
+        return { ...d, sessions: [...d.sessions, finishSession(d.draft, timing)], draft: null };
+      });
+    } catch (cause) {
+      notifyError(cause);
+    }
+    if (saved) {
       setWorkout(false);
       setTab('progress');
       setMessage('Entrenamiento guardado. Una sesión más para tu historia.');
       window.scrollTo(0, 0);
+    }
+    return saved;
+  }
+  async function correctTiming(id: string, timing: SessionTiming): Promise<boolean> {
+    try {
+      const saved = await update((d) => {
+        const session = d.sessions.find((s) => s.id === id);
+        if (!session) throw new Error('No encontramos la sesión que querés corregir.');
+        const corrected = correctSessionTiming(session, timing);
+        return { ...d, sessions: d.sessions.map((s) => (s.id === id ? corrected : s)) };
+      });
+      if (saved) setMessage('Tiempo corregido. Tus series y cargas se conservaron.');
+      return saved;
+    } catch (cause) {
+      notifyError(cause);
+      return false;
     }
   }
   async function recordWalk(log: CardioLog): Promise<boolean> {
@@ -423,7 +442,7 @@ export default function App() {
             onChange={(session) => {
               void update((d) => ({ ...d, draft: session }));
             }}
-            onFinish={() => void finish()}
+            onFinish={finish}
             onClose={() => setWorkout(false)}
           />
         ) : editing ? (
@@ -458,6 +477,7 @@ export default function App() {
         ) : tab === 'progress' ? (
           <Progress
             data={data}
+            onCorrectTiming={correctTiming}
             onMeasurement={(m) =>
               void update((d) => ({
                 ...d,

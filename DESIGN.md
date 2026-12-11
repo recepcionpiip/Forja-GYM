@@ -1,5 +1,9 @@
 # Diseño FORJA GYM
 
+## Tiempo real 0.7.4
+
+En entrenamiento se informa una duración que requiere revisión por sesión de otro día o >3 horas. Finalizar abre el formulario de minutos reales y fecha/hora de fin, sin adivinar el tiempo. También hay acceso voluntario a «Corregir duración y horario». En Progreso, cada sesión expandida ofrece la misma acción. El campo de minutos se puede vaciar y reemplazar, acepta coma/punto decimal y utiliza teclado decimal. Cancelar conserva los datos; guardado/error visibles. Indicar que los descansos entre series se incluyen y las pausas largas/tiempo olvidado se descuentan.
+
 ## Ficha y estado de versión 0.7.3
 
 Referencias: capturas propias del iPhone enviadas por el usuario. Ficha con capa grafito translúcida, borde luminoso suave y fondo visible desenfocado; barra inferior menos opaca. Cabecera separada del scroll, «Cerrar» con texto y cruz, área táctil >=44 px y espacios safe-area en vertical/horizontal. Fallback opaco cuando se solicita mayor contraste/reducir transparencia o no hay blur. El material sigue siendo CSS, no refracción nativa.

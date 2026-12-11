@@ -1,5 +1,7 @@
 # Estructura de datos v1
 
+0.7.4: corrección explícita de elapsedSeconds y finishedAt sobre Session existente; startedAt y ejercicios se conservan. Se reutiliza el esquema 1 y los respaldos sin nuevos campos. El historial sigue siendo único por ID. La duración editada debe ser positiva, finita, <=604800 segundos y caber entre inicio y fin; fin no futuro. El instante de corrección no reemplaza el instante de entrenamiento.
+
 0.7.3: sin migración ni modificación de perfiles, rutinas o sesiones. Estado de actualización y apertura de fichas son transitorios. La caché verificada contiene recursos públicos; IndexedDB y respaldos personales no se eliminan.
 
 Apariencia 0.7.2: sin cambios de datos ni migración. La marca, el material CSS y los iconos son recursos de la aplicación; no se guardan en los respaldos personales.
