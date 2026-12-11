@@ -34,10 +34,20 @@ export function prepareSession(
   history: Session[],
   readiness: 'good' | 'tired' | 'poor' | 'symptoms',
   now = Date.now(),
-  options: { allowRecoveryOverride?: boolean } = {},
-): { session: Session | null; warnings: string[]; canOverrideRecovery?: boolean } {
+  options: {
+    allowRecoveryOverride?: boolean;
+    recoveryMode?: 'reduced' | 'full';
+    priorDiscomfortReviewed?: boolean;
+  } = {},
+): {
+  session: Session | null;
+  warnings: string[];
+  canOverrideRecovery?: boolean;
+  needsDiscomfortReview?: boolean;
+} {
   const warnings: string[] = [];
   const override = options.allowRecoveryOverride === true;
+  const full = override && options.recoveryMode === 'full';
   let recoveryRestricted = false;
   if (!Number.isFinite(now)) throw new Error('La fecha de inicio no es válida.');
   if (day.kind !== 'strength') {
@@ -67,7 +77,7 @@ export function prepareSession(
   );
   if (recentPain) {
     warnings.push(
-      'Registraste molestias en las últimas 24 horas. Hoy no se prepara fuerza: detené la actividad dolorosa y buscá orientación profesional antes de retomarla.',
+      'Registraste molestias en las últimas 24 horas. Revisá cómo te sentís ahora: no hace falta esperar 24 horas si ya no tenés síntomas. Si persisten, detené la actividad dolorosa y buscá orientación profesional.',
     );
   }
   if (readiness === 'symptoms') {
@@ -76,7 +86,8 @@ export function prepareSession(
     );
     return { session: null, warnings };
   }
-  if (recentPain) return { session: null, warnings };
+  if (recentPain && (!override || !options.priorDiscomfortReviewed))
+    return { session: null, warnings, canOverrideRecovery: true, needsDiscomfortReview: true };
   if (readiness === 'poor') {
     warnings.push(
       'Indicás recuperación muy baja. Se propone descanso; sólo actividad suave si te sentís bien y sin dolor.',
@@ -86,7 +97,9 @@ export function prepareSession(
     return { session: null, warnings, canOverrideRecovery: true };
   if (override)
     warnings.push(
-      'Elegiste entrenar pese a la recomendación de descanso: una serie por ejercicio y al menos RIR 4. No aumentes cargas ni fuerces ante dolor o malestar.',
+      full
+        ? 'Elegiste entrenar con todas las series del plan pese a la recomendación de descanso o reducción. No se aumentan cargas automáticamente. Detenete si aparece dolor o malestar.'
+        : 'Elegiste entrenar pese a la recomendación de descanso: una serie por ejercicio y al menos RIR 4. No aumentes cargas ni fuerces ante dolor o malestar.',
     );
 
   const sameDayMuscles = new Set<Muscle>();
@@ -104,7 +117,8 @@ export function prepareSession(
     }
   }
 
-  if (readiness === 'tired') {
+  if (readiness === 'tired' && !override) {
+    recoveryRestricted = true;
     warnings.push(
       'Preparación cansada: se reducen las series aproximadamente a la mitad y se dejan al menos 4 repeticiones en reserva. No se cambian cargas automáticamente.',
     );
@@ -123,7 +137,7 @@ export function prepareSession(
     }
 
     const prescription = { ...original };
-    if (override) {
+    if (override && !full) {
       prescription.sets = 1;
       prescription.rir = Math.max(prescription.rir, 4);
       prescription.reduced = true;
@@ -131,15 +145,20 @@ export function prepareSession(
       delete prescription.methodVersion;
       delete prescription.supersetPartnerId;
     }
-    if (readiness === 'tired') {
+    if (readiness === 'tired' && !override) {
       prescription.sets = Math.max(1, Math.ceil(prescription.sets / 2));
       prescription.rir = Math.max(prescription.rir, 4);
     }
     if (exercise.primary.some((muscle) => recentMuscles.has(muscle))) {
-      prescription.sets = Math.min(prescription.sets, 1);
-      prescription.rir = Math.max(prescription.rir, 4);
+      recoveryRestricted = true;
+      if (!full) {
+        prescription.sets = Math.min(prescription.sets, 1);
+        prescription.rir = Math.max(prescription.rir, 4);
+      }
       warnings.push(
-        `${exercise.name}: una serie y al menos RIR 4 por trabajo del mismo músculo principal en las últimas 48 horas. Ajustá según cómo te sientas; no garantiza recuperación.`,
+        full
+          ? `${exercise.name}: trabajaste este músculo en las últimas 48 horas. Se recomienda descansar o reducir; elegiste conservar las series del plan.`
+          : `${exercise.name}: una serie y al menos RIR 4 por trabajo del mismo músculo principal en las últimas 48 horas. Ajustá según cómo te sientas; no garantiza recuperación.`,
       );
     }
 
@@ -208,9 +227,65 @@ export function prepareSession(
       difficulty: 0,
       discomfort: '',
       readiness,
-      ...(override ? { recoveryOverride: true } : {}),
+      ...(override
+        ? { recoveryOverride: true, recoveryMode: full ? ('full' as const) : ('reduced' as const) }
+        : {}),
+      ...(recentPain && options.priorDiscomfortReviewed ? { priorDiscomfortReviewed: true } : {}),
     },
     warnings,
     canOverrideRecovery: !override && recoveryRestricted,
+  };
+}
+
+/** Upgrade a voluntary reduced draft without replacing any recorded results or substitutions. */
+export function restorePlannedSets(session: Session, day: PlanDay): Session {
+  if (
+    session.status === 'finished' ||
+    !session.recoveryOverride ||
+    session.recoveryMode === 'full' ||
+    session.dayId !== day.id ||
+    day.kind !== 'strength' ||
+    session.exercises.length !== day.exercises.length ||
+    session.discomfort.trim() ||
+    session.exercises.some((e) => e.sets.some((s) => s.pain)) ||
+    session.exercises.some((e) => (e.prescription.method ?? 'standard') !== 'standard')
+  ) {
+    throw new Error(
+      'No se pueden restaurar las series de esta sesión. Revisá los síntomas actuales y el plan original.',
+    );
+  }
+  return {
+    ...session,
+    recoveryMode: 'full',
+    exercises: session.exercises.map((entry, index) => {
+      // Reduced overrides retain plan order; replacements retain their position.
+      const original = day.exercises[index];
+      const prescription = {
+        ...original,
+        exerciseId: entry.exerciseId,
+        method: 'standard' as const,
+      };
+      delete prescription.reduced;
+      delete prescription.methodVersion;
+      delete prescription.supersetPartnerId;
+      const missing = Math.max(0, original.sets - entry.sets.length);
+      prescription.sets = entry.sets.length + missing;
+      return {
+        ...entry,
+        prescription,
+        sets: [
+          ...entry.sets,
+          ...Array.from({ length: missing }, () => ({
+            id: crypto.randomUUID(),
+            weight: 0,
+            reps: 0,
+            rir: prescription.rir,
+            completed: false,
+            technique: false,
+            pain: false,
+          })),
+        ],
+      };
+    }),
   };
 }

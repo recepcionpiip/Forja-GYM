@@ -2,7 +2,7 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.10.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.10.2**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
 
 Al final de cada día y de la sesión aparece **Estiramientos del día**. Expandilo y tocá una miniatura para ver la postura, instrucciones y tiempo: 20–30 segundos por posición/lado, una vuelta suave. En Rutinas usa los músculos principales programados; durante el entrenamiento, sólo ejercicios con series completadas. Filtra las limitaciones del perfil y retira las sugerencias si registrás molestias. El tiempo indicado es adicional a fuerza/caminata; podés omitirlo. Son guías opcionales sin registro de cumplimiento ni cronómetro propio, no series de fuerza. Las 12 ilustraciones funcionan offline y se incorporan a programas existentes sin regenerarlos ni cambiar el historial.
 
@@ -165,4 +165,4 @@ El motor y el catálogo residen en `src/domain/`; la persistencia se concentra e
 - PWA offline depende de una carga inicial completa y almacenamiento disponible. La instalación y uso diario en iPhone/Android físicos requieren validación manual; las pruebas de navegador no constituyen certificación de dispositivos.
 - No se entregan dietas, estimaciones exactas de calorías ni recomendaciones médicas. Los indicadores de volumen indirecto y recuperación son aproximaciones explicadas en las especificaciones.
 
-Si el cansancio o la recuperación estimada bloquean el inicio, podés elegir **Entrenar igual, con menos series**: una serie por ejercicio y RIR mínimo 4. La recomendación de descanso sigue visible. La opción es para esa sesión y no ignora dolor/malestar actual ni molestias recientes registradas.
+Si el cansancio o la recuperación estimada recortan el entrenamiento, podés elegir **Entrenar igual, con menos series** o **Entrenar con todas las series del plan**. La recomendación de descanso sigue visible. Si hay molestias registradas anteriormente, confirmá que ahora no tenés dolor ni malestar: no hace falta esperar 24 horas. Si ya empezaste una sesión reducida, **Usar todas las series del plan** agrega las faltantes sin borrar tus registros. La elección se guarda sólo para esa sesión; síntomas actuales siguen separados del cansancio.

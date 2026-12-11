@@ -86,4 +86,6 @@ Tarjeta final «Estiramientos del día», opcional, con duración adicional visi
 
 ## 0.10.1 — descanso recomendado y elección
 
+0.10.2 amplía este diálogo: las molestias anteriores muestran una confirmación de estado actual, necesaria antes de ambas opciones voluntarias. «Entrenar con todas las series del plan» junto a la alternativa reducida; aviso persistente que identifica la dosis elegida. Los borradores voluntarios reducidos ofrecen «Usar todas las series del plan» sin reiniciar la sesión. El estado de confirmación se reinicia cada vez que se abre el diálogo o cambia la preparación declarada.
+
 El diálogo inicial conserva la recomendación y agrega una acción secundaria «Entrenar igual, con menos series», con dosis y excepción al presupuesto explícitas. «Muy cansado» se separa de «Tengo dolor o malestar». En la sesión aparece un aviso persistente de la elección; no se pide cambiar el perfil ni borrar entrenamientos para poder continuar.

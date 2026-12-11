@@ -26,6 +26,7 @@ import {
 } from '../domain/exercise-actions';
 import ExerciseReplacement from './ExerciseReplacement';
 import { checkAdditionalSet } from '../domain/set-budget';
+import { restorePlannedSets } from '../domain/session';
 import {
   applyTrainingMethod,
   getSetTarget,
@@ -59,6 +60,7 @@ interface Props {
   session: Session;
   profile: Profile;
   history: Session[];
+  plannedDay?: PlanDay;
   onChange: (session: Session) => void;
   onFinish: (timing?: SessionTiming) => Promise<boolean>;
   onResume: () => void;
@@ -92,6 +94,7 @@ export default function Workout({
   session,
   profile,
   history,
+  plannedDay,
   onChange,
   onFinish,
   onResume,
@@ -404,11 +407,38 @@ export default function Workout({
         </div>
       </header>
       {session.recoveryOverride && (
-        <p className="notice" role="status">
-          Elegiste entrenar pese a la recomendación de descanso. Sesión reducida: una serie por
-          ejercicio y RIR mínimo 4. Puede superar tu presupuesto semanal orientativo. Podés pausar o
-          terminar cuando quieras; detenete si aparece dolor o malestar.
-        </p>
+        <div className="notice stack">
+          <p role="status">
+            Elegiste entrenar pese a la recomendación de descanso.{' '}
+            {session.recoveryMode === 'full'
+              ? 'Sesión con todas las series del plan.'
+              : 'Sesión reducida: una serie por ejercicio y RIR mínimo 4.'}{' '}
+            Puede superar tu presupuesto semanal orientativo. Podés pausar o terminar cuando
+            quieras; detenete si aparece dolor o malestar.
+          </p>
+          {session.recoveryMode !== 'full' && plannedDay && (
+            <button
+              className="button secondary"
+              disabled={walkSaving || finishing}
+              onClick={() => {
+                try {
+                  const restored = restorePlannedSets(session, plannedDay);
+                  onChange(restored);
+                  setError('');
+                  setExerciseStatus(
+                    'Se agregaron las series pendientes del plan. Tus registros se conservaron.',
+                  );
+                } catch (cause) {
+                  setError(
+                    cause instanceof Error ? cause.message : 'No se pudieron restaurar las series.',
+                  );
+                }
+              }}
+            >
+              Usar todas las series del plan
+            </button>
+          )}
+        </div>
       )}
       <div className="card session-summary">
         <div>

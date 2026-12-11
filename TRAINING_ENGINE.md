@@ -225,4 +225,8 @@ Módulo de lectura derivado del día o de las series realmente completadas. Cat�
 
 ## 0.10.1 — excepción voluntaria de recuperación
 
+Actualización 0.10.2: un registro anterior de molestia no demuestra que persista. Se solicita declaración actual sin dolor/malestar; no se borra el antecedente ni se presenta la declaración como alta médica. Se mantiene la recomendación de descanso/reducción, pero se permite elegir la dosis original del plan, sin recortes por ventanas 24/48 h, cansancio o presupuesto estimado. No aumenta cargas ni cambia el plan. La sesión reducida sigue siendo otra opción. Ante síntomas actuales se mantiene la indicación de detener la actividad dolorosa y buscar orientación. Restaurar un borrador reducido conserva todos los registros y agrega sólo series pendientes; no implica que su recuperación esté medida o garantizada.
+
+Comportamiento anterior de 0.10.1 (sustituido por la elección anterior):
+
 Las ventanas 24/48 h y topes móviles son heurísticas orientativas, no una medición de cansancio. La preparación predeterminada conserva sus recortes; una decisión explícita permite una sesión reducida de una serie por ejercicio, RIR >=4, incluso cuando el presupuesto orientativo ya se consumió (aviso explícito). Es una política de producto, no una dosis científicamente validada ni garantía de recuperación. No hay excepción para síntomas actuales o molestias registradas en las últimas 24 h. La selección de cansancio alto se separa de dolor/malestar. Los controles de series adicionales y métodos continúan reconociendo la prescripción reducida.

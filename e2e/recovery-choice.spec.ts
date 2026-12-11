@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { protocolFixture } from '../src/test-fixtures/protocols';
 
-async function seed(page: Page, recent = false) {
+async function seed(page: Page, recent = false, pain = false) {
   const data = protocolFixture();
   data.draft = null;
+  if (pain) data.sessions[0].discomfort = 'Molestia anterior';
   if (recent)
     data.sessions.forEach((s) => {
       s.finishedAt = new Date(Date.now() - 3600000).toISOString();
@@ -43,6 +44,51 @@ test('cansancio permite elegir entrenar; síntomas y volver a descansar no crean
   await expect(page.getByText(/Elegiste entrenar pese a la recomendación/)).toBeVisible();
   await expect(page.locator('.workout-exercise')).toHaveCount(2);
   await expect(page.getByRole('button', { name: /Completar serie 2/ })).toHaveCount(0);
+});
+
+test('revisa molestias anteriores, elige todas las series y continúa offline', async ({
+  page,
+  context,
+}) => {
+  await seed(page, true, true);
+  const full = page.getByRole('button', {
+    name: 'Entrenar con todas las series del plan',
+    exact: true,
+  });
+  await expect(full).toBeDisabled();
+  await page
+    .getByLabel('Revisé las molestias anteriores y ahora no tengo dolor ni malestar')
+    .check();
+  await full.click();
+  await expect(page.getByText(/Sesión con todas las series del plan/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Completar serie 3/ })).toHaveCount(2);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar entrenamiento', exact: true }).click();
+  await expect(page.getByText(/Sesión con todas las series del plan/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Completar serie 3/ })).toHaveCount(2);
+});
+
+test('recupera todas las series en un borrador reducido sin perder los datos ingresados', async ({
+  page,
+}) => {
+  await seed(page);
+  await page.getByRole('button', { name: /Muy cansado/ }).click();
+  await page.getByRole('button', { name: 'Entrenar igual, con menos series', exact: true }).click();
+  const weight = page.getByRole('spinbutton', {
+    name: 'Press de pecho en máquina, serie 1, peso en kg',
+    exact: true,
+  });
+  await weight.fill('20');
+  await weight.blur();
+  await page.getByRole('button', { name: 'Usar todas las series del plan', exact: true }).click();
+  await expect(page.getByText(/Sesión con todas las series del plan/)).toBeVisible();
+  await expect(weight).toHaveValue('20');
+  await expect(page.getByRole('button', { name: /Completar serie 3/ })).toHaveCount(2);
 });
 
 test('bloqueo por trabajo reciente permite continuar y conserva la elección offline', async ({

@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.10.1
+# Tareas y estado — FORJA GYM 0.10.2
+
+## Series completas y molestias anteriores 0.10.2 — 2026-12-11
+
+Requisitos CHOICE-01–04 definidos antes de implementar. Revisión de molestias anteriores sin espera fija de 24 horas, elección entre sesión reducida/completa y recuperación de series en borradores reducidos sin perder registros ni sustituciones. Nuevos campos opcionales compatibles con respaldos previos. 423 unitarias, compilación, formato y 12 recorridos focalizados aprobados en WebKit/iPhone y Chromium/iPhone/Android. Pruebas incluyen revisión sin/sí, dosis completa, restauración de borrador y reanudación offline. CI general y publicación pendientes de verificación. Validación física en iPhone pendiente.
 
 ## Elección ante cansancio 0.10.1 — 2026-12-11
 

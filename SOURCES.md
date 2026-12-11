@@ -263,4 +263,6 @@ Políticas de producto: 20–30 s por posición/lado, una vuelta opcional (segun
 
 ## Decisión ante cansancio (0.10.1, consulta 2026-12-11)
 
+0.10.2: permitir escoger las series originales y revisar si un antecedente sigue presente es una decisión de autonomía solicitada por el usuario. No se atribuye a las fuentes una recomendación de ignorar dolor ni un plazo universal de recuperación. La confirmación no es evaluación clínica y no borra antecedentes. No se agregan nuevas afirmaciones científicas ni se presenta la dosis elegida como más segura o eficaz.
+
 [ACSM 2026, actualización de entrenamiento de fuerza](https://acsm.org/resistance-training-guidelines-update-2026/?nocache=1774631283) y [position stand](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/): enfatizan individualización y no exigen fallo muscular. Esto no demuestra que sea adecuado entrenar con cualquier fatiga. El permiso explícito, una serie por ejercicio y RIR mínimo 4 son decisiones conservadoras de producto solicitadas por el usuario, no una pauta clínica validada. Las ventanas y topes siguen identificados como estimaciones; dolor/malestar se trata separadamente.

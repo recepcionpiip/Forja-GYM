@@ -76,6 +76,7 @@ export default function App() {
     [readiness, setReadiness] = useState<Session['readiness'] | 'symptoms'>('good'),
     [installOpen, setInstallOpen] = useState(false);
   const [reviewIdle, setReviewIdle] = useState(false);
+  const [priorDiscomfortReviewed, setPriorDiscomfortReviewed] = useState(false);
   useEffect(() => {
     const openNotification = () => {
       if (location.hash !== '#entrenamiento') return;
@@ -252,6 +253,7 @@ export default function App() {
       return;
     }
     setReadiness('good');
+    setPriorDiscomfortReviewed(false);
     setSelectedDay(day);
     setActionError('');
   }
@@ -259,12 +261,14 @@ export default function App() {
     selectedDay && activePlan && data
       ? prepareSession(activePlan, selectedDay, data.sessions, readiness)
       : null;
-  async function begin(allowRecoveryOverride = false) {
+  async function begin(recoveryMode?: 'reduced' | 'full') {
     if (saving) return;
     const proposal =
       selectedDay && activePlan && data
         ? prepareSession(activePlan, selectedDay, data.sessions, readiness, Date.now(), {
-            allowRecoveryOverride: allowRecoveryOverride && prepared?.canOverrideRecovery === true,
+            allowRecoveryOverride: !!recoveryMode && prepared?.canOverrideRecovery === true,
+            recoveryMode,
+            priorDiscomfortReviewed,
           })
         : null;
     if (!proposal?.session) {
@@ -499,6 +503,9 @@ export default function App() {
             session={data.draft}
             profile={data.profile}
             history={data.sessions}
+            plannedDay={data.plans
+              .find((p) => p.id === data.draft!.planId)
+              ?.days.find((d) => d.id === data.draft!.dayId)}
             walk={
               data.plans
                 .find((p) => p.id === data.draft!.planId)
@@ -820,7 +827,10 @@ export default function App() {
                       key={r.id}
                       className={`readiness-option ${readiness === r.id ? 'active' : ''}`}
                       aria-pressed={readiness === r.id}
-                      onClick={() => setReadiness(r.id)}
+                      onClick={() => {
+                        setReadiness(r.id);
+                        setPriorDiscomfortReviewed(false);
+                      }}
                     >
                       <b>{r.label}</b>
                       <span>{r.desc}</span>
@@ -845,16 +855,38 @@ export default function App() {
                 {prepared?.canOverrideRecovery && (
                   <div className="stack">
                     <p className="muted">
-                      Te recomendamos descansar. Si te sentís en condiciones y no tenés dolor ni
-                      malestar, podés elegir una sesión reducida: una serie por ejercicio y RIR 4
-                      como mínimo. Puede superar el presupuesto semanal orientativo.
+                      Te recomendamos descansar o reducir el trabajo. Si te sentís en condiciones,
+                      podés elegir una serie por ejercicio con RIR mínimo 4, o todas las series del
+                      plan. Continuar puede superar el presupuesto semanal orientativo; no se
+                      aumentan los pesos automáticamente.
                     </p>
+                    {prepared.needsDiscomfortReview && (
+                      <label className="notice">
+                        <input
+                          type="checkbox"
+                          checked={priorDiscomfortReviewed}
+                          onChange={(event) => setPriorDiscomfortReviewed(event.target.checked)}
+                        />{' '}
+                        Revisé las molestias anteriores y ahora no tengo dolor ni malestar
+                      </label>
+                    )}
                     <button
                       className="button secondary"
-                      disabled={saving}
-                      onClick={() => void begin(true)}
+                      disabled={
+                        saving || (prepared.needsDiscomfortReview && !priorDiscomfortReviewed)
+                      }
+                      onClick={() => void begin('reduced')}
                     >
                       Entrenar igual, con menos series
+                    </button>
+                    <button
+                      className="button"
+                      disabled={
+                        saving || (prepared.needsDiscomfortReview && !priorDiscomfortReviewed)
+                      }
+                      onClick={() => void begin('full')}
+                    >
+                      Entrenar con todas las series del plan
                     </button>
                   </div>
                 )}

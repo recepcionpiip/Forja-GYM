@@ -69,4 +69,6 @@ Sin cambios de esquema: las guías y el estado expandido son de presentación, n
 
 ## 0.10.1 — decisión de continuar
 
+Ampliación 0.10.2: `Session.recoveryMode?: 'reduced' | 'full'` distingue la dosis elegida. Con `recoveryOverride: true` y sin modo se interpreta el comportamiento reducido anterior. `priorDiscomfortReviewed?: boolean` guarda la declaración de ausencia de síntomas actuales tras revisar un antecedente; no borra ni modifica ese antecedente. Ambos campos opcionales se validan y preservan en IndexedDB/importación/exportación, sin cambiar schemaVersion.
+
 `Session.recoveryOverride?: boolean` conserva la decisión voluntaria de entrenar pese a la recomendación de recuperación. Campo opcional validado en IndexedDB y respaldos; los registros previos sin campo mantienen su significado. No cambia schemaVersion. La sesión mantiene la preparación declarada y prescripciones reducidas; el permiso no se aplica a futuras sesiones.

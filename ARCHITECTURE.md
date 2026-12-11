@@ -75,4 +75,6 @@ Superseries: módulo de dominio `supersets.ts` valida pareja, transformación at
 
 ## 0.10.1 — elección de recuperación
 
+0.10.2 añade modo `reduced/full`, indicador `needsDiscomfortReview` y declaración explícita sobre molestias anteriores. El modo completo evita los recortes heurísticos de preparación; la recomendación permanece. `restorePlannedSets` sólo transforma borradores voluntarios reducidos vinculados al día original, conserva posición de sustituciones y datos de cada serie, agrega pendientes y rechaza sesiones finalizadas o síntomas actuales. Persistencia mediante campos opcionales, sin migración destructiva.
+
 `prepareSession` devuelve `canOverrideRecovery` y acepta una opción explícita `allowRecoveryOverride`. Recalcula restricciones al iniciar. La UI separa síntomas actuales (estado transitorio, nunca genera sesión) de cansancio alto, ofrece la excepción sólo ante restricciones de recuperación y muestra el estado guardado al retomar. El dominio sigue rechazando síntomas y días inválidos incluso si recibe la opción directamente.

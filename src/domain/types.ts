@@ -213,6 +213,8 @@ export interface Session {
   discomfort: string;
   readiness: 'good' | 'tired' | 'poor';
   recoveryOverride?: boolean;
+  recoveryMode?: 'reduced' | 'full';
+  priorDiscomfortReviewed?: boolean;
 }
 export interface Measurement {
   id: string;

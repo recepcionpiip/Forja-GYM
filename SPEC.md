@@ -206,3 +206,10 @@ Aceptación: selección de torso/piernas/full body y brazos, ningún duplicado, 
 - FAT-02: opción voluntaria prepara una serie por ejercicio con RIR mínimo 4, sin cargas sugeridas automáticas, y advierte que puede superar el presupuesto orientativo. No modifica programa/historial y no permite agregar series que anulen esta reducción.
 - FAT-03: separar cansancio de dolor/malestar en la elección inicial. El permiso por cansancio no ignora síntomas actuales o molestias recientes registradas ni permite días de recuperación o ajenos al programa.
 - FAT-04: mostrar durante la sesión la decisión de continuar con volumen reducido; persistirla/exportarla/importarla mediante campo opcional compatible con datos anteriores. Probar inicio voluntario, volver a descansar sin crear borrador, síntomas no anulables y reanudación offline.
+
+## 0.10.2 — molestias anteriores y series completas (requisitos previos)
+
+- CHOICE-01: las molestias registradas anteriormente no imponen una espera obligatoria de 24 horas. Mostrar el antecedente y pedir confirmar que actualmente no hay dolor ni malestar antes de continuar; conservar el registro original. Síntomas declarados ahora siguen separados de cansancio.
+- CHOICE-02: cuando la preparación recomienda descanso o recorta series por cansancio, ventanas de recuperación o volumen estimado, ofrecer tanto sesión reducida como todas las series del plan. La elección es por sesión, explícita, conserva avisos y no asigna pesos automáticamente.
+- CHOICE-03: permitir pasar un borrador voluntario reducido a las series del plan, conservando identidad, tiempos, sustituciones y resultados ya cargados. Agregar sólo las series faltantes, sin borrar ni completar datos. No alterar sesiones finalizadas.
+- CHOICE-04: persistir modo elegido y revisión del antecedente en campos opcionales compatibles con respaldos anteriores. Aceptación: molestias anteriores revisadas/sin revisar, síntomas actuales, cansancio, ventanas 24/48 h, volumen, restauración sin pérdida de datos, IndexedDB, exportación/importación y reanudación móvil offline.
