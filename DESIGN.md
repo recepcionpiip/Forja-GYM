@@ -79,3 +79,7 @@ Peso vacío con placeholder 0; el placeholder no es un dígito que haya que borr
 ### Abdominales 0.9 (criterios previos)
 
 Conservar el estilo editorial de las guías existentes en ocho imágenes originales. Isométricos: una postura mantenida; ejercicios dinámicos: dos posiciones. Mostrar una indicación de conteo junto a los datos de la sesión y en la guía (cada toque/lado es una repetición; planchas laterales: segundos totales de ambos lados). No cargar imágenes externas ni confundir el color muscular orientativo con una medida fisiológica.
+
+### Estiramientos 0.10
+
+Tarjeta final «Estiramientos del día», opcional, con duración adicional visible y grupos principales. Guías en tarjetas compactas con miniatura local, nombre, segundos por lado y expansión mediante el diálogo existente de vidrio y cierre fijo. Estiramientos separados visualmente de las series; sin botones ficticios de completado. Ilustraciones originales, una postura por ejercicio salvo antebrazos (dos posiciones). Mostrar de forma explícita zonas sin opción compatible y pausa de recomendaciones ante molestias.

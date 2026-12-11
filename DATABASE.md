@@ -62,3 +62,7 @@ No hay claves de API ni backend. Datos aislados por origen/navegador; Safari y P
 `TrainingMethod` agrega `tempo` y `superset`, versión 1. `Prescription.supersetPartnerId?: string` identifica el otro ejercicio de la pareja; enlaces recíprocos, dos entradas, igual cantidad de series, patrones compatibles y bases tradicionales obligatorias. Tempo fijo queda definido por método/versión. Las bases no contienen enlaces. Planes base siguen tradicionales; no cambia schemaVersion 1. Importaciones antiguas siguen válidas; métodos desconocidos y parejas huérfanas se rechazan.
 
 0.5.1: sin cambios de esquema. La edición transitoria de los inputs no se agrega al respaldo; los valores numéricos siguen guardándose con cada cambio.
+
+## Estiramientos (0.10)
+
+Sin cambios de esquema: las guías y el estado expandido son de presentación, no registros de fuerza. No se guardan como series ni suman volumen/tonelaje. No hay registro de cumplimiento o cronómetro específico de estiramientos en esta versión. En sesiones abiertas se derivan de los IDs reales y series completadas válidas; las molestias inhiben las sugerencias. Historial y respaldos existentes se conservan.

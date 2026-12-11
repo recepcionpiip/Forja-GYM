@@ -1,5 +1,5 @@
 import { chromium, devices, expect } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
 // Smoke test portable para raíz o subruta de GitHub Pages. No crea datos personales.
 const url = process.env.FORJA_TEST_URL || 'http://127.0.0.1:4173/';
 const browser = await chromium.launch();
@@ -62,6 +62,23 @@ try {
     });
   expect(offlineImages).toHaveLength(69);
   expect(offlineImages.every((width) => width > 0)).toBe(true);
+  const stretchFiles = (await readdir('public/stretch-art')).filter((name) =>
+    name.endsWith('.webp'),
+  );
+  expect(stretchFiles).toHaveLength(12);
+  const offlineStretches = await page.evaluate(
+    async (urls) =>
+      Promise.all(
+        urls.map(async (src) => {
+          const image = new Image();
+          image.src = src;
+          await image.decode();
+          return image.naturalWidth;
+        }),
+      ),
+    stretchFiles.map((name) => new URL(`stretch-art/${name}`, url).href),
+  );
+  expect(offlineStretches.every((width) => width > 0)).toBe(true);
   await context.setOffline(false);
   if (process.env.FORJA_EXPECT_VERSION) {
     await page.getByRole('navigation').getByRole('button', { name: 'Perfil', exact: true }).click();
@@ -84,7 +101,7 @@ try {
   await page.screenshot({ path: 'artifacts/forja-desktop.png', fullPage: true });
   expect(errors).toEqual([]);
   console.log(
-    `PWA verificada en ${url}: manifest, PNG, scope, offline, 70 ejercicios con 69 imágenes, viewport 320px.`,
+    `PWA verificada en ${url}: manifest, PNG, scope, offline, 70 ejercicios con 69 imágenes y 12 estiramientos ilustrados, viewport 320px.`,
   );
   await context.close();
 } finally {

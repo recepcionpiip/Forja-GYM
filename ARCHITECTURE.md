@@ -68,3 +68,7 @@ Vitest para dominio y repositorio con fake-indexeddb; Playwright para recorrido 
 Superseries: módulo de dominio `supersets.ts` valida pareja, transformación atómica y secuencia. `methods.ts` incluye tempo y su duración. UI aplica cambios explícitos al borrador; repositorio valida estructura y conserva historial/respaldos. No hay automatización por sexo ni nuevos servicios externos.
 
 `SetNumberInput` separa texto transitorio del valor numérico del borrador. Preserva el eco de las pulsaciones propias y sincroniza cambios externos de carga. El almacenamiento y las reglas de entrenamiento no cambian.
+
+## Cierre con estiramientos (0.10)
+
+`domain/stretching.ts` contiene catálogo y funciones puras de selección/duración, independientes del motor de fuerza. `StretchingCard` consume esa selección en Rutinas y Workout, con modal `MovementDialog` compartido con las guías de ejercicios. Los WebP de `public/stretch-art/` entran en el precache estático. La selección se recalcula desde el perfil y día/sesión actuales; no hace solicitudes externas ni modifica planes.

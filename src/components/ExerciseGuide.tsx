@@ -93,6 +93,35 @@ export function GuideDialog({
   closeLabel?: string;
   children?: ReactNode;
 }) {
+  return (
+    <MovementDialog
+      id={exercise.id}
+      title={exercise.name}
+      subtitle={exercise.englishName}
+      onClose={onClose}
+      closeLabel={closeLabel}
+    >
+      <ExerciseGuideContent exercise={exercise} />
+      {children}
+    </MovementDialog>
+  );
+}
+
+export function MovementDialog({
+  id,
+  title,
+  subtitle,
+  onClose,
+  closeLabel = 'Cerrar guía',
+  children,
+}: {
+  id: string;
+  title: string;
+  subtitle?: string;
+  onClose: () => void;
+  closeLabel?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -110,12 +139,12 @@ export function GuideDialog({
   useEffect(() => {
     contentRef.current?.scrollTo(0, 0);
     ref.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true });
-  }, [exercise.id]);
+  }, [id]);
   return createPortal(
     <dialog
       ref={ref}
       className="modal card exercise-guide-dialog"
-      aria-label={`Guía de ${exercise.name}`}
+      aria-label={`Guía de ${title}`}
       onCancel={onClose}
       onClose={onClose}
       onKeyDown={(event) => {
@@ -154,9 +183,8 @@ export function GuideDialog({
         className="guide-dialog-inner"
         onClick={(event) => event.stopPropagation()}
       >
-        <h2>{exercise.name}</h2>
-        <p className="muted">{exercise.englishName}</p>
-        <ExerciseGuideContent exercise={exercise} />
+        <h2>{title}</h2>
+        {subtitle && <p className="muted">{subtitle}</p>}
         {children}
       </div>
     </dialog>,

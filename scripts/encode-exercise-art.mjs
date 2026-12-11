@@ -1,6 +1,9 @@
 // Technical format/size conversion only; no changes to illustration content.
 import { chromium } from '@playwright/test';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+const sourceDir = process.argv[3] ?? 'artifacts/exercise-art';
+const outputDir = process.argv[4] ?? 'public/exercise-art';
+await mkdir(outputDir, { recursive: true });
 const entries = JSON.parse(
   await readFile(process.argv[2] ?? 'artifacts/exercise-art/generated.json', 'utf8'),
 );
@@ -9,7 +12,7 @@ const output = [];
 try {
   const page = await browser.newPage();
   for (const { id } of entries) {
-    const source = await readFile(`artifacts/exercise-art/${id}.png`);
+    const source = await readFile(`${sourceDir}/${id}.png`);
     const result = await page.evaluate(async (data) => {
       const img = new Image();
       img.src = 'data:image/png;base64,' + data;
@@ -26,10 +29,10 @@ try {
       };
     }, source.toString('base64'));
     const encoded = Buffer.from(result.data, 'base64');
-    await writeFile(`public/exercise-art/${id}.webp`, encoded);
+    await writeFile(`${outputDir}/${id}.webp`, encoded);
     output.push({ id, width: result.width, height: result.height, bytes: encoded.length });
   }
-  await writeFile('artifacts/exercise-art/encoded.json', JSON.stringify(output, null, 2));
+  await writeFile(`${sourceDir}/encoded.json`, JSON.stringify(output, null, 2));
   console.log(
     JSON.stringify({ files: output.length, bytes: output.reduce((sum, e) => sum + e.bytes, 0) }),
   );

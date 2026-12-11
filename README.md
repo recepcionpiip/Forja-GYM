@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.9.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.10.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Al final de cada día y de la sesión aparece **Estiramientos del día**. Expandilo y tocá una miniatura para ver la postura, instrucciones y tiempo: 20–30 segundos por posición/lado, una vuelta suave. En Rutinas usa los músculos principales programados; durante el entrenamiento, sólo ejercicios con series completadas. Filtra las limitaciones del perfil y retira las sugerencias si registrás molestias. El tiempo indicado es adicional a fuerza/caminata; podés omitirlo. Son guías opcionales sin registro de cumplimiento ni cronómetro propio, no series de fuerza. Las 12 ilustraciones funcionan offline y se incorporan a programas existentes sin regenerarlos ni cambiar el historial.
 
 Entrega de prueba confirmada por el usuario en iPhone bloqueado tras corregir el transporte de Cloudflare. Si ya hay una prueba programada, repetir el toque conserva el mismo aviso. Los errores indican si se alcanzó una cuota, venció la suscripción o falló el servidor.
 

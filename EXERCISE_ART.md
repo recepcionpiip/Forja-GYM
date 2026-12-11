@@ -28,3 +28,7 @@ Ocho recursos originales nuevos creados con imagegen y convertidos técnicamente
 ## 0.9.1 — cruces en polea, 2026-12-11
 
 Un recurso adicional original, 46.600 bytes WebP, inspeccionado en dos posiciones con cables conectados, apoyo estable y pectorales resaltados. [Prompt exacto y procedencia](docs/chest-art-prompt.json); herramienta imagegen integrada. Original de trabajo en artifacts/exercise-art/cable-crossover.png, final en public/exercise-art/cable-crossover.webp. Conversión técnica con `node scripts/encode-exercise-art.mjs artifacts/exercise-art/chest-generated.json`. No equivale a revisión profesional independiente.
+
+## 0.10 — estiramientos, 2026-12-11
+
+Doce ilustraciones originales creadas con imagegen, separadas en `public/stretch-art/`: 421.860 bytes WebP en total. Una postura sostenida por guía; antebrazos contiene dos posiciones de muñeca. [Prompts exactos](docs/stretch-art-prompts.json), incluyendo corrección de cabeza/hombros apoyados en figura cuatro y regeneración del segundo lote para mantener el estilo. Inspección visual durante el desarrollo; no validación profesional independiente. No se reutilizan imágenes de Mayo, Nike, ACE u otras fuentes. PNG de trabajo en `artifacts/stretch-art/` (ignorados); conversión técnica reproducible: `node scripts/encode-exercise-art.mjs artifacts/stretch-sources.json artifacts/stretch-art public/stretch-art`. El manifiesto local contiene los IDs registrados en los prompts. Sólo los WebP finales se necesitan en CI/app. Total combinado: 69 imágenes de fuerza + 12 de estiramientos, 3.701.366 bytes.

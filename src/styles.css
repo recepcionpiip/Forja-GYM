@@ -2776,3 +2776,107 @@ h3 {
     gap: 5px;
   }
 }
+
+/* Optional cooldown guide: separate from strength set cards. */
+.stretching-card {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(128, 178, 255, 0.035);
+}
+.stretching-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 68px;
+  padding: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.stretching-summary::-webkit-details-marker {
+  display: none;
+}
+.stretching-summary > span {
+  flex: 1;
+  min-width: 0;
+}
+.stretching-summary strong,
+.stretching-summary small,
+.stretch-item strong,
+.stretch-item small {
+  display: block;
+}
+.stretching-summary small,
+.stretch-item small {
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.stretching-summary > svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.stretching-card details[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.stretching-content {
+  padding: 0 1rem 1rem;
+}
+.stretch-list {
+  display: grid;
+  gap: 0.7rem;
+}
+.stretch-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 88px;
+  padding: 0.75rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.stretch-item > span {
+  flex: 1;
+  min-width: 0;
+}
+.stretch-item > svg {
+  flex-shrink: 0;
+}
+.stretch-item > img {
+  width: 92px;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: #090b0e;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.stretch-guide > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.stretching-summary:focus-visible,
+.stretch-item:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 380px) {
+  .stretch-item {
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+  .stretch-item > img {
+    width: 66px;
+  }
+  .stretch-item strong {
+    font-size: 0.9rem;
+  }
+  .stretch-item small {
+    font-size: 0.76rem;
+  }
+}

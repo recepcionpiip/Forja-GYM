@@ -44,6 +44,8 @@ import {
 } from '../domain/types';
 import { localDate } from '../domain/metrics';
 import WalkCard from './WalkCard';
+import StretchingCard from './StretchingCard';
+import { sessionStretches } from '../domain/stretching';
 import SupersetControls from './SupersetControls';
 import SetNumberInput from './SetNumberInput';
 import ExerciseThumbnail from './ExerciseGuide';
@@ -996,6 +998,8 @@ export default function Workout({
           onRetry={onRetryWalkSave}
         />
       )}
+
+      <StretchingCard selection={sessionStretches(session, profile)} mode="performed" />
 
       <section className="card stack">
         <div>

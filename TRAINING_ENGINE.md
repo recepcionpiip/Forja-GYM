@@ -218,3 +218,7 @@ Ocho variantes adicionales amplían opciones, no la dosis del programa. Las plan
 ### Cruces en polea 0.9.1
 
 Variante de aducción de pecho, misma familia que aperturas en máquina. Mismo aporte de volumen: pecho directo, hombros indirectos. Sólo intermedio/avanzado con poleas y sin etiquetas de limitación de hombro/espalda. Se conserva dosis y unidad al sustituir; sin duplicados ni cambios automáticos del plan. Carga registrada por torre, misma selección en ambos lados; valores de poleas no son fuerzas medidas ni comparables entre máquinas con diferentes relaciones mecánicas.
+
+### Estiramientos al terminar (0.10, diseño previo)
+
+Módulo de lectura derivado del día o de las series realmente completadas. Catálogo separado, sin persistencia nueva ni migración. Se muestran las zonas principales para evitar convertir todo aporte estabilizador en una obligación extra. Se deduplican variantes con cobertura compartida. Tiempos orientativos de 20–30 s por posición/lado y 10 s de transición por guía; una vuelta. Tiempo adicional explícito, fuera del presupuesto ya guardado del plan. No modifica volumen, progresión ni duración registrada; el tiempo real de la sesión sigue bajo control del usuario. Filtrar etiquetas de limitación; bloquear sugerencias ante dolor o notas sin aclaración profesional.

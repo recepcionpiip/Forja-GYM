@@ -1,8 +1,12 @@
-# Tareas y estado — FORJA GYM 0.9.1
+# Tareas y estado — FORJA GYM 0.10.0
+
+## Estiramientos 0.10.0 — 2026-12-11
+
+Requisitos STRETCH-01–05 definidos antes del código. Catálogo independiente de 12 guías y 12 imágenes originales (421.860 bytes). Selección por músculos principales, dosis por lado/posición y tiempo adicional; limitaciones, dolor y días sin fuerza contemplados. Integración al final de Rutinas y sesión; modal compartido accesible, plegado y offline. Sin migración ni registro de cumplimiento. 411 unitarias, compilación, formato y 15 recorridos focalizados/regresiones aprobados en WebKit/iPhone y Chromium/iPhone/Android. Capturas a 320 px inspeccionadas; cierre, foco, imágenes offline y retiro de sugerencias ante molestias verificados. Publicación/CI completo en curso. Revisión profesional independiente de ilustraciones y selección pendiente.
 
 ## Cruces en polea 0.9.1 — 2026-12-11
 
-Ejercicio de pecho con imagen propia, técnica, carga por lado, nivel/equipo/restricciones y alternativas a aperturas en máquina. Catálogo: 70 ejercicios, 69 imágenes (3.279.506 bytes). 400 pruebas unitarias y tres recorridos focalizados en WebKit/iPhone y Chromium/iPhone/Android aprobados, incluyendo sustitución y registro offline. Compilación aprobada; publicación/CI completo pendientes. Revisión profesional independiente pendiente.
+Ejercicio de pecho con imagen propia, técnica, carga por lado, nivel/equipo/restricciones y alternativas a aperturas en máquina. Catálogo: 70 ejercicios, 69 imágenes (3.279.506 bytes). 400 pruebas unitarias y tres recorridos focalizados en WebKit/iPhone y Chromium/iPhone/Android aprobados, incluyendo sustitución y registro offline. [CI completo aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48820747644) y [Pages publicado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48822056688). HTTPS 0.9.1, catálogo/69 imágenes offline y 320 px verificados. Revisión profesional independiente pendiente.
 
 ## Biblioteca de abdominales 0.9.0 — 2026-12-11
 

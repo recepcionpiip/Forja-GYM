@@ -19,6 +19,8 @@ import {
 import { formatDate, localDate } from '../domain/metrics';
 import BodyMap from './BodyMap';
 import WalkCard from './WalkCard';
+import StretchingCard from './StretchingCard';
+import { dayStretches } from '../domain/stretching';
 import ExerciseThumbnail from './ExerciseGuide';
 const weekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const levelNames = { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado' };
@@ -355,6 +357,10 @@ export default function Routines({
                   onRetry={onRetryWalkSave}
                 />
               )}
+              <StretchingCard
+                selection={dayStretches(day, data.profile ?? plan.profileSnapshot)}
+                mode="planned"
+              />
             </article>
           ))}
         </div>

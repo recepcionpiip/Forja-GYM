@@ -1,8 +1,12 @@
 # Historial de FORJA GYM
 
+## 0.10.0 — 2026-12-11
+
+Cierre opcional de estiramientos al final de cada día y sesión. Doce guías con ilustraciones originales locales, duración por lado, instrucciones y precauciones. Selección por músculos principales programados o realmente completados; filtra limitaciones y suspende sugerencias ante molestias. Tiempo adicional explícito, sin modificar rutinas, volumen ni historial. Publicación pendiente de validación completa.
+
 ## 0.9.1 — 2026-12-11
 
-Agrega Cruces en polea para pecho, con ilustración original, instrucciones y registro de kg por lado. Alternativa compatible a aperturas en máquina para intermedios/avanzados con poleas y sin limitaciones incompatibles. Mantiene dosis y programas guardados. Publicación pendiente de CI completo.
+Agrega Cruces en polea para pecho, con ilustración original, instrucciones y registro de kg por lado. Alternativa compatible a aperturas en máquina para intermedios/avanzados con poleas y sin limitaciones incompatibles. Mantiene dosis y programas guardados. [CI aprobado](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48820747644) y [publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48822056688). Versión 0.9.1 pública, 70 ejercicios y 69 imágenes verificados offline y a 320 px.
 
 ## 0.9.0 — 2026-12-11
 
