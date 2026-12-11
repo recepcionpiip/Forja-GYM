@@ -130,6 +130,8 @@ const sessionSchema = z.object({
     .max(20),
   elapsedSeconds: finite.min(0).max(604800),
   runningSince: finite.nonnegative().optional(),
+  lastActivityAt: finite.nonnegative().optional(),
+  idlePausedAt: finite.nonnegative().optional(),
   restEndsAt: finite.nonnegative().optional(),
   difficulty: finite.int().min(0).max(10),
   discomfort: z.string().max(1000),

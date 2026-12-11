@@ -219,3 +219,7 @@ Las instrucciones del catálogo y los gráficos corporales son originales. No se
 ## Duración 0.7.4 — 2026-12-11
 
 Corrección de registro motivada por el caso del usuario: sesión abierta por olvido con aproximadamente 900 minutos. El umbral de revisión (>180 minutos o cambio de día) es una política de interfaz, no una regla científica sobre duración del entrenamiento. No se introducen recomendaciones médicas ni nuevas prescripciones.
+
+## Inactividad 0.7.5 — 2026-12-11
+
+Umbral de 15 minutos solicitado por el usuario para prevenir sesiones olvidadas. No es una regla científica. La pausa se reconcilia con marcas persistidas cuando el navegador vuelve a ejecutar; no se promete ejecución puntual ni notificaciones con iOS suspendido.

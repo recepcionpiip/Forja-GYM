@@ -9,6 +9,7 @@ export interface SessionTiming {
 /** A review trigger, never a physiological limit or an inferred training duration. */
 export function needsTimingReview(session: Session, now = Date.now()): boolean {
   return (
+    session.idlePausedAt !== undefined ||
     sessionSeconds(session, now) > 180 * 60 ||
     localDate(new Date(session.startedAt)) !== localDate(new Date(now))
   );
@@ -35,6 +36,7 @@ export function correctSessionTiming(
     elapsedSeconds,
     runningSince: undefined,
     restEndsAt: undefined,
+    idlePausedAt: undefined,
   };
 }
 
@@ -52,6 +54,7 @@ export function finishSession(session: Session, timing?: SessionTiming, now = Da
     elapsedSeconds: Math.floor(sessionSeconds(session, now)),
     runningSince: undefined,
     restEndsAt: undefined,
+    idlePausedAt: undefined,
   };
 }
 

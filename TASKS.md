@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.7.4
+# Tareas y estado — FORJA GYM 0.7.5
+
+## Inactividad 0.7.5 — 2026-12-11
+
+IDLE-01/03 definidos previamente. Pausa tras 15 minutos sin cambios de entrenamiento, corte exacto persistente, reconciliación al volver y aviso global con continuar/revisar fin. Compatibilidad con borradores antiguos y pausas manuales, sin push ni finalización automática. Compilación y 350 unitarias aprobadas. Nueve recorridos nuevos aprobados en WebKit/iPhone y Chromium/iPhone/Android: umbral con reloj controlado, registro que renueva el plazo, navegación, pausa manual, retorno tardío offline, respaldo, continuación, revisión de fin, borrador antiguo, error de escritura y reintento. Regresión de duración y entrenamiento aprobada. Captura móvil del aviso inspeccionada; formato correcto. Verificación completa, publicación y prueba física pendientes.
 
 ## Duración 0.7.4 — 2026-12-11
 

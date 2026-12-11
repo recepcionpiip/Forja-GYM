@@ -170,6 +170,7 @@ export function prepareSession(
       exercises: prepared,
       elapsedSeconds: 0,
       runningSince: now,
+      lastActivityAt: now,
       difficulty: 0,
       discomfort: '',
       readiness,

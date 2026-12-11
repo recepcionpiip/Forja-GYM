@@ -206,3 +206,7 @@ SUP-01/02 y TMP-01/02: optativos durante la sesión, antes de ingresar datos. Co
 ## Corrección de duración 0.7.4
 
 No cambia prescripciones, volumen ni progresión. El umbral de 180 minutos y el cambio de día sólo solicitan revisión de un registro posiblemente olvidado; no son recomendaciones deportivas. Recuperación y orden de sesiones usan finishedAt corregido explícitamente por el usuario, evitando registrar hoy un entrenamiento que terminó ayer.
+
+## Inactividad 0.7.5
+
+Quince minutos sin registros es una política de interfaz solicitada por el usuario, no un indicador de fatiga ni una prescripción de descansos. No modifica series, cargas ni recuperación; el usuario confirma el fin real al terminar una sesión pausada automáticamente.

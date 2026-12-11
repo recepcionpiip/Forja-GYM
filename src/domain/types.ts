@@ -206,6 +206,8 @@ export interface Session {
   exercises: SessionExercise[];
   elapsedSeconds: number;
   runningSince?: number;
+  lastActivityAt?: number;
+  idlePausedAt?: number;
   restEndsAt?: number;
   difficulty: number;
   discomfort: string;

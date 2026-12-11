@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AppData } from '../domain/types';
 import { loadData, saveData, validateData } from './repository';
+import { reconcileInactivity } from '../domain/inactivity';
 export default function useAppData() {
   const [data, setData] = useState<AppData | null>(null),
     [error, setError] = useState(''),
@@ -18,6 +19,8 @@ export default function useAppData() {
         if (!cancelled) {
           current.current = loaded;
           setData(loaded);
+          if (loaded.draft && reconcileInactivity(loaded.draft) !== loaded.draft)
+            await update((d) => d);
         }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : 'No se pudo abrir IndexedDB.');
@@ -37,8 +40,20 @@ export default function useAppData() {
         if (!cancelled) await hold;
       });
     } else void init();
+    const checkIdle = () => {
+      const draft = current.current?.draft;
+      if (!cancelled && draft && reconcileInactivity(draft) !== draft) void update((d) => d);
+    };
+    const timer = window.setInterval(checkIdle, 1000);
+    window.addEventListener('focus', checkIdle);
+    window.addEventListener('pageshow', checkIdle);
+    document.addEventListener('visibilitychange', checkIdle);
     return () => {
       cancelled = true;
+      clearInterval(timer);
+      window.removeEventListener('focus', checkIdle);
+      window.removeEventListener('pageshow', checkIdle);
+      document.removeEventListener('visibilitychange', checkIdle);
       release();
     };
   }, []);
@@ -46,7 +61,12 @@ export default function useAppData() {
     if (!current.current) return Promise.resolve(false);
     let next: AppData;
     try {
-      next = validateData({ ...change(current.current), updatedAt: new Date().toISOString() });
+      const changed = change(current.current);
+      next = validateData({
+        ...changed,
+        draft: changed.draft ? reconcileInactivity(changed.draft) : null,
+        updatedAt: new Date().toISOString(),
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Datos no válidos.');
       return Promise.resolve(false);

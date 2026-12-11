@@ -1,5 +1,9 @@
 # Diseño FORJA GYM
 
+## Pausa por inactividad 0.7.5
+
+Aviso persistente «¿Seguís entrenando?» en entrenamiento y otras pestañas cuando transcurren 15 minutos sin registros. Acciones grandes: «Seguir entrenando» y «Revisar y terminar». Se explica que el exceso no suma tiempo y las series se conservan. Terminar presenta los minutos contabilizados y el fin de referencia en la pausa, ambos revisables, sin anunciar que se conoce el fin real. Una pausa manual conserva su aviso habitual. No requiere permiso de notificaciones.
+
 ## Tiempo real 0.7.4
 
 En entrenamiento se informa una duración que requiere revisión por sesión de otro día o >3 horas. Finalizar abre el formulario de minutos reales y fecha/hora de fin, sin adivinar el tiempo. También hay acceso voluntario a «Corregir duración y horario». En Progreso, cada sesión expandida ofrece la misma acción. El campo de minutos se puede vaciar y reemplazar, acepta coma/punto decimal y utiliza teclado decimal. Cancelar conserva los datos; guardado/error visibles. Indicar que los descansos entre series se incluyen y las pausas largas/tiempo olvidado se descuentan.

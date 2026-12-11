@@ -16,7 +16,7 @@ export default function SessionTimingEditor({
 }) {
   const [minutes, setMinutes] = useState(() => String(Math.floor(sessionSeconds(session) / 60)));
   const [end, setEnd] = useState(() =>
-    localDateTime(session.finishedAt ?? new Date().toISOString()),
+    localDateTime(session.finishedAt ?? new Date(session.idlePausedAt ?? Date.now()).toISOString()),
   );
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -47,6 +47,12 @@ export default function SessionTimingEditor({
     >
       <div>
         <h3>Tiempo real de entrenamiento</h3>
+        {session.idlePausedAt !== undefined && (
+          <p className="notice">
+            El tiempo mostrado incluye los 15 minutos hasta la pausa automática. Revisá cuándo
+            terminaste realmente antes de guardar.
+          </p>
+        )}
         <p className="muted">
           Inicio: {new Date(session.startedAt).toLocaleString('es-AR')}. Incluí los descansos entre
           series, pero descontá las pausas largas y el tiempo que quedó abierta por olvido.

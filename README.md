@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.7.4**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.7.5**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+La sesión se pausa automáticamente tras **15 minutos sin registrar actividad**. Aparece «¿Seguís entrenando?» con **Seguir entrenando** o **Revisar y terminar**. Conserva series y excluye el tiempo posterior al vencimiento; continuar empieza un nuevo tramo. Si iOS suspendió la app, aplica la pausa al volver/reabrir con las marcas guardadas; no garantiza alertas en la pantalla bloqueada. Navegar o mirar la guía no reinicia el plazo. Los borradores anteriores sin marca empiezan a vigilarse al actualizar, sin recortar su tiempo pasado.
 
 Si olvidaste finalizar una sesión, usá **Corregir duración y horario** al terminar: indicá minutos reales y fecha/hora de fin. Si ya la guardaste, entrá en **Progreso → Historial de entrenamiento → Ver sesión → Corregir duración y horario**. Conserva las series, cargas y repeticiones. Al pasar de 3 horas o cambiar de día se exige revisar antes de finalizar; no se estima ni recorta automáticamente el tiempo, ni se pausa por bloquear la pantalla.
 

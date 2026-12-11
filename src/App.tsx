@@ -43,6 +43,8 @@ import Routines from './components/Routines';
 import Library from './components/Library';
 import Progress from './components/Progress';
 import AppUpdate from './components/AppUpdate';
+import IdleSessionNotice from './components/IdleSessionNotice';
+import { recordSessionActivity, resumeSession } from './domain/inactivity';
 type Tab = 'home' | 'routines' | 'exercises' | 'progress' | 'profile';
 const nav = [
   { id: 'home', label: 'Inicio', icon: HomeIcon },
@@ -71,6 +73,7 @@ export default function App() {
   const [selectedDay, setSelectedDay] = useState<PlanDay | null>(null),
     [readiness, setReadiness] = useState<Session['readiness']>('good'),
     [installOpen, setInstallOpen] = useState(false);
+  const [reviewIdle, setReviewIdle] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -280,10 +283,27 @@ export default function App() {
     }
   }
   async function recordWalk(log: CardioLog): Promise<boolean> {
-    return update((d) => upsertDayWalk(d, log));
+    return update((d) => {
+      const changed = upsertDayWalk(d, log);
+      if (d.draft && d.draft.planId === log.planId && d.draft.dayId === log.dayId)
+        changed.draft = recordSessionActivity(d.draft, d.draft);
+      return changed;
+    });
+  }
+  async function continueIdle() {
+    if (await update((d) => ({ ...d, draft: d.draft ? resumeSession(d.draft) : null }))) {
+      setReviewIdle(false);
+      setWorkout(true);
+    }
   }
   async function clearWalk(id: string): Promise<boolean> {
-    return update((d) => removeDayWalk(d, id));
+    return update((d) => {
+      const log = d.cardio.find((c) => c.id === id);
+      const changed = removeDayWalk(d, id);
+      if (d.draft && log?.planId === d.draft.planId && log?.dayId === d.draft.dayId)
+        changed.draft = recordSessionActivity(d.draft, d.draft);
+      return changed;
+    });
   }
   function exportData() {
     if (!data) return;
@@ -405,6 +425,16 @@ export default function App() {
         ))}
       </nav>
       <main id="main" className="main-content">
+        {!workout && data.draft?.idlePausedAt !== undefined && (
+          <IdleSessionNotice
+            disabled={saving}
+            onContinue={() => void continueIdle()}
+            onFinish={() => {
+              setReviewIdle(true);
+              setWorkout(true);
+            }}
+          />
+        )}
         {(error || actionError) && (
           <div className="error-banner" role="alert">
             <p>{error || actionError}</p>
@@ -425,6 +455,8 @@ export default function App() {
         )}
         {workout && data.draft && data.profile ? (
           <Workout
+            reviewOnOpen={reviewIdle && data.draft.idlePausedAt !== undefined}
+            onResume={() => void continueIdle()}
             session={data.draft}
             profile={data.profile}
             history={data.sessions}
@@ -440,7 +472,11 @@ export default function App() {
             walkSaveError={error}
             onRetryWalkSave={retry}
             onChange={(session) => {
-              void update((d) => ({ ...d, draft: session }));
+              void update((d) => ({
+                ...d,
+                draft:
+                  d.draft?.id === session.id ? recordSessionActivity(d.draft, session) : d.draft,
+              }));
             }}
             onFinish={finish}
             onClose={() => setWorkout(false)}

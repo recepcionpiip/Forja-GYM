@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.7.5 — 2026-12-11
+
+Pausa automática a los 15 minutos sin registrar datos de entrenamiento, aviso para continuar o revisar y terminar, y exclusión del tiempo posterior incluso al reabrir tras suspensión de iOS. Conserva series, marcas en respaldos y pausas manuales. Borradores antiguos empiezan a vigilarse sin recortar tiempo previo. No finaliza ni envía notificaciones externas. 350 unitarias y nueve recorridos nuevos de inactividad aprobados, además de regresión de entrenamiento/duración. Publicación pendiente.
+
 ## 0.7.4 — 2026-12-11
 
 Permite corregir minutos reales y fecha/hora de fin en sesiones olvidadas, tanto al finalizar como en el historial. Exige revisión si se supera 3 horas activas o cambia el día local; no estima automáticamente el entrenamiento. Conserva series, cargas y RIR; ajusta estadísticas según el fin corregido. Valida fechas/duración, conserva cancelación y guardado offline. Sin migración de datos. Compilación/formato y [CI](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48768804502) aprobados: 339 unitarias y 78 recorridos funcionales. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48769692240) y verificada en HTTPS y offline, incluida corrección pública de 900 a 60 minutos conservando cargas tras recargar. Prueba en iPhone físico pendiente.

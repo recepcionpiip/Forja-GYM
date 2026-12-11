@@ -39,6 +39,7 @@ import SupersetControls from './SupersetControls';
 import SetNumberInput from './SetNumberInput';
 import ExerciseThumbnail from './ExerciseGuide';
 import SessionTimingEditor from './SessionTimingEditor';
+import IdleSessionNotice from './IdleSessionNotice';
 import { needsTimingReview, type SessionTiming } from '../domain/session-timing';
 import { nextSupersetSet, supersetRest } from '../domain/supersets';
 
@@ -48,6 +49,8 @@ interface Props {
   history: Session[];
   onChange: (session: Session) => void;
   onFinish: (timing?: SessionTiming) => Promise<boolean>;
+  onResume: () => void;
+  reviewOnOpen?: boolean;
   onClose: () => void;
   walk?: PlanDay['walk'];
   cardio: CardioLog[];
@@ -79,6 +82,8 @@ export default function Workout({
   history,
   onChange,
   onFinish,
+  onResume,
+  reviewOnOpen = false,
   onClose,
   walk,
   cardio,
@@ -93,8 +98,19 @@ export default function Workout({
   const [substituting, setSubstituting] = useState<string | null>(null);
   const [pendingMethods, setPendingMethods] = useState<Record<string, TrainingMethod>>({});
   const [methodStatus, setMethodStatus] = useState('');
-  const [editingTime, setEditingTime] = useState(false);
+  const [editingTime, setEditingTime] = useState(
+    reviewOnOpen && session.exercises.some((e) => e.sets.some((s) => s.completed)),
+  );
   const [finishing, setFinishing] = useState(false);
+  useEffect(() => {
+    if (reviewOnOpen) {
+      if (!session.exercises.some((e) => e.sets.some((s) => s.completed)))
+        setError(
+          'No hay series completadas para guardar. Podés seguir entrenando o descartar la sesión desde Perfil.',
+        );
+      else document.getElementById('finish-session-time')?.scrollIntoView({ block: 'center' });
+    }
+  }, [reviewOnOpen]);
   useEffect(() => {
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
@@ -214,8 +230,10 @@ export default function Workout({
   }
   function pauseResume() {
     const timestamp = Date.now();
-    if (paused) onChange({ ...session, status: 'active', runningSince: timestamp });
-    else
+    if (paused) {
+      setEditingTime(false);
+      onResume();
+    } else
       onChange({
         ...session,
         status: 'paused',
@@ -237,13 +255,6 @@ export default function Workout({
       );
       return;
     }
-    if (
-      completed < sets.length &&
-      !window.confirm(
-        `Completaste ${completed} de ${sets.length} series. ¿Guardar esta sesión como parcial? Las series pendientes no sumarán volumen.`,
-      )
-    )
-      return;
     if (review || needsTimingReview(session)) {
       setEditingTime(true);
       requestAnimationFrame(() =>
@@ -251,9 +262,20 @@ export default function Workout({
       );
       return;
     }
+    await submitFinish();
+  }
+  async function submitFinish(timing?: SessionTiming): Promise<boolean> {
+    if (!completed || finishing || walkSaving) return false;
+    if (
+      completed < sets.length &&
+      !window.confirm(
+        `Completaste ${completed} de ${sets.length} series. ¿Guardar esta sesión como parcial? Las series pendientes no sumarán volumen.`,
+      )
+    )
+      return false;
     setFinishing(true);
     try {
-      await onFinish();
+      return await onFinish(timing);
     } finally {
       setFinishing(false);
     }
@@ -377,13 +399,23 @@ export default function Workout({
           {paused ? 'Continuar' : 'Pausar'}
         </button>
       </div>
-      {paused && (
+      {session.idlePausedAt !== undefined && (
+        <IdleSessionNotice
+          disabled={finishing || walkSaving}
+          onContinue={() => {
+            setEditingTime(false);
+            onResume();
+          }}
+          onFinish={() => void finish(true)}
+        />
+      )}
+      {paused && session.idlePausedAt === undefined && (
         <p className="notice" role="status">
           Sesión en pausa. Continuá para registrar series. Tu borrador se conserva en este
           dispositivo.
         </p>
       )}
-      {needsTimingReview(session, now) && (
+      {needsTimingReview(session, now) && session.idlePausedAt === undefined && (
         <div className="notice stack" role="status">
           <p>
             Esta sesión lleva más de 3 horas o empezó otro día. Si olvidaste finalizarla, corregí
@@ -946,7 +978,7 @@ export default function Workout({
             <SessionTimingEditor
               session={session}
               finishing
-              onSave={onFinish}
+              onSave={submitFinish}
               onCancel={() => setEditingTime(false)}
             />
           </div>
