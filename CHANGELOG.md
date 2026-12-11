@@ -2,7 +2,7 @@
 
 ## 0.8.2 — 2026-12-11
 
-Series completadas con toda la fila azul Liquid Glass igual a «Continuar entrenamiento», check y etiqueta «Completada». Pendientes grafito con círculo vacío; valores legibles en campos translúcidos sin impedir corregir/desmarcar. Alternativa sólida accesible. Sin cambios en registro, cronómetro o datos guardados. Validación y publicación en curso; resultados en TASKS.md.
+Series completadas con toda la fila azul Liquid Glass igual a «Continuar entrenamiento», check y etiqueta «Completada». Pendientes grafito con círculo vacío; valores legibles en campos translúcidos sin impedir corregir/desmarcar. Alternativa sólida accesible. Sin cambios en registro, cronómetro o datos guardados. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48800527830) tras [390 unitarias y 93 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48799171508). PWA pública, offline y vista móvil/escritorio verificadas; detalles en TASKS.md.
 
 ## 0.8.1 — 2026-12-11
 
