@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.8.1
+# Tareas y estado — FORJA GYM 0.8.2
+
+## Series completadas 0.8.2 — 2026-12-11
+
+Requisitos definidos en SPEC.md/DESIGN.md antes de implementar. Toda la fila completada y su botón comparten el azul Liquid Glass de la acción principal, check y etiqueta explícita. Pendientes grafito con círculo vacío; campos claros translúcidos y texto oscuro al completar. Conserva corrección/desmarcado y alternativa sólida accesible. Compilación y formato aprobados. Tres recorridos focalizados aprobados (WebKit/iPhone, Chromium/iPhone/Android): confirmar, conservar tras recarga y desmarcar sin perder kg/repeticiones/RIR, 320 px y contraste aumentado. Capturas móviles y de escritorio inspeccionadas con datos ficticios en contextos aislados. Publicación y CI general en curso.
 
 ## Corrección de entrega 0.8.1 — 2026-12-11
 

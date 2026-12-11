@@ -1,5 +1,9 @@
 # Diseño FORJA GYM
 
+## Series completadas 0.8.2
+
+Toda la fila completada y su botón comparten el degradado azul, reflejo superior, borde y texto oscuro de la acción «Continuar entrenamiento», según la preferencia confirmada por el usuario. Pendiente: círculo vacío sobre vidrio grafito. Completada: check y etiqueta textual sobre tarjeta azul Liquid Glass, con campos claros translúcidos y números oscuros legibles. Conservar edición/desmarcado. Fallback sólido azul para confirmación con contraste aumentado o sin soporte de desenfoque; sin animaciones adicionales.
+
 ## Avisos 0.8
 
 Tarjeta accesible en Perfil con dos preferencias independientes, explicación de datos compartidos y botón Activar avisos que solicita permiso desde el toque. Estado real, errores recuperables, prueba con 15 segundos para bloquear el teléfono y Desactivar avisos. Se mantiene grafito/azul y controles de vidrio. Problemas de sincronización también visibles durante entrenamiento. No ofrecer un contador nativo de pantalla bloqueada ni confundir permiso otorgado con entrega comprobada.

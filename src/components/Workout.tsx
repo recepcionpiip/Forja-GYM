@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Check,
   ChevronDown,
+  Circle,
   Clock3,
   Minus,
   Pause,
@@ -785,6 +786,11 @@ export default function Workout({
                   <div key={set.id} className={`workout-set ${set.completed ? 'completed' : ''}`}>
                     <div className={`set-target ${specialMethod ? 'special' : ''}`}>
                       <strong>{target.label}</strong>
+                      {set.completed && (
+                        <span className="set-status">
+                          <Check size={14} aria-hidden="true" /> Completada
+                        </span>
+                      )}
                       <span>
                         Meta:{' '}
                         {target.repsMin === target.repsMax
@@ -842,7 +848,11 @@ export default function Workout({
                       aria-label={`${set.completed ? 'Desmarcar' : 'Completar'} serie ${setIndex + 1} de ${exercise.name}`}
                       onClick={() => completeSet(exerciseIndex, setIndex)}
                     >
-                      <Check size={22} aria-hidden="true" />
+                      {set.completed ? (
+                        <Check size={22} strokeWidth={3} aria-hidden="true" />
+                      ) : (
+                        <Circle size={22} aria-hidden="true" />
+                      )}
                     </button>
                     <div className="set-flags">
                       <label className="check-label">

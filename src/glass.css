@@ -21,8 +21,9 @@
     box-shadow 0.18s,
     transform 0.18s;
 }
-.button {
-  min-height: 48px;
+.button,
+.complete-set.active,
+.workout-set.completed {
   background: linear-gradient(155deg, #cce2ffbd, #87b9ffed 35%, #6498e5ed), #15191f;
   color: #071326;
   border-color: #c5ddff9c;
@@ -30,6 +31,9 @@
     inset 0 1px 0 #ffffffa6,
     inset 0 -1px 0 #102e5b33,
     0 6px 20px #00000035;
+}
+.button {
+  min-height: 48px;
 }
 .button.secondary,
 .button.ghost {
@@ -52,10 +56,51 @@
   min-height: 46px;
   border-radius: 15px;
 }
-.complete-set.active {
-  color: #dbeaff;
-  background: linear-gradient(145deg, #80b2ff45, #588bd52b), #15191f;
-  border-color: #a8caff9c;
+.workout-set.completed {
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.workout-set.completed .set-target,
+.workout-set.completed .set-target.special strong,
+.workout-set.completed .set-number,
+.workout-set.completed .field,
+.workout-set.completed .check-label {
+  color: #071326;
+}
+.workout-set.completed .set-target {
+  border-bottom-color: #102e5b33;
+}
+.workout-set.completed input:not([type='checkbox']) {
+  background: #ffffff26;
+  border-color: #102e5b66;
+  color: #071326;
+  box-shadow: inset 0 1px 0 #ffffff4d;
+}
+.workout-set.completed input::placeholder {
+  color: #243e60;
+}
+.workout-set.completed input[type='checkbox'] {
+  accent-color: #102e5b;
+}
+.workout-set.completed :focus-visible {
+  outline-color: #071326;
+}
+.set-target {
+  align-items: center;
+}
+.set-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid #102e5b66;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffffff4d, #ffffff1a);
+  color: #071326;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 #ffffff24;
 }
 .rest-timer .icon-button {
   color: var(--text);
@@ -82,8 +127,9 @@
     color: var(--text);
   }
   .complete-set.active:enabled:hover {
-    background: #263e60;
-    color: #dbeaff;
+    background: linear-gradient(155deg, #e2efffdd, #9fc7fff0 40%, #6499e8ed), #15191f;
+    color: #071326;
+    border-color: #c5ddff9c;
   }
 }
 .button:enabled:active,
@@ -251,8 +297,10 @@ dialog.exercise-guide-dialog[open] {
   .main-nav {
     background: #15191f;
   }
-  .complete-set.active {
-    background: #263e60;
+  .complete-set.active,
+  .workout-set.completed {
+    background: #80b2ff;
+    color: #071326;
   }
   dialog.exercise-guide-dialog {
     background: #1c222b;
@@ -276,6 +324,7 @@ dialog.exercise-guide-dialog[open] {
   .icon-button,
   .avatar,
   .complete-set,
+  .workout-set.completed,
   .main-nav {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -297,10 +346,25 @@ dialog.exercise-guide-dialog[open] {
   .main-nav {
     background: #15191f;
   }
-  .complete-set.active,
   .main-nav button.active {
     background: #263e60 !important;
     color: #dbeaff;
+  }
+  .complete-set.active,
+  .workout-set.completed {
+    background: #80b2ff !important;
+    color: #071326;
+  }
+  .set-status {
+    background: #80b2ff;
+    color: #071326;
+    border-color: #102e5b;
+    box-shadow: none;
+  }
+  .workout-set.completed input:not([type='checkbox']) {
+    background: #dbeaff;
+    border-color: #102e5b;
+    box-shadow: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

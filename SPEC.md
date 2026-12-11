@@ -1,5 +1,11 @@
 # FORJA GYM — especificación funcional
 
+## Series completadas 0.8.2 — requisitos previos
+
+- SET-UI-01: al completar una serie, toda la fila y su botón utilizan el mismo azul Liquid Glass de «Continuar entrenamiento». La tarjeta muestra check y texto «Completada», con valores oscuros sobre campos translúcidos claros; el estado pendiente queda grafito y no muestra un check de confirmación.
+- SET-UI-02: conservar edición, desmarcado, valores, pausa y persistencia existentes. La distinción no depende sólo del color. Controles de al menos 44 px y sin desbordamiento a 320 px.
+- Aceptación: completar, recargar y desmarcar conservando kg/repeticiones/RIR; estado visible y accesible, cronómetro intacto y alternativa sólida con contraste aumentado/transparencia reducida. Inspección visual móvil y escritorio.
+
 ## Inactividad 0.7.5 — pausa a los 15 minutos
 
 IDLE-01 registra el instante de la última interacción que cambia datos del entrenamiento (series, cargas, repeticiones, RIR, dificultad, molestias, método, descanso y caminata vinculada). Abrir la app, navegar, desplazarse o el avance del cronómetro no reinician ese plazo. Tras 15 minutos sin registros una sesión activa pasa a pausa, conserva series y suma tiempo sólo hasta el vencimiento exacto. IDLE-02 muestra aviso persistente con Seguir entrenando y Revisar y terminar, desde entrenamiento o cualquier otra pestaña. Continuar comienza un nuevo tramo en el momento actual sin sumar el intervalo inactivo; terminar permite revisar duración/fin y conserva confirmación de sesión parcial. No se finaliza, notifica por push ni despierta el iPhone automáticamente. Si iOS suspendió la app, al volver/reabrir se reconcilia con las marcas guardadas y se excluye el exceso. IDLE-03 es persistente, offline e idempotente; pausas manuales no se reanudan ni generan aviso de inactividad. Borradores anteriores sin marca comienzan a vigilarse desde la actualización, sin inferir ni recortar tiempo pasado. Error de guardado visible/reintentable. Campos opcionales compatibles con esquema 1 y respaldos antiguos.
