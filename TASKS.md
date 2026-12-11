@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.8.2
+# Tareas y estado — FORJA GYM 0.8.3
+
+## Cierre y cambio de ejercicios 0.8.3 — 2026-12-11
+
+Especificación y diseño definidos antes de implementar. Ejercicios finalizados compactos con estado derivado de las series, reapertura y foco accesible; revisión/corrección sin borrar registros. Sustitución visible y selección compatible sin duplicados, protección de series confirmadas y confirmación de valores pendientes. Cambio exclusivo de la sesión, no del programa ni historial. Cinco pruebas de dominio nuevas; 395 unitarias aprobadas. 36 recorridos focalizados/regresiones aprobados en WebKit/iPhone y Chromium/iPhone/Android: cierre/reapertura/corrección offline, cancelación/sustitución persistente sin duplicados ni carga transferida, falta de alternativas, métodos, formularios, Liquid Glass y superserie completa con foco/descanso intactos. El respaldo ficticio inicial de esta última prueba fue rechazado por RIR incompatible; corregido usando el constructor real de superseries. Compilación/formato aprobados; capturas de resumen y selector inspeccionadas, 320/390/1280 px sin desbordamiento. Publicación y CI general en curso.
 
 ## Series completadas 0.8.2 — 2026-12-11
 

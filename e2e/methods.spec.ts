@@ -236,7 +236,7 @@ test('escalera explícita: metas, descanso, pausa, persistencia offline y respal
   await expect(page.getByRole('button', { name: 'Agregar serie', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Quitar última', exact: true })).toBeDisabled();
   await expect(
-    page.getByRole('button', { name: `Sustituir ${EXERCISE}`, exact: true }),
+    page.getByRole('button', { name: `Cambiar ejercicio: ${EXERCISE}`, exact: true }),
   ).toBeDisabled();
   await expect(page.locator('.previous-performance')).toContainText('Series tradicionales');
   await assertNoOverflow(page);

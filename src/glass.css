@@ -23,7 +23,8 @@
 }
 .button,
 .complete-set.active,
-.workout-set.completed {
+.workout-set.completed,
+.workout-exercise.exercise-completed.is-collapsed {
   background: linear-gradient(155deg, #cce2ffbd, #87b9ffed 35%, #6498e5ed), #15191f;
   color: #071326;
   border-color: #c5ddff9c;
@@ -59,6 +60,73 @@
 .workout-set.completed {
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
+}
+.exercise-body[hidden] {
+  display: none;
+}
+.exercise-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.exercise-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.exercise-progress.done {
+  color: #bbd7ff;
+}
+.exercise-completed {
+  border-color: #80b2ff99;
+}
+.exercise-completed.is-collapsed {
+  gap: 16px;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.exercise-completed.is-collapsed .muted,
+.exercise-completed.is-collapsed .eyebrow,
+.exercise-completed.is-collapsed .exercise-progress {
+  color: #071326;
+}
+.exercise-completed.is-collapsed .exercise-expand {
+  background: linear-gradient(145deg, #ffffff4d, #ffffff1a);
+  color: #071326;
+  border-color: #102e5b66;
+}
+.exercise-completed.is-collapsed :focus-visible {
+  outline-color: #071326;
+}
+.exercise-expand[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.exercise-change-action .fine-print {
+  margin-top: 8px;
+}
+.exercise-replacement {
+  border: 1px solid #80b2ff66;
+  border-radius: 18px;
+  padding: 16px;
+  background: var(--surface);
+}
+.replacement-option {
+  justify-content: space-between;
+  text-align: left;
+}
+.replacement-option span {
+  min-width: 0;
+}
+.replacement-option small {
+  display: block;
+  margin-top: 5px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .workout-set.completed .set-target,
 .workout-set.completed .set-target.special strong,
@@ -298,7 +366,8 @@ dialog.exercise-guide-dialog[open] {
     background: #15191f;
   }
   .complete-set.active,
-  .workout-set.completed {
+  .workout-set.completed,
+  .workout-exercise.exercise-completed.is-collapsed {
     background: #80b2ff;
     color: #071326;
   }
@@ -325,6 +394,7 @@ dialog.exercise-guide-dialog[open] {
   .avatar,
   .complete-set,
   .workout-set.completed,
+  .exercise-completed.is-collapsed,
   .main-nav {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -351,7 +421,8 @@ dialog.exercise-guide-dialog[open] {
     color: #dbeaff;
   }
   .complete-set.active,
-  .workout-set.completed {
+  .workout-set.completed,
+  .workout-exercise.exercise-completed.is-collapsed {
     background: #80b2ff !important;
     color: #071326;
   }

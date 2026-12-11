@@ -1,5 +1,14 @@
 # FORJA GYM — especificación funcional
 
+## Cierre y cambio de ejercicios 0.8.3 — requisitos previos
+
+- EX-UI-01: ejercicio completado sólo si tiene series y todas están confirmadas. Reducirlo automáticamente al confirmar la última, mostrando nombre, miniatura, «Completado», cantidad realizada y botón «Ver series». Reabrir permite corregir/desmarcar; una corrección numérica o serie nueva vuelve a pendiente. Tras recargar, derivar el resumen de los registros, sin crear una segunda fuente de cumplimiento.
+- EX-UI-02: conservar descanso, pausa, foco accesible y orden de superseries al reducir. No ocultar permanentemente controles ni alterar registros. Resumen compacto azul Liquid Glass, panel expandido legible, controles ≥44 px y 320 px sin desbordamiento.
+- EX-SWAP-01: botón textual «Cambiar ejercicio» visible durante la sesión; presentar alternativas compatibles con patrón, unidad, músculos, equipo, nivel y limitaciones, excluyendo los ejercicios actuales de ese día. Elegir explícitamente, con equipo visible y cancelar sin cambios. Si no hay alternativas, explicarlo sin inventar un reemplazo.
+- EX-SWAP-02: reemplazar sólo un ejercicio tradicional sin series confirmadas y con sesión activa. Explicar bloqueos por pausa, método o registros previos. Pedir confirmación si se perderían valores pendientes ingresados. Mantener prescripción/series, iniciar resultados vacíos y no transferir cargas. Cambia sólo la sesión actual; preservar programa original, historial y otros ejercicios. Validar duplicados y compatibilidad también en la función de cambio.
+
+Aceptación: pruebas de cierre/reapertura, corrección y reconfirmación, recarga offline, pausa, métodos y foco; sustitución sin duplicados, cancelación con datos, persistencia, restricciones y ausencia de alternativas. Comprobar interfaz móvil, compilación y regresiones existentes.
+
 ## Series completadas 0.8.2 — requisitos previos
 
 - SET-UI-01: al completar una serie, toda la fila y su botón utilizan el mismo azul Liquid Glass de «Continuar entrenamiento». La tarjeta muestra check y texto «Completada», con valores oscuros sobre campos translúcidos claros; el estado pendiente queda grafito y no muestra un check de confirmación.

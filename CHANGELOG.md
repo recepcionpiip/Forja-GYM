@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.8.3 — 2026-12-11
+
+Ejercicios completados se reducen automáticamente a una tarjeta azul Liquid Glass con progreso y «Ver series» para revisar/corregir. El estado se deriva de las series guardadas. Botón textual «Cambiar ejercicio» con alternativas compatibles sin repetidos en la sesión, equipo visible, cancelación y confirmación antes de descartar datos pendientes. Validación de sustitución en dominio, preservando sesiones/programas e impidiendo borrar series completadas. Validación y publicación en curso; resultados en TASKS.md.
+
 ## 0.8.2 — 2026-12-11
 
 Series completadas con toda la fila azul Liquid Glass igual a «Continuar entrenamiento», check y etiqueta «Completada». Pendientes grafito con círculo vacío; valores legibles en campos translúcidos sin impedir corregir/desmarcar. Alternativa sólida accesible. Sin cambios en registro, cronómetro o datos guardados. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48800527830) tras [390 unitarias y 93 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48799171508). PWA pública, offline y vista móvil/escritorio verificadas; detalles en TASKS.md.

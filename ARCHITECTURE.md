@@ -1,5 +1,9 @@
 # Arquitectura
 
+## Cierre y sustitución de ejercicios 0.8.3
+
+`domain/exercise-actions.ts` deriva cumplimiento desde series y valida sustituciones contra la sesión actual y las alternativas del motor. Bloquea sesiones inactivas, métodos especiales, duplicados y series completadas; reemplaza sólo el ejercicio elegido con resultados vacíos. `ExerciseReplacement` presenta las opciones sin modificar datos. `Workout` mantiene únicamente expansión/selector como estado de interfaz; no persiste un segundo indicador de cumplimiento. El borrador de IndexedDB continúa siendo autoridad y los programas/historial quedan intactos. Sin migración de esquema ni llamadas remotas adicionales.
+
 React + TypeScript estricto + Vite + Tailwind CSS. Aplicación cliente local-first. El motor es una biblioteca de funciones puras independiente de React y de IndexedDB. Sin cuentas de usuario ni APIs pagas; avisos remotos opcionales con credencial por dispositivo.
 
 ## Capas y contratos

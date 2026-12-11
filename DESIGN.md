@@ -1,5 +1,11 @@
 # Diseño FORJA GYM
 
+## Ejercicios compactos y sustitución 0.8.3
+
+Al confirmar la última serie, tarjeta compacta azul Liquid Glass con miniatura, nombre, «Completado · N/N series» y «Ver series». Controles y explicaciones se ocultan hasta expandir; la expansión mantiene un panel grafito para leer/editar. Correcciones vuelven a pendiente, sin depender sólo del color. Foco al título al reducir, excepto cuando la superserie dirige al siguiente ejercicio.
+
+«Cambiar ejercicio» es una acción textual con icono, antes de métodos y técnica. Selector inmediato con nombre/equipo y botón explícito para cada alternativa; cancelar es reversible. Mensaje legible cuando no hay opciones o hay bloqueo. No reemplazar silenciosamente registros parciales ni recalcular kilos. El usuario revisa el cambio para esta sesión.
+
 ## Series completadas 0.8.2
 
 Toda la fila completada y su botón comparten el degradado azul, reflejo superior, borde y texto oscuro de la acción «Continuar entrenamiento», según la preferencia confirmada por el usuario. Pendiente: círculo vacío sobre vidrio grafito. Completada: check y etiqueta textual sobre tarjeta azul Liquid Glass, con campos claros translúcidos y números oscuros legibles. Conservar edición/desmarcado. Fallback sólido azul para confirmación con contraste aumentado o sin soporte de desenfoque; sin animaciones adicionales.
