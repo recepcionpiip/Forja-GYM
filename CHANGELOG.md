@@ -2,7 +2,7 @@
 
 ## 0.8.4 — 2026-12-11
 
-Corrige contraste de «Ver series» en el resumen completado cuando se solicita contraste aumentado o transparencia reducida. Regresión funcional del color de texto y fondo. Entorno CI fijado a Ubuntu 24.04, conservando todas las verificaciones, tras descargas prolongadas de dependencias con ubuntu-latest/26.04. Validación y publicación en curso.
+Corrige contraste de «Ver series» en el resumen completado cuando se solicita contraste aumentado o transparencia reducida. Regresión funcional del color de texto y fondo. Entorno CI fijado a Ubuntu 24.04, conservando todas las verificaciones, tras descargas prolongadas de dependencias con ubuntu-latest/26.04. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48810983464) tras [395 unitarias y 105 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48809980144). PWA pública/offline, resumen y sustitución verificados con datos ficticios.
 
 ## 0.8.3 — 2026-12-11
 
