@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.9.1 — 2026-12-11
+
+Agrega Cruces en polea para pecho, con ilustración original, instrucciones y registro de kg por lado. Alternativa compatible a aperturas en máquina para intermedios/avanzados con poleas y sin limitaciones incompatibles. Mantiene dosis y programas guardados. Publicación pendiente de CI completo.
+
 ## 0.9.0 — 2026-12-11
 
 Agrega ocho ejercicios de abdominales con ilustraciones originales locales, instrucciones, niveles y limitaciones. Disponibles en biblioteca, generación y alternativas compatibles sin repetir ejercicios del día. Plancha lateral: registrar segundos totales de ambos lados; alternos: cada toque/lado cuenta una repetición. Indicaciones visibles en guía y entrenamiento. Mantiene volumen y programas guardados. Investigación y procedencia documentadas. [Publicada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48816911043) tras [398 unitarias y 111 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/48815917210). Versión pública, catálogo completo y 68 imágenes verificados offline y a 320 px.

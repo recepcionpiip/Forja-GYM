@@ -214,3 +214,7 @@ Quince minutos sin registros es una política de interfaz solicitada por el usua
 ### Ampliación de abdominales 0.9 (diseño previo)
 
 Ocho variantes adicionales amplían opciones, no la dosis del programa. Las planchas laterales registran segundos totales de ambos lados dentro de una serie; repartir el objetivo por igual evita duplicar el tiempo estimado. Los alternos cuentan cada toque/lado como una repetición. Esta convención de registro, niveles y etiquetas de limitaciones son decisiones conservadoras de producto, no una prescripción clínica. Músculo principal abdominales; las planchas apoyadas también contabilizan hombros y glúteos como secundarios. Se mantienen compatibilidad por unidad, tope de volumen y reserva temporal. No migrar planes históricos ni forzar cambios por variedad.
+
+### Cruces en polea 0.9.1
+
+Variante de aducción de pecho, misma familia que aperturas en máquina. Mismo aporte de volumen: pecho directo, hombros indirectos. Sólo intermedio/avanzado con poleas y sin etiquetas de limitación de hombro/espalda. Se conserva dosis y unidad al sustituir; sin duplicados ni cambios automáticos del plan. Carga registrada por torre, misma selección en ambos lados; valores de poleas no son fuerzas medidas ni comparables entre máquinas con diferentes relaciones mecánicas.

@@ -46,7 +46,7 @@ try {
     .getByRole('navigation')
     .getByRole('button', { name: 'Ejercicios', exact: true })
     .click();
-  await expect(page.locator('.exercise-card')).toHaveCount(69);
+  await expect(page.locator('.exercise-card')).toHaveCount(70);
   const offlineImages = await page
     .locator('.exercise-illustration')
     .evaluateAll(async (elements) => {
@@ -60,7 +60,7 @@ try {
         }),
       );
     });
-  expect(offlineImages).toHaveLength(68);
+  expect(offlineImages).toHaveLength(69);
   expect(offlineImages.every((width) => width > 0)).toBe(true);
   await context.setOffline(false);
   if (process.env.FORJA_EXPECT_VERSION) {
@@ -84,7 +84,7 @@ try {
   await page.screenshot({ path: 'artifacts/forja-desktop.png', fullPage: true });
   expect(errors).toEqual([]);
   console.log(
-    `PWA verificada en ${url}: manifest, PNG, scope, offline, 69 ejercicios con 68 imágenes, viewport 320px.`,
+    `PWA verificada en ${url}: manifest, PNG, scope, offline, 70 ejercicios con 69 imágenes, viewport 320px.`,
   );
   await context.close();
 } finally {

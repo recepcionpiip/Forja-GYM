@@ -5,6 +5,12 @@ export interface ExerciseGuide {
   counting?: string;
 }
 export const exerciseGuides: Record<string, ExerciseGuide> = {
+  'cable-crossover': {
+    captions: ['Apertura controlada', 'Acercá las manos delante del pecho'],
+    note: 'Dos poleas a altura de hombros; mantené una leve flexión de codos y el tronco estable. No hace falta cruzar mucho las manos.',
+    counting:
+      'Registrá los kg por lado, no la suma de las dos torres. Usá la misma carga a ambos lados.',
+  },
   crunch: {
     captions: ['Posición inicial', 'Elevación corta del tronco'],
     note: 'Despegá sólo los omóplatos. No te sientes ni tires del cuello.',

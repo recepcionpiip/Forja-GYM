@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.9.0
+# Tareas y estado — FORJA GYM 0.9.1
+
+## Cruces en polea 0.9.1 — 2026-12-11
+
+Ejercicio de pecho con imagen propia, técnica, carga por lado, nivel/equipo/restricciones y alternativas a aperturas en máquina. Catálogo: 70 ejercicios, 69 imágenes (3.279.506 bytes). 400 pruebas unitarias y tres recorridos focalizados en WebKit/iPhone y Chromium/iPhone/Android aprobados, incluyendo sustitución y registro offline. Compilación aprobada; publicación/CI completo pendientes. Revisión profesional independiente pendiente.
 
 ## Biblioteca de abdominales 0.9.0 — 2026-12-11
 

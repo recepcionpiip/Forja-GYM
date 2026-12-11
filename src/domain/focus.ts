@@ -30,7 +30,7 @@ const definitions: Record<FocusKey, FocusDefinition> = {
     families: [
       press,
       family('Flexión en cadena cerrada', 'pushup', 'wall-pushup'),
-      family('Aducción de hombro', 'pec-deck'),
+      family('Aducción de hombro', 'pec-deck', 'cable-crossover'),
     ],
   },
   back: {

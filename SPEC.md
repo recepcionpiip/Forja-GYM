@@ -183,3 +183,9 @@ Aceptación: elegibilidad y rechazo por nivel/dolor/historial/equipo/tiempo, par
 - CORE-05: imágenes, instrucciones y selección disponibles offline. Revisar visualmente las ocho ilustraciones; documentar procedencia y revisión profesional independiente pendiente.
 
 Aceptación: catálogo de 69 ejercicios/68 imágenes; integridad de metadatos y alternativas; principiantes/intermedios, limitaciones y equipo corporal; sustitución válida sin duplicados; registro correcto de segundos/repeticiones; búsqueda y guía móvil, persistencia y funcionamiento sin conexión. Compilación y matriz de planes existente sin regresiones.
+
+## Ampliación 0.9.1 — cruces en polea (requisitos previos, 2026-12-11)
+
+- CHEST-01: agregar Cruces en polea para pecho (cable-crossover), variante de pie con poleas a altura de hombros, para usuarios intermedios/avanzados con poleas. Pecho principal y hombros secundarios, aducción horizontal; bloquear con limitación de hombro y espalda. Técnica propia, errores, seguridad e imagen local original de dos posiciones.
+- CHEST-02: disponible en búsqueda/filtro de pecho, familia de aducción y alternativas compatibles sin repetidos. No añadir dosis ni modificar rutinas/historial guardados. Indicar kg seleccionados por lado y misma carga a ambos lados; no duplicar kilos en el campo.
+- CHEST-03: conservar topes de volumen/tiempo y controles de nivel/equipo/limitaciones; guía y conteo disponibles offline. Catálogo resultante de 70 ejercicios y 69 imágenes. Aceptación: metadatos/compatibilidad, reemplazo desde aperturas en máquina con prescripción conservada, búsqueda/guía/registro móvil y PWA offline. Procedencia documentada y revisión profesional independiente pendiente.
