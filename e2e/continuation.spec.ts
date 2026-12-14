@@ -167,8 +167,7 @@ test('cambiar día permite volver al primero tras una semana incompleta y contin
   );
   await page.screenshot({ path: info.outputPath('cambiar-dia.png'), scale: 'css' });
   await chooser.getByRole('button', { name: /Día 1 ·/ }).click();
-  await expect.poll(async () => (await state(page)).nextWorkout?.dayId).toBe(days[0].id);
-  expect((await state(page)).sessions).toEqual(data.sessions);
+  await expect(chooser).toHaveCount(0);
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -177,6 +176,7 @@ test('cambiar día permite volver al primero tras una semana incompleta y contin
   await page.reload();
   await expect(hero.getByRole('heading')).toHaveText(days[0].name);
   await expect(hero).toContainText('Elegiste el día 1 de 5');
+  expect((await state(page)).sessions).toEqual(data.sessions);
   await hero.getByRole('button', { name: 'Empezar sesión' }).click();
   await page.getByRole('button', { name: 'Comenzar entrenamiento' }).click();
   await expect(page.getByRole('heading', { name: days[0].name, exact: true })).toBeVisible();

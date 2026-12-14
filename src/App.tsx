@@ -549,9 +549,9 @@ export default function App() {
         ) : tab === 'home' ? (
           <Home
             data={data}
-            onChooseDay={(day) => {
-              if (!activePlan || data.draft) return;
-              void update((d) =>
+            onChooseDay={async (day) => {
+              if (!activePlan || data.draft) return false;
+              return update((d) =>
                 d.draft || d.activePlanId !== activePlan.id
                   ? d
                   : {

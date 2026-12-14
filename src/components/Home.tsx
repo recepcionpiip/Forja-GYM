@@ -33,16 +33,19 @@ export default function Home({
   onProfile: () => void;
   onRoutines: () => void;
   onStart: (d: PlanDay) => void;
-  onChooseDay: (day?: PlanDay) => void;
+  onChooseDay: (day?: PlanDay) => Promise<boolean>;
   onResume: () => void;
   onProgress: () => void;
 }) {
   const profile = data.profile;
   const { plan, strength, last, next, needsChoice, chosen, suggested } = trainingContinuation(data);
   const [choosing, setChoosing] = useState(false);
-  function selectDay(day?: PlanDay) {
-    onChooseDay(day);
-    setChoosing(false);
+  const [choiceState, setChoiceState] = useState<'idle' | 'saving' | 'failed'>('idle');
+  async function selectDay(day?: PlanDay) {
+    setChoiceState('saving');
+    const saved = await onChooseDay(day);
+    setChoiceState(saved ? 'idle' : 'failed');
+    if (saved) setChoosing(false);
   }
   const draftDay = data.draft
     ? data.plans
@@ -173,7 +176,10 @@ export default function Home({
               <button
                 className="button secondary change-day"
                 aria-haspopup="dialog"
-                onClick={() => setChoosing(true)}
+                onClick={() => {
+                  setChoiceState('idle');
+                  setChoosing(true);
+                }}
               >
                 <CalendarDays size={18} aria-hidden="true" /> Cambiar día
               </button>
@@ -207,9 +213,14 @@ export default function Home({
           onClose={() => setChoosing(false)}
         >
           <div className="day-choices">
+            {choiceState === 'saving' && <p role="status">Guardando el día elegido…</p>}
+            {choiceState === 'failed' && (
+              <p role="alert">No se pudo guardar el día. Volvé a intentarlo.</p>
+            )}
             {strength.map((day, index) => (
               <button
                 key={day.id}
+                disabled={choiceState === 'saving'}
                 className="button secondary day-choice"
                 aria-pressed={next?.id === day.id}
                 onClick={() => selectDay(day)}
@@ -226,7 +237,11 @@ export default function Home({
               </button>
             ))}
             {chosen && (
-              <button className="button ghost" onClick={() => selectDay()}>
+              <button
+                className="button ghost"
+                disabled={choiceState === 'saving'}
+                onClick={() => selectDay()}
+              >
                 <RotateCcw size={17} aria-hidden="true" />
                 {suggested ? `Volver al orden automático · ${suggested.name}` : 'Quitar elección'}
               </button>
