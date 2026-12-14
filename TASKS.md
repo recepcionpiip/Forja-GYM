@@ -2,7 +2,7 @@
 
 ## Selección de día 0.11.0 — 2026-12-14
 
-DAY-01 a DAY-03 definidos antes de implementar. Selector en Inicio con elección persistente, vuelta al orden automático y prioridad de borradores. Se mantiene la continuidad entre semanas salvo decisión expresa. Compilación y 425 pruebas unitarias aprobadas.
+DAY-01 a DAY-04. Selector en Inicio con elección persistente, retorno al orden automático y prioridad de borradores. El diálogo espera la escritura en IndexedDB antes de cerrar por selección. Se mantiene la continuidad entre semanas salvo decisión expresa. Pruebas con fechas fijas para distinguir el resumen del lunes respecto del domingo y del miércoles respecto del martes. [425 pruebas unitarias y 138 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/49299992377). [Publicación en Pages aprobada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/49301563117). PWA pública 0.11.0 verificada en un navegador aislado a 320 px con historial ficticio, cambio de Piernas a Pecho y tríceps, recarga e inicio offline. Prueba física en iPhone pendiente.
 
 ## Series completas y molestias anteriores 0.10.2 — 2026-12-11
 
