@@ -73,6 +73,10 @@ Superseries: módulo de dominio `supersets.ts` valida pareja, transformación at
 
 `domain/stretching.ts` contiene catálogo y funciones puras de selección/duración, independientes del motor de fuerza. `StretchingCard` consume esa selección en Rutinas y Workout, con modal `MovementDialog` compartido con las guías de ejercicios. Los WebP de `public/stretch-art/` entran en el precache estático. La selección se recalcula desde el perfil y día/sesión actuales; no hace solicitudes externas ni modifica planes.
 
+## 0.11.0 — Selección manual de día
+
+`trainingContinuation` conserva la sugerencia derivada del historial y resuelve el día elegido sobre el plan vigente. Inicio utiliza ese mismo día para mostrar la ficha y preparar la sesión. La aplicación guarda la elección con el resto del estado local y la quita en la misma escritura que guarda la sesión terminada o el plan nuevo. Un borrador conserva prioridad.
+
 ## 0.10.1 — elección de recuperación
 
 0.10.2 añade modo `reduced/full`, indicador `needsDiscomfortReview` y declaración explícita sobre molestias anteriores. El modo completo evita los recortes heurísticos de preparación; la recomendación permanece. `restorePlannedSets` sólo transforma borradores voluntarios reducidos vinculados al día original, conserva posición de sustituciones y datos de cada serie, agrega pendientes y rechaza sesiones finalizadas o síntomas actuales. Persistencia mediante campos opcionales, sin migración destructiva.

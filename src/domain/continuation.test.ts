@@ -5,6 +5,33 @@ import { parseBackup, serializeBackup } from '../data/repository';
 import { continuationFixture, finishedDay } from '../test-fixtures/continuation';
 
 describe('continuidad de entrenamiento', () => {
+  it('conserva en el respaldo el día elegido sin registrar ni reordenar sesiones', () => {
+    const data = continuationFixture();
+    const plan = data.plans[0];
+    const choice = { planId: plan.id, dayId: plan.days[0].id };
+    const restored = parseBackup(serializeBackup({ ...data, nextWorkout: choice }));
+    const { next, suggested, needsChoice } = trainingContinuation(restored);
+    expect(next?.id).toBe(choice.dayId);
+    expect(suggested?.id).toBe(plan.days[2].id);
+    expect(needsChoice).toBe(false);
+    expect(restored.sessions).toEqual(data.sessions);
+    expect(restored.plans).toEqual(data.plans);
+  });
+
+  it('excluye recuperación y días ajenos al elegir o importar la próxima sesión', () => {
+    const data = continuationFixture();
+    const plan = data.plans[0];
+    plan.days.push({ ...plan.days[0], id: 'rest', kind: 'recovery', exercises: [], weekday: 6 });
+    for (const nextWorkout of [
+      { planId: plan.id, dayId: 'rest' },
+      { planId: 'otro', dayId: plan.days[0].id },
+    ]) {
+      const invalid = { ...data, nextWorkout };
+      expect(trainingContinuation(invalid).next?.id).toBe(plan.days[2].id);
+      expect(() => parseBackup(JSON.stringify(invalid))).toThrow(/día de fuerza del plan activo/);
+    }
+  });
+
   it('empieza por el primer día sólo si no hay sesiones realizadas', () => {
     const data = continuationFixture(false);
     expect(trainingContinuation(data).next?.id).toBe(data.plans[0].days[0].id);

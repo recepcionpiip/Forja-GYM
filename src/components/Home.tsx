@@ -1,4 +1,8 @@
+import { useState } from 'react';
 import {
+  CalendarDays,
+  Check,
+  RotateCcw,
   ArrowRight,
   ArrowUpRight,
   Flame,
@@ -15,11 +19,13 @@ import { calculateSessionVolume } from '../domain/engine';
 import { trainingContinuation } from '../domain/continuation';
 import { completedSets, formatDate, startOfWeek, localDate } from '../domain/metrics';
 import BodyMap from './BodyMap';
+import { MovementDialog } from './ExerciseGuide';
 export default function Home({
   data,
   onProfile,
   onRoutines,
   onStart,
+  onChooseDay,
   onResume,
   onProgress,
 }: {
@@ -27,11 +33,17 @@ export default function Home({
   onProfile: () => void;
   onRoutines: () => void;
   onStart: (d: PlanDay) => void;
+  onChooseDay: (day?: PlanDay) => void;
   onResume: () => void;
   onProgress: () => void;
 }) {
   const profile = data.profile;
-  const { plan, strength, last, next, needsChoice } = trainingContinuation(data);
+  const { plan, strength, last, next, needsChoice, chosen, suggested } = trainingContinuation(data);
+  const [choosing, setChoosing] = useState(false);
+  function selectDay(day?: PlanDay) {
+    onChooseDay(day);
+    setChoosing(false);
+  }
   const draftDay = data.draft
     ? data.plans
         .find((p) => p.id === data.draft!.planId)
@@ -97,11 +109,13 @@ export default function Home({
             {data.draft
               ? 'Tu progreso está guardado. Continuá desde donde lo dejaste.'
               : next
-                ? last
-                  ? `Seguís después de ${last.name}. Sesión ${strength.indexOf(next) + 1} de ${strength.length} de tu rutina.`
-                  : `${plan?.split}. Podés empezar por este día o elegir otro en Rutinas.`
+                ? chosen
+                  ? `Elegiste el día ${strength.indexOf(next) + 1} de ${strength.length}. Al terminar, seguís desde acá.`
+                  : last
+                    ? `Seguís después de ${last.name}. Sesión ${strength.indexOf(next) + 1} de ${strength.length} de tu rutina.`
+                    : `${plan?.split}. Día 1 de ${strength.length} de tu rutina.`
                 : needsChoice
-                  ? `Tu última sesión fue ${last!.name}. La estructura de tu rutina cambió; elegí en Rutinas por dónde seguir.`
+                  ? `Tu última sesión fue ${last!.name}. Cambió tu rutina. Elegí por dónde seguir.`
                   : 'Un plan propio. Progreso real. Todo lo que necesitás para empezar y seguir, a tu ritmo.'}
           </p>
           <div className="hero-meta">
@@ -131,23 +145,40 @@ export default function Home({
               </>
             )}
           </div>
-          <button
-            className="button"
-            onClick={
-              data.draft ? onResume : next ? () => onStart(next) : profile ? onRoutines : onProfile
-            }
-          >
-            {data.draft
-              ? 'Continuar entrenamiento'
-              : next
-                ? 'Empezar sesión'
-                : needsChoice
-                  ? 'Elegir sesión en Rutinas'
-                  : profile
-                    ? 'Crear mi rutina'
-                    : 'Crear mi perfil'}
-            <ArrowRight size={20} />
-          </button>
+          <div className="session-actions">
+            <button
+              className="button"
+              onClick={
+                data.draft
+                  ? onResume
+                  : next
+                    ? () => onStart(next)
+                    : profile
+                      ? onRoutines
+                      : onProfile
+              }
+            >
+              {data.draft
+                ? 'Continuar entrenamiento'
+                : next
+                  ? 'Empezar sesión'
+                  : needsChoice
+                    ? 'Elegir sesión en Rutinas'
+                    : profile
+                      ? 'Crear mi rutina'
+                      : 'Crear mi perfil'}
+              <ArrowRight size={20} />
+            </button>
+            {!data.draft && (strength.length > 1 || needsChoice || chosen) && (
+              <button
+                className="button secondary change-day"
+                aria-haspopup="dialog"
+                onClick={() => setChoosing(true)}
+              >
+                <CalendarDays size={18} aria-hidden="true" /> Cambiar día
+              </button>
+            )}
+          </div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" />
@@ -165,6 +196,44 @@ export default function Home({
           <span>BUILT BY YOU.</span>
         </div>
       </section>
+      {choosing && !data.draft && plan && (
+        <MovementDialog
+          id="choose-workout"
+          title="Elegí tu próxima sesión"
+          eyebrow="TU RUTINA"
+          dialogLabel="Cambiar día"
+          closeLabel="Cerrar selector de día"
+          subtitle="Para empezar de nuevo, elegí el día 1. Tu historial se conserva."
+          onClose={() => setChoosing(false)}
+        >
+          <div className="day-choices">
+            {strength.map((day, index) => (
+              <button
+                key={day.id}
+                className="button secondary day-choice"
+                aria-pressed={next?.id === day.id}
+                onClick={() => selectDay(day)}
+              >
+                <span>
+                  <strong>
+                    Día {index + 1} · {day.name}
+                  </strong>
+                  <small>
+                    {day.exercises.length} ejercicios · {day.estimatedMinutes} min
+                  </small>
+                </span>
+                {next?.id === day.id && <Check size={20} aria-hidden="true" />}
+              </button>
+            ))}
+            {chosen && (
+              <button className="button ghost" onClick={() => selectDay()}>
+                <RotateCcw size={17} aria-hidden="true" />
+                {suggested ? `Volver al orden automático · ${suggested.name}` : 'Quitar elección'}
+              </button>
+            )}
+          </div>
+        </MovementDialog>
+      )}
       <div className="stats-grid">
         <div className="stat">
           <span>

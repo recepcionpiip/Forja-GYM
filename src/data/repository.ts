@@ -151,6 +151,7 @@ export const dataSchema = z
     profile: profileSchema.nullable(),
     plans: z.array(planSchema).max(1000),
     activePlanId: id.nullable(),
+    nextWorkout: z.object({ planId: id, dayId: id }).optional(),
     sessions: z.array(sessionSchema).max(50000),
     draft: sessionSchema.nullable(),
     measurements: z
@@ -191,6 +192,15 @@ export const dataSchema = z
     const add = (message: string) => ctx.addIssue({ code: 'custom', message });
     if (data.activePlanId && !data.plans.some((p) => p.id === data.activePlanId))
       add('El plan activo no existe');
+    const choice = data.nextWorkout;
+    if (
+      choice &&
+      (choice.planId !== data.activePlanId ||
+        !data.plans
+          .find((plan) => plan.id === choice.planId)
+          ?.days.some((day) => day.id === choice.dayId && day.kind === 'strength'))
+    )
+      add('La próxima sesión debe ser un día de fuerza del plan activo');
     for (const list of [data.plans, data.sessions, data.measurements, data.cardio])
       if (new Set(list.map((e) => e.id)).size !== list.length) add('Identificadores duplicados');
     for (const plan of data.plans) {

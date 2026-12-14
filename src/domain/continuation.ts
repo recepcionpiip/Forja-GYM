@@ -33,8 +33,16 @@ export function trainingContinuation(data: AppData) {
     if (index >= 0 && (last.planId === plan.id || equivalent))
       next = strength[(index + 1) % strength.length];
   }
+  const suggested = next;
+  const chosen =
+    plan && data.nextWorkout?.planId === plan.id
+      ? strength.find((day) => day.id === data.nextWorkout?.dayId)
+      : undefined;
+  next = chosen ?? suggested;
   return {
     plan,
+    suggested,
+    chosen,
     strength,
     last,
     next,

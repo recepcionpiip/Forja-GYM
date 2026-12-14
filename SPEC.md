@@ -213,3 +213,11 @@ Aceptación: selección de torso/piernas/full body y brazos, ningún duplicado, 
 - CHOICE-02: cuando la preparación recomienda descanso o recorta series por cansancio, ventanas de recuperación o volumen estimado, ofrecer tanto sesión reducida como todas las series del plan. La elección es por sesión, explícita, conserva avisos y no asigna pesos automáticamente.
 - CHOICE-03: permitir pasar un borrador voluntario reducido a las series del plan, conservando identidad, tiempos, sustituciones y resultados ya cargados. Agregar sólo las series faltantes, sin borrar ni completar datos. No alterar sesiones finalizadas.
 - CHOICE-04: persistir modo elegido y revisión del antecedente en campos opcionales compatibles con respaldos anteriores. Aceptación: molestias anteriores revisadas/sin revisar, síntomas actuales, cansancio, ventanas 24/48 h, volumen, restauración sin pérdida de datos, IndexedDB, exportación/importación y reanudación móvil offline.
+
+## 0.11.0 — Elegir el día desde Inicio (2026-12-14)
+
+- DAY-01. Inicio permite cambiar la próxima sesión de fuerza del plan vigente. El primer día se identifica como opción para volver a empezar. Mostrar número, nombre, cantidad de ejercicios y minutos. Cerrar sin elegir conserva la sugerencia.
+- DAY-02. La elección modifica la tarjeta y el día que se prepara al tocar «Empezar sesión». Persiste sin conexión y en respaldos. Se puede volver a la sugerencia automática. No crear entrenamientos, alterar la rutina, marcar pendientes como realizados ni reiniciar por el mero cambio de semana.
+- DAY-03. Un borrador activo o pausado tiene prioridad. Conservar los controles de preparación. Al guardar una sesión con trabajo real, continuar a partir del día realizado. Un plan nuevo descarta la selección manual anterior.
+
+Aceptación previa al código. Con Espalda registrada la semana anterior y Piernas sugerida, elegir el primer día, recargar sin conexión, entrenarlo y comprobar que sigue Espalda. Comprobar otro día, cancelar, volver al orden automático, conservar historial y borradores y excluir días de recuperación y planes ajenos.

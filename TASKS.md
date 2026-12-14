@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.10.2
+# Tareas y estado — FORJA GYM 0.11.0
+
+## Selección de día 0.11.0 — 2026-12-14
+
+DAY-01 a DAY-03 definidos antes de implementar. Selector en Inicio con elección persistente, vuelta al orden automático y prioridad de borradores. Se mantiene la continuidad entre semanas salvo decisión expresa. Compilación y 425 pruebas unitarias aprobadas.
 
 ## Series completas y molestias anteriores 0.10.2 — 2026-12-11
 

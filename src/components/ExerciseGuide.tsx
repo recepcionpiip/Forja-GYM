@@ -110,6 +110,8 @@ export function GuideDialog({
 export function MovementDialog({
   id,
   title,
+  eyebrow = 'GUÍA DE MOVIMIENTO',
+  dialogLabel,
   subtitle,
   onClose,
   closeLabel = 'Cerrar guía',
@@ -117,6 +119,8 @@ export function MovementDialog({
 }: {
   id: string;
   title: string;
+  eyebrow?: string;
+  dialogLabel?: string;
   subtitle?: string;
   onClose: () => void;
   closeLabel?: string;
@@ -144,7 +148,7 @@ export function MovementDialog({
     <dialog
       ref={ref}
       className="modal card exercise-guide-dialog"
-      aria-label={`Guía de ${title}`}
+      aria-label={dialogLabel ?? `Guía de ${title}`}
       onCancel={onClose}
       onClose={onClose}
       onKeyDown={(event) => {
@@ -168,7 +172,7 @@ export function MovementDialog({
       }}
     >
       <header className="guide-dialog-header">
-        <p className="eyebrow">GUÍA DE MOVIMIENTO</p>
+        <p className="eyebrow">{eyebrow}</p>
         <button
           type="button"
           className="button secondary guide-close"

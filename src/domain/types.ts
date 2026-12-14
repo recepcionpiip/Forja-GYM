@@ -241,6 +241,7 @@ export interface AppData {
   profile: Profile | null;
   plans: Plan[];
   activePlanId: string | null;
+  nextWorkout?: { planId: string; dayId: string };
   sessions: Session[];
   draft: Session | null;
   measurements: Measurement[];

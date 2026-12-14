@@ -67,6 +67,10 @@ No hay claves de API ni backend. Datos aislados por origen/navegador; Safari y P
 
 Sin cambios de esquema: las guías y el estado expandido son de presentación, no registros de fuerza. No se guardan como series ni suman volumen/tonelaje. No hay registro de cumplimiento o cronómetro específico de estiramientos en esta versión. En sesiones abiertas se derivan de los IDs reales y series completadas válidas; las molestias inhiben las sugerencias. Historial y respaldos existentes se conservan.
 
+## 0.11.0 — Próxima sesión elegida
+
+El campo opcional `AppData.nextWorkout` guarda `planId` y `dayId` en IndexedDB y en el respaldo. Se valida que sea un día de fuerza del plan activo. La ausencia del campo indica orden automático y permite abrir respaldos anteriores. Se limpia al guardar una sesión, generar otro plan o quitar la elección. No cambia la versión del esquema.
+
 ## 0.10.1 — decisión de continuar
 
 Ampliación 0.10.2: `Session.recoveryMode?: 'reduced' | 'full'` distingue la dosis elegida. Con `recoveryOverride: true` y sin modo se interpreta el comportamiento reducido anterior. `priorDiscomfortReviewed?: boolean` guarda la declaración de ausencia de síntomas actuales tras revisar un antecedente; no borra ni modifica ese antecedente. Ambos campos opcionales se validan y preservan en IndexedDB/importación/exportación, sin cambiar schemaVersion.

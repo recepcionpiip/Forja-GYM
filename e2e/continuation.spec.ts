@@ -135,6 +135,64 @@ test('empezar en Espalda continúa por el tercero, incluso al regenerar y restau
   expect(errors).toEqual([]);
 });
 
+test('cambiar día permite volver al primero tras una semana incompleta y continuar offline', async ({
+  page,
+  context,
+}, info) => {
+  const data = continuationFixture();
+  const days = data.plans[0].days;
+  const previous = data.sessions[0];
+  previous.startedAt = '2020-01-01T11:30:00.000Z';
+  previous.finishedAt = '2020-01-01T12:00:00.000Z';
+  await page.goto('/');
+  await importData(page, data);
+  await nav(page, 'Inicio');
+  const hero = page.locator('.hero');
+  const change = hero.getByRole('button', { name: 'Cambiar día' });
+  const chooser = page.getByRole('dialog', { name: 'Cambiar día' });
+  await expect(hero.getByRole('heading')).toHaveText(days[2].name);
+  await change.click();
+  await chooser.getByRole('button', { name: /Día 4 ·/ }).click();
+  await expect(hero.getByRole('heading')).toHaveText(days[3].name);
+  await change.click();
+  await chooser.getByRole('button', { name: /Volver al orden automático/ }).click();
+  await expect(hero.getByRole('heading')).toHaveText(days[2].name);
+  await change.click();
+  await chooser.getByRole('button', { name: 'Cerrar selector de día' }).click();
+  await expect(hero.getByRole('heading')).toHaveText(days[2].name);
+  await change.click();
+  await expect(chooser.getByRole('button', { name: /Día 3 ·/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.screenshot({ path: info.outputPath('cambiar-dia.png'), scale: 'css' });
+  await chooser.getByRole('button', { name: /Día 1 ·/ }).click();
+  await expect.poll(async () => (await state(page)).nextWorkout?.dayId).toBe(days[0].id);
+  expect((await state(page)).sessions).toEqual(data.sessions);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(hero.getByRole('heading')).toHaveText(days[0].name);
+  await expect(hero).toContainText('Elegiste el día 1 de 5');
+  await hero.getByRole('button', { name: 'Empezar sesión' }).click();
+  await page.getByRole('button', { name: 'Comenzar entrenamiento' }).click();
+  await expect(page.getByRole('heading', { name: days[0].name, exact: true })).toBeVisible();
+  await nav(page, 'Inicio');
+  await expect(change).toHaveCount(0);
+  await hero.getByRole('button', { name: 'Continuar entrenamiento' }).click();
+  await completeOneSet(page);
+  await nav(page, 'Inicio');
+  await expect(hero.getByRole('heading')).toHaveText(days[1].name);
+  const saved = await state(page);
+  expect(saved.nextWorkout).toBeUndefined();
+  expect(saved.sessions).toHaveLength(2);
+  expect(saved.sessions[0]).toEqual(previous);
+  expect(saved.sessions[1].dayId).toBe(days[0].id);
+});
+
 test('un cambio de estructura pide elegir y retoma desde la sesión elegida', async ({ page }) => {
   const data = continuationFixture();
   data.profile = { ...data.profile!, days: 6, preferredSplit: 'ppl' };

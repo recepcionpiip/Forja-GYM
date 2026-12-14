@@ -223,6 +223,10 @@ Variante de aducción de pecho, misma familia que aperturas en máquina. Mismo a
 
 Módulo de lectura derivado del día o de las series realmente completadas. Catálogo separado, sin persistencia nueva ni migración. Se muestran las zonas principales para evitar convertir todo aporte estabilizador en una obligación extra. Se deduplican variantes con cobertura compartida. Tiempos orientativos de 20–30 s por posición/lado y 10 s de transición por guía; una vuelta. Tiempo adicional explícito, fuera del presupuesto ya guardado del plan. No modifica volumen, progresión ni duración registrada; el tiempo real de la sesión sigue bajo control del usuario. Filtrar etiquetas de limitación; bloquear sugerencias ante dolor o notas sin aclaración profesional.
 
+## 0.11.0 — Día elegido para la próxima sesión
+
+Una selección explícita de fuerza del plan activo tiene prioridad sobre la continuación calculada por historial. Sólo modifica la próxima sesión. La vista de un borrador tiene prioridad sobre ambas. Cuando se guarda un entrenamiento con series realizadas, se elimina la elección y el orden continúa desde el día efectivamente guardado. Las semanas del calendario no reinician el ciclo. Se conservan las comprobaciones de preparación, volumen y antecedentes al iniciar cualquier día.
+
 ## 0.10.1 — excepción voluntaria de recuperación
 
 Actualización 0.10.2: un registro anterior de molestia no demuestra que persista. Se solicita declaración actual sin dolor/malestar; no se borra el antecedente ni se presenta la declaración como alta médica. Se mantiene la recomendación de descanso/reducción, pero se permite elegir la dosis original del plan, sin recortes por ventanas 24/48 h, cansancio o presupuesto estimado. No aumenta cargas ni cambia el plan. La sesión reducida sigue siendo otra opción. Ante síntomas actuales se mantiene la indicación de detener la actividad dolorosa y buscar orientación. Restaurar un borrador reducido conserva todos los registros y agrega sólo series pendientes; no implica que su recuperación esté medida o garantizada.

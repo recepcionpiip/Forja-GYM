@@ -84,6 +84,10 @@ Conservar el estilo editorial de las guías existentes en ocho imágenes origina
 
 Tarjeta final «Estiramientos del día», opcional, con duración adicional visible y grupos principales. Guías en tarjetas compactas con miniatura local, nombre, segundos por lado y expansión mediante el diálogo existente de vidrio y cierre fijo. Estiramientos separados visualmente de las series; sin botones ficticios de completado. Ilustraciones originales, una postura por ejercicio salvo antebrazos (dos posiciones). Mostrar de forma explícita zonas sin opción compatible y pausa de recomendaciones ante molestias.
 
+## 0.11.0 — Cambiar día
+
+En Inicio, la tarjeta de próxima sesión combina «Empezar sesión» con «Cambiar día» como acción secundaria. El selector reutiliza el diálogo de vidrio con cierre fijo, área segura y retorno de foco. Cada fila indica número, nombre, ejercicios y minutos. El día actual se distingue con una marca, contorno azul y estado accesible. La primera opción permite volver al comienzo sin alterar el historial.
+
 ## 0.10.1 — descanso recomendado y elección
 
 0.10.2 amplía este diálogo: las molestias anteriores muestran una confirmación de estado actual, necesaria antes de ambas opciones voluntarias. «Entrenar con todas las series del plan» junto a la alternativa reducida; aviso persistente que identifica la dosis elegida. Los borradores voluntarios reducidos ofrecen «Usar todas las series del plan» sin reiniciar la sesión. El estado de confirmación se reinicia cada vez que se abre el diálogo o cambia la preparación declarada.

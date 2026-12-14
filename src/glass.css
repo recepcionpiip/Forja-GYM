@@ -293,6 +293,9 @@ dialog.exercise-guide-dialog[open] {
   display: flex;
   flex-direction: column;
 }
+dialog.exercise-guide-dialog:where(:has(.day-choices)) {
+  background-color: #15191feb;
+}
 .exercise-guide-dialog::backdrop {
   background: #05091066;
   -webkit-backdrop-filter: blur(9px);

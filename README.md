@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.10.2**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.11.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Para volver a empezar después de una semana incompleta, tocá **Inicio → Cambiar día → Día 1** y después **Empezar sesión**. También podés elegir cualquier otro día de fuerza. La elección se guarda aunque cierres la app. Para deshacerla, entrá otra vez en **Cambiar día** y tocá **Volver al orden automático**. Al terminar el entrenamiento, FORJA sigue desde el día que hiciste. Si ya hay una sesión abierta, Inicio prioriza continuarla. Los días salteados quedan sin registrar y se conserva el historial.
 
 Al final de cada día y de la sesión aparece **Estiramientos del día**. Expandilo y tocá una miniatura para ver la postura, instrucciones y tiempo: 20–30 segundos por posición/lado, una vuelta suave. En Rutinas usa los músculos principales programados; durante el entrenamiento, sólo ejercicios con series completadas. Filtra las limitaciones del perfil y retira las sugerencias si registrás molestias. El tiempo indicado es adicional a fuerza/caminata; podés omitirlo. Son guías opcionales sin registro de cumplimiento ni cronómetro propio, no series de fuerza. Las 12 ilustraciones funcionan offline y se incorporan a programas existentes sin regenerarlos ni cambiar el historial.
 

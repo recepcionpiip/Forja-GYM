@@ -410,6 +410,44 @@ hr {
   min-height: 49px;
   gap: 25px;
 }
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero .button.change-day {
+  gap: 9px;
+}
+.day-choices {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.day-choices .button.day-choice {
+  justify-content: space-between;
+  text-align: left;
+  padding: 14px 16px;
+}
+.day-choice strong,
+.day-choice small {
+  display: block;
+}
+.day-choice small {
+  font-size: 12px;
+  font-weight: 450;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.day-choices .button.day-choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: #cde1ff;
+  background: var(--glass-fill), #20334f;
+}
+@media (max-width: 520px) {
+  .session-actions > .button {
+    width: 100%;
+  }
+}
 .hero-art {
   position: absolute;
   width: 360px;

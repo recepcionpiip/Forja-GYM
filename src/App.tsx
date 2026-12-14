@@ -229,7 +229,14 @@ export default function App() {
         )
       )
         return;
-      if (await update((d) => ({ ...d, plans: [...d.plans, plan], activePlanId: plan.id })))
+      if (
+        await update((d) => ({
+          ...d,
+          plans: [...d.plans, plan],
+          activePlanId: plan.id,
+          nextWorkout: undefined,
+        }))
+      )
         setMessage('Nueva versión del plan guardada.');
     } catch (e) {
       notifyError(e);
@@ -290,7 +297,12 @@ export default function App() {
       saved = await update((d) => {
         if (!d.draft || d.draft.id !== id || d.sessions.some((s) => s.id === id))
           throw new Error('La sesión ya cambió. Revisá el historial antes de intentar nuevamente.');
-        return { ...d, sessions: [...d.sessions, finishSession(d.draft, timing)], draft: null };
+        return {
+          ...d,
+          sessions: [...d.sessions, finishSession(d.draft, timing)],
+          draft: null,
+          nextWorkout: undefined,
+        };
       });
     } catch (cause) {
       notifyError(cause);
@@ -537,6 +549,17 @@ export default function App() {
         ) : tab === 'home' ? (
           <Home
             data={data}
+            onChooseDay={(day) => {
+              if (!activePlan || data.draft) return;
+              void update((d) =>
+                d.draft || d.activePlanId !== activePlan.id
+                  ? d
+                  : {
+                      ...d,
+                      nextWorkout: day ? { planId: activePlan.id, dayId: day.id } : undefined,
+                    },
+              );
+            }}
             onProfile={editProfile}
             onRoutines={() => go('routines')}
             onStart={askStart}
