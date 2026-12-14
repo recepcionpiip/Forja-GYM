@@ -26,8 +26,7 @@ async function state(page: Page): Promise<AppData> {
       }),
   );
 }
-function fixture(finished: boolean) {
-  const now = Date.now();
+function fixture(finished: boolean, now = Date.now()) {
   const data = protocolFixture(now);
   const session = data.draft!;
   session.startedAt = new Date(now - 86400000).toISOString();
@@ -69,47 +68,60 @@ async function endValue(page: Page, iso: string) {
   }, iso);
 }
 
-test('sesión olvidada de 900 minutos exige revisar, termina ayer y conserva series offline', async ({
-  page,
-  context,
-}, info) => {
-  const data = fixture(false),
-    draft = data.draft!;
-  await load(page, data);
-  await page.getByRole('button', { name: 'Continuar entrenamiento', exact: true }).click();
-  await expect(page.getByText(/Esta sesión lleva más de 3 horas/)).toBeVisible();
-  page.once('dialog', (d) => d.accept());
-  await page.getByRole('button', { name: 'Finalizar y guardar', exact: true }).click();
-  await expect(page.getByRole('form', { name: 'Corregir tiempo de entrenamiento' })).toBeVisible();
-  expect((await state(page)).sessions).toHaveLength(0);
-  await page.getByLabel('Duración real (minutos)', { exact: true }).fill('60');
-  // Seconds are stripped by datetime-local to whole seconds; allow the original
-  // start's milliseconds by choosing an end a little beyond the full hour.
-  const end = new Date(Date.parse(draft.startedAt) + 61 * 60000).toISOString();
-  await page.getByLabel('Terminó el', { exact: true }).fill(await endValue(page, end));
-  await page.setViewportSize({ width: 320, height: 700 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.screenshot({ path: info.outputPath('corregir-sesion-olvidada.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Confirmar tiempo y finalizar', exact: true }).click();
-  await expect.poll(async () => (await state(page)).sessions.length).toBe(1);
-  const saved = (await state(page)).sessions[0];
-  expect(saved.elapsedSeconds).toBe(3600);
-  expect(saved.exercises).toEqual(draft.exercises);
-  expect(saved.startedAt).toBe(draft.startedAt);
-  expect(Math.abs(Date.parse(saved.finishedAt!) - Date.parse(end))).toBeLessThan(1000);
-  expect((await state(page)).draft).toBeNull();
-  await page.evaluate(async () => await navigator.serviceWorker.ready);
-  await page.reload();
-  await context.setOffline(true);
-  await page.reload();
-  await nav(page, 'Progreso');
-  await expect(page.locator('.history-item summary')).toContainText('60 min');
-  await nav(page, 'Inicio');
-  // The number and unit share a strong element; assert the actual summary.
-  await expect(
-    page.locator('.stat').filter({ hasText: 'Tiempo para vos' }).locator('strong'),
-  ).toHaveText('60 min');
-});
+for (const [today, weeklyMinutes] of [
+  ['2026-12-14T12:00:00-03:00', 0], // Monday: Sunday belongs to the previous week.
+  ['2026-12-16T12:00:00-03:00', 60], // Wednesday: Tuesday belongs to this week.
+] as const) {
+  test(`sesión olvidada de 900 minutos exige revisar, termina ayer y conserva series offline · ${today.slice(0, 10)}`, async ({
+    page,
+    context,
+  }, info) => {
+    await page.clock.setFixedTime(new Date(today));
+    const data = fixture(false, Date.parse(today)),
+      draft = data.draft!;
+    await load(page, data);
+    await page.getByRole('button', { name: 'Continuar entrenamiento', exact: true }).click();
+    await expect(page.getByText(/Esta sesión lleva más de 3 horas/)).toBeVisible();
+    page.once('dialog', (d) => d.accept());
+    await page.getByRole('button', { name: 'Finalizar y guardar', exact: true }).click();
+    await expect(
+      page.getByRole('form', { name: 'Corregir tiempo de entrenamiento' }),
+    ).toBeVisible();
+    expect((await state(page)).sessions).toHaveLength(0);
+    await page.getByLabel('Duración real (minutos)', { exact: true }).fill('60');
+    // Seconds are stripped by datetime-local to whole seconds; allow the original
+    // start's milliseconds by choosing an end a little beyond the full hour.
+    const end = new Date(Date.parse(draft.startedAt) + 61 * 60000).toISOString();
+    await page.getByLabel('Terminó el', { exact: true }).fill(await endValue(page, end));
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+    await page.screenshot({
+      path: info.outputPath('corregir-sesion-olvidada.png'),
+      fullPage: true,
+    });
+    await page.getByRole('button', { name: 'Confirmar tiempo y finalizar', exact: true }).click();
+    await expect.poll(async () => (await state(page)).sessions.length).toBe(1);
+    const saved = (await state(page)).sessions[0];
+    expect(saved.elapsedSeconds).toBe(3600);
+    expect(saved.exercises).toEqual(draft.exercises);
+    expect(saved.startedAt).toBe(draft.startedAt);
+    expect(Math.abs(Date.parse(saved.finishedAt!) - Date.parse(end))).toBeLessThan(1000);
+    expect((await state(page)).draft).toBeNull();
+    await page.evaluate(async () => await navigator.serviceWorker.ready);
+    await page.reload();
+    await context.setOffline(true);
+    await page.reload();
+    await nav(page, 'Progreso');
+    await expect(page.locator('.history-item summary')).toContainText('60 min');
+    await nav(page, 'Inicio');
+    // The history retains the corrected session even when a new week has started.
+    await expect(
+      page.locator('.stat').filter({ hasText: 'Tiempo para vos' }).locator('strong'),
+    ).toHaveText(`${weeklyMinutes} min`);
+  });
+}
 
 test('corrige historial, valida, cancela y conserva el cambio en respaldo y recarga', async ({
   page,
