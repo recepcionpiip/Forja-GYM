@@ -2,7 +2,7 @@
 
 ## Series adicionales 0.11.1 — 2026-12-16
 
-EXTRA-01 a EXTRA-03. Controles de planificación convertidos en avisos, botón disponible en tarjetas plegadas y foco en la nueva serie. Sin migración de datos ni regeneración del plan. Compilación y 426 pruebas unitarias aprobadas.
+EXTRA-01 a EXTRA-03. Controles de planificación convertidos en avisos, botón disponible en tarjetas plegadas y foco en la nueva serie. Sin migración de datos ni regeneración del plan. [426 pruebas unitarias y 141 recorridos aprobados](https://github.com/recepcionpiip/Forja-GYM/actions/runs/49778609916). [Publicación en Pages aprobada](https://github.com/recepcionpiip/Forja-GYM/actions/runs/49779887891). PWA pública verificada a 320 px con un perfil ficticio. Desde dos series completadas, se agregó la tercera con aviso de tiempo y se registró tras recargar sin conexión. En las pruebas móviles se verificaron el tope, la eliminación de pendientes, el cronómetro, el historial y la conservación del plan. Prueba en iPhone físico pendiente.
 
 ## Selección de día 0.11.0 — 2026-12-14
 
