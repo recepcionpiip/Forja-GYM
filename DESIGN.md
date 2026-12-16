@@ -84,6 +84,10 @@ Conservar el estilo editorial de las guías existentes en ocho imágenes origina
 
 Tarjeta final «Estiramientos del día», opcional, con duración adicional visible y grupos principales. Guías en tarjetas compactas con miniatura local, nombre, segundos por lado y expansión mediante el diálogo existente de vidrio y cierre fijo. Estiramientos separados visualmente de las series; sin botones ficticios de completado. Ilustraciones originales, una postura por ejercicio salvo antebrazos (dos posiciones). Mostrar de forma explícita zonas sin opción compatible y pausa de recomendaciones ante molestias.
 
+## 0.11.1 — Agregar serie
+
+En la tarjeta azul de ejercicio completado, «Agregar serie» usa un fondo oscuro de alto contraste junto a «Ver series». La acción vuelve a desplegar el ejercicio, cambia el contador a «En curso», anuncia la serie y centra la fila pendiente sin abrir el teclado. Una serie que excede la meta original lleva la marca «Extra». En la ficha abierta se conservan los controles para sumar y quitar al pie.
+
 ## 0.11.0 — Cambiar día
 
 En Inicio, la tarjeta de próxima sesión combina «Empezar sesión» con «Cambiar día» como acción secundaria. El selector reutiliza el diálogo de vidrio con cierre fijo, área segura y retorno de foco. Cada fila indica número, nombre, ejercicios y minutos. El día actual se distingue con una marca, contorno azul y estado accesible. La primera opción permite volver al comienzo sin alterar el historial.

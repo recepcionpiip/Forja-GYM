@@ -38,7 +38,11 @@ it.each(['poor', 'recent', 'volume'] as const)(
       expect(e.sets[0]).toMatchObject({ weight: 0, reps: 0, completed: false });
       expect(e.sets[0].rir).toBeGreaterThanOrEqual(4);
     }
-    expect(checkAdditionalSet(choice.session!, 0, data.profile!, history, now).allowed).toBe(false);
+    expect(checkAdditionalSet(choice.session!, 0, data.profile!, history, now)).toMatchObject({
+      allowed: true,
+      recommended: false,
+      reason: expect.stringMatching(/cansancio|reducida/),
+    });
     expect({ plan, history }).toEqual(before);
     if (reason === 'volume') expect(choice.warnings.join(' ')).toContain('supera el presupuesto');
   },

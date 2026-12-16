@@ -113,7 +113,7 @@ Contrato del programa: cada día nuevo declara `emphasis` (adaptación/fuerte/li
 
 Distribución prevista: cinco días automáticos usan híbrida con tres días fuertes y dos livianos; seis usan dos ciclos PPL, primero fuerte y segundo liviano, también en intermedios. Siete agrega recuperación. Torso/piernas alterna primera pareja fuerte y segunda liviana. El nivel principiante conserva hasta tres días simples. La preferencia de piernas/glúteos usa las prioridades musculares y debe reflejarse en el presupuesto, conservando patrones del torso. El sexo opcional no modifica estas reglas.
 
-Los días livianos aumentan las repeticiones en reserva y reducen series; sus prescripciones llevan `reduced` para impedir recuperar esa dosis mediante series extras o métodos especiales. Las exposiciones reducidas no habilitan aumentos por doble progresión. Recuperación muy baja mantiene sólo actividad suave, sin entrenamiento fuerte ni cargas automáticas.
+Los días livianos aumentan las repeticiones en reserva y reducen series. Sus prescripciones llevan `reduced` para advertir al sumar series y limitar métodos especiales. Las exposiciones reducidas no habilitan aumentos por doble progresión. Se conserva la recomendación de descanso ante recuperación muy baja.
 
 Agregar una serie distingue dosis normales de dos series (también intermedios y accesorios avanzados) de prescripciones reducidas. La marca `reduced`, una sola serie, RIR 4 o mayor, preparación insuficiente, molestias, trabajo principal reciente o exceso de presupuesto siguen bloqueando la adición; dos series por sí solas no significan fatiga.
 
@@ -154,7 +154,7 @@ Preparación `poor` devuelve `session: null`. Con `tired`, cada ejercicio comien
 
 Sin ejercicios elegibles devuelve `null` y un motivo de recuperación, sin fabricar una sesión completada. Cada serie nueva empieza con `weight=0`, `reps=0`, `completed=false`, `technique=false`, `pain=false` y RIR objetivo. `difficulty=0` significa pendiente de registrar. Las sugerencias de carga se muestran por separado y requieren una decisión del usuario.
 
-El control se ejecuta al iniciar. `checkAdditionalSet` vuelve a reservar todo el trabajo del borrador (hecho y pendiente) más el historial móvil antes de permitir una serie adicional. Impide exceder el tope y deshacer recortes por recuperación, dolor o trabajo principal reciente. La UI muestra el motivo de bloqueo. Editar un perfil requiere finalizar o descartar el borrador vigente; así no cambian las restricciones durante una sesión. No se puede contabilizar actividad fuera de la app ni datos omitidos.
+Desde 0.11.1, `checkAdditionalSet` estima el trabajo del borrador (hecho y pendiente) más el historial móvil y la serie solicitada. Tiempo, caminata, volumen, fatiga, dosis reducida y trabajo reciente generan recomendaciones. El usuario puede sumar una serie tradicional manualmente hasta el máximo de registro de seis. No cambia el programa ni los topes del generador. Las sesiones en pausa o terminadas, molestias de la sesión actual y los métodos de bloques fijos mantienen sus restricciones. Se conserva la dosis original para comparar exposiciones y se computan sólo las series realizadas. Editar un perfil requiere finalizar o descartar el borrador vigente.
 
 ## Métodos optativos, versión de protocolo 1
 

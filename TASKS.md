@@ -1,4 +1,8 @@
-# Tareas y estado — FORJA GYM 0.11.0
+# Tareas y estado — FORJA GYM 0.11.1
+
+## Series adicionales 0.11.1 — 2026-12-16
+
+EXTRA-01 a EXTRA-03. Controles de planificación convertidos en avisos, botón disponible en tarjetas plegadas y foco en la nueva serie. Sin migración de datos ni regeneración del plan. Compilación y 426 pruebas unitarias aprobadas.
 
 ## Selección de día 0.11.0 — 2026-12-14
 

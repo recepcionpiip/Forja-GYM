@@ -222,3 +222,9 @@ Aceptación: selección de torso/piernas/full body y brazos, ningún duplicado, 
 - DAY-04. El selector indica que está guardando y espera la confirmación de IndexedDB antes de cerrarse tras una elección. Una recarga inmediata al cerrar conserva el día. Ante un error debe mostrar el aviso de guardado fallido.
 
 Aceptación previa al código. Con Espalda registrada la semana anterior y Piernas sugerida, elegir el primer día, recargar sin conexión, entrenarlo y comprobar que sigue Espalda. Comprobar otro día, cancelar, volver al orden automático, conservar historial y borradores y excluir días de recuperación y planes ajenos.
+
+## 0.11.1 — Series adicionales durante el entrenamiento (2026-12-16)
+
+- EXTRA-01. En una sesión activa, «Agregar serie» permite ampliar manualmente un ejercicio tradicional hasta seis series, aunque la estimación de tiempo, caminata, volumen, fatiga o trabajo reciente sugiera mantener la cantidad inicial. Mostrar el motivo como recomendación. Esta regla reemplaza el bloqueo de FAT-02.
+- EXTRA-02. Ofrecer la acción también en la tarjeta completada y plegada. Al agregar, volver a «En curso», mostrar la fila nueva pendiente sin cargas ni repeticiones inventadas y conservar los resultados, la meta original del plan y el cronómetro. Sólo sumar trabajo realmente completado.
+- EXTRA-03. Conservar pausas, molestias actuales, máximo de registro y bloques de método fijo como restricciones explícitas. La serie pendiente se puede quitar. Comprobar un ejercicio de dos series completadas, tercera y cuarta opcionales, tope, restauración offline, historial, avisos de tiempo y volumen y métodos fijos.

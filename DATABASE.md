@@ -67,6 +67,10 @@ No hay claves de API ni backend. Datos aislados por origen/navegador; Safari y P
 
 Sin cambios de esquema: las guías y el estado expandido son de presentación, no registros de fuerza. No se guardan como series ni suman volumen/tonelaje. No hay registro de cumplimiento o cronómetro específico de estiramientos en esta versión. En sesiones abiertas se derivan de los IDs reales y series completadas válidas; las molestias inhiben las sugerencias. Historial y respaldos existentes se conservan.
 
+## 0.11.1 — Series manuales
+
+La cantidad prevista se conserva en `prescription.sets`. Cada serie agregada se almacena en `SessionExercise.sets` con ID propio, RIR inicial del ejercicio y estado pendiente. El formato existente admite hasta seis series. El indicador «Extra» deriva de la posición y no requiere un campo nuevo.
+
 ## 0.11.0 — Próxima sesión elegida
 
 El campo opcional `AppData.nextWorkout` guarda `planId` y `dayId` en IndexedDB y en el respaldo. Se valida que sea un día de fuerza del plan activo. La ausencia del campo indica orden automático y permite abrir respaldos anteriores. Se limpia al guardar una sesión, generar otro plan o quitar la elección. No cambia la versión del esquema.

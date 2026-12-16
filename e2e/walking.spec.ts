@@ -173,7 +173,10 @@ test('caminata de sesión: resultado real, reserva, pausa, offline, corrección 
   });
   await expect(
     page.getByRole('button', { name: 'Agregar serie', exact: true }).first(),
-  ).toBeDisabled();
+  ).toBeEnabled();
+  await expect(page.locator('.workout-exercise').first()).toContainText(
+    '45 min reservados para caminar',
+  );
   await card.getByRole('button', { name: 'Corregir registro', exact: true }).click();
   await card.getByRole('spinbutton').fill('8');
   await card.getByRole('combobox').selectOption('moderate');

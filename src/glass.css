@@ -106,6 +106,32 @@
 .exercise-expand[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
+.completed-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.completed-actions .button {
+  padding: 10px 12px;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 12px;
+}
+.exercise-completed.is-collapsed .quick-add {
+  background: var(--glass-fill), #102541;
+  color: #fff;
+}
+.exercise-completed.is-collapsed .set-guidance {
+  color: #102541;
+}
+@media (max-width: 520px) {
+  .completed-actions {
+    width: 100%;
+  }
+  .completed-actions .button {
+    flex: 1 1 auto;
+  }
+}
 .exercise-change-action .fine-print {
   margin-top: 8px;
 }

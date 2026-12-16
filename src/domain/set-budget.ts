@@ -7,13 +7,13 @@ const HOUR = 60 * 60 * 1000;
 const WEEK = 7 * 24 * HOUR;
 export interface SetBudget {
   allowed: boolean;
+  recommended: boolean;
   reason: string;
 }
 
 /**
- * Acceptance: an extra set reserves all draft sets (pending and completed),
- * includes actual direct/indirect work in the preceding seven days, and cannot
- * undo a recovery reduction. These are planning safeguards, not recovery tests.
+ * Planning estimates guide the user without preventing manual logging.
+ * Reserve pending and completed work, plus seven days of direct/indirect history.
  */
 export function checkAdditionalSet(
   session: Session,
@@ -23,14 +23,14 @@ export function checkAdditionalSet(
   now = Date.now(),
   reservedMinutes = 0,
 ): SetBudget {
-  const deny = (reason: string): SetBudget => ({ allowed: false, reason });
+  const deny = (reason: string): SetBudget => ({ allowed: false, recommended: false, reason });
   const candidate = session.exercises[exerciseIndex];
   if (
     !candidate ||
     !Number.isFinite(now) ||
     !Number.isFinite(reservedMinutes) ||
     reservedMinutes < 0 ||
-    reservedMinutes > profile.minutes
+    reservedMinutes > 300
   )
     return deny('No se pudo verificar el presupuesto de este ejercicio.');
   if (candidate.prescription.method && candidate.prescription.method !== 'standard')
@@ -40,10 +40,6 @@ export function checkAdditionalSet(
   if (session.status !== 'active') return deny('Continuá la sesión para agregar series.');
   if (candidate.sets.length >= 6)
     return deny('El límite de registro es de seis series por ejercicio.');
-  if (session.readiness !== 'good')
-    return deny(
-      'Esta sesión prioriza la recuperación. Conservá el volumen reducido en lugar de agregar series.',
-    );
   if (
     session.discomfort.trim() ||
     session.exercises.some((item) => item.sets.some((set) => set.pain))
@@ -52,17 +48,15 @@ export function checkAdditionalSet(
       'Registraste molestias. No agregues trabajo; detené el ejercicio doloroso y revisá cómo te sentís.',
     );
 
-  // Two sets are a normal dose for intermediate focus work and advanced accessories.
-  // Explicit reduction metadata, recovery effort and one-set prescriptions remain protected.
-  const baseline = 2;
-  if (
+  const warnings: string[] = [];
+  if (session.readiness !== 'good')
+    warnings.push('Por el cansancio que indicaste, te recomendamos mantener las series previstas.');
+  else if (
     candidate.prescription.reduced ||
-    candidate.prescription.sets < baseline ||
+    candidate.prescription.sets < 2 ||
     candidate.prescription.rir >= 4
   )
-    return deny(
-      'Este ejercicio tiene una prescripción reducida por tiempo, volumen o recuperación. Conservá ese límite durante esta sesión.',
-    );
+    warnings.push('El plan prevé una dosis reducida. Te recomendamos mantenerla.');
 
   const exercise = getExercise(candidate.exerciseId);
   const recent = history.filter((item) => {
@@ -92,9 +86,7 @@ export function checkAdditionalSet(
       ),
   );
   if (sameMusclesRecently)
-    return deny(
-      'Este músculo principal tiene trabajo registrado en las últimas 48 horas. Conservá las series previstas; el intervalo es una precaución, no una medición de recuperación.',
-    );
+    warnings.push('Trabajaste este grupo en las últimas 48 horas. Priorizá la recuperación.');
 
   const projected: Volume = calculateSessionVolume(recent);
   for (const [index, entry] of session.exercises.entries()) {
@@ -110,10 +102,14 @@ export function checkAdditionalSet(
       });
   }
   const cap = VOLUME_CAPS[profile.level];
-  const over = MUSCLES.filter((muscle) => projected[muscle] > cap);
+  const over = MUSCLES.filter(
+    (muscle) =>
+      projected[muscle] > cap &&
+      (exercise.primary.includes(muscle) || exercise.secondary.includes(muscle)),
+  );
   if (over.length)
-    return deny(
-      `La serie superaría el presupuesto de ${cap} series equivalentes en siete días para ${over.map((muscle) => MUSCLE_LABELS[muscle]).join(', ')}. También reservamos el trabajo pendiente de esta sesión.`,
+    warnings.push(
+      `Superarías la referencia de ${cap} series equivalentes en siete días para ${over.map((muscle) => MUSCLE_LABELS[muscle]).join(', ')}, incluyendo las pendientes.`,
     );
   const estimatedMinutes =
     5 +
@@ -128,12 +124,12 @@ export function checkAdditionalSet(
       0,
     );
   if (estimatedMinutes > profile.minutes + 1e-9)
-    return deny(
-      `La serie superaría los ${profile.minutes} minutos disponibles. La estimación incluye calentamiento, descansos, todos los ejercicios del borrador y ${reservedMinutes} min reservados para la caminata.`,
+    warnings.push(
+      `La sesión superaría los ${profile.minutes} minutos previstos${reservedMinutes ? ` con ${reservedMinutes} min reservados para caminar` : ''}.`,
     );
   return {
     allowed: true,
-    reason:
-      'Hay presupuesto para una serie adicional, considerando trabajo directo, indirecto y series pendientes.',
+    recommended: warnings.length === 0,
+    reason: warnings.join(' '),
   };
 }

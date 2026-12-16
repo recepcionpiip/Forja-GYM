@@ -315,10 +315,6 @@ export default function Workout({
     }
   }
   function addSeries(exerciseIndex: number) {
-    if ((session.exercises[exerciseIndex].prescription.method ?? 'standard') !== 'standard') {
-      setError('Este método tiene tramos fijos. No se agregan ni se quitan series.');
-      return;
-    }
     const budget = checkAdditionalSet(
       session,
       exerciseIndex,
@@ -332,9 +328,16 @@ export default function Workout({
       return;
     }
     const entry = session.exercises[exerciseIndex];
+    const added = newSet(entry.prescription.rir);
     changeExercise(exerciseIndex, {
       ...entry,
-      sets: [...entry.sets, newSet(entry.prescription.rir)],
+      sets: [...entry.sets, added],
+    });
+    setExerciseStatus(`Serie ${entry.sets.length + 1} agregada a ${entry.exerciseName}.`);
+    requestAnimationFrame(() => {
+      const row = document.getElementById(`set-${added.id}`);
+      row?.focus({ preventScroll: true });
+      row?.scrollIntoView({ block: 'center' });
     });
     setError('');
   }
@@ -412,7 +415,7 @@ export default function Workout({
             Elegiste entrenar pese a la recomendación de descanso.{' '}
             {session.recoveryMode === 'full'
               ? 'Sesión con todas las series del plan.'
-              : 'Sesión reducida: una serie por ejercicio y RIR mínimo 4.'}{' '}
+              : 'La sesión empezó con una serie por ejercicio y RIR mínimo 4.'}{' '}
             Puede superar tu presupuesto semanal orientativo. Podés pausar o terminar cuando
             quieras; detenete si aparece dolor o malestar.
           </p>
@@ -560,13 +563,14 @@ export default function Workout({
           { ...prescription, sets: entry.sets.length },
           history,
         );
-        const extraSetBudget = specialMethod
-          ? {
-              allowed: false,
-              reason:
-                'Este método usa tramos fijos. Podés terminar antes si lo necesitás, sin obligación de completar ni llegar al fallo.',
-            }
-          : checkAdditionalSet(session, exerciseIndex, profile, history, now, reservedWalkMinutes);
+        const extraSetBudget = checkAdditionalSet(
+          session,
+          exerciseIndex,
+          profile,
+          history,
+          now,
+          reservedWalkMinutes,
+        );
         const previousSession = [...history]
           .filter(
             (item) =>
@@ -586,6 +590,19 @@ export default function Workout({
         const exerciseComplete = isExerciseComplete(entry);
         const collapsed = exerciseComplete && !expandedExercises[entry.exerciseId];
         const completedSets = entry.sets.filter((set) => set.completed).length;
+        const addButton = (
+          <button
+            className={collapsed ? 'button secondary quick-add' : 'button secondary'}
+            disabled={!extraSetBudget.allowed}
+            aria-describedby={
+              extraSetBudget.reason ? `extra-set-budget-${exerciseIndex}` : undefined
+            }
+            onClick={() => addSeries(exerciseIndex)}
+          >
+            <Plus size={17} aria-hidden="true" />
+            Agregar serie
+          </button>
+        );
         return (
           <section
             className={`card stack workout-exercise ${exerciseComplete ? 'exercise-completed' : ''} ${collapsed ? 'is-collapsed' : ''}`}
@@ -614,21 +631,24 @@ export default function Workout({
                 {currentMethod === 'ladder' ? 'miniseries' : 'series'}
               </span>
               {exerciseComplete && (
-                <button
-                  className="button secondary exercise-expand"
-                  aria-expanded={!collapsed}
-                  aria-controls={`exercise-body-${exerciseIndex}`}
-                  aria-label={`${collapsed ? 'Ver' : 'Ocultar'} series de ${exercise.name}`}
-                  onClick={() =>
-                    setExpandedExercises((previous) => ({
-                      ...previous,
-                      [entry.exerciseId]: collapsed,
-                    }))
-                  }
-                >
-                  {collapsed ? 'Ver series' : 'Ocultar series'}
-                  <ChevronDown size={18} aria-hidden="true" />
-                </button>
+                <div className="completed-actions">
+                  <button
+                    className="button secondary exercise-expand"
+                    aria-expanded={!collapsed}
+                    aria-controls={`exercise-body-${exerciseIndex}`}
+                    aria-label={`${collapsed ? 'Ver' : 'Ocultar'} series de ${exercise.name}`}
+                    onClick={() =>
+                      setExpandedExercises((previous) => ({
+                        ...previous,
+                        [entry.exerciseId]: collapsed,
+                      }))
+                    }
+                  >
+                    {collapsed ? 'Ver series' : 'Ocultar series'}
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </button>
+                  {collapsed && extraSetBudget.allowed && addButton}
+                </div>
               )}
             </div>
             <div
@@ -884,9 +904,17 @@ export default function Workout({
                   if (currentMethod === 'superset')
                     target.restSeconds = supersetRest(session, exerciseIndex);
                   return (
-                    <div key={set.id} className={`workout-set ${set.completed ? 'completed' : ''}`}>
+                    <div
+                      key={set.id}
+                      id={`set-${set.id}`}
+                      tabIndex={-1}
+                      className={`workout-set ${set.completed ? 'completed' : ''}`}
+                    >
                       <div className={`set-target ${specialMethod ? 'special' : ''}`}>
-                        <strong>{target.label}</strong>
+                        <strong>
+                          {target.label}
+                          {!specialMethod && setIndex >= prescription.sets ? ' · Extra' : ''}
+                        </strong>
                         {set.completed && (
                           <span className="set-status">
                             <Check size={14} aria-hidden="true" /> Completada
@@ -986,15 +1014,7 @@ export default function Workout({
                 })}
               </div>
               <div className="form-actions">
-                <button
-                  className="button ghost"
-                  disabled={!extraSetBudget.allowed}
-                  aria-describedby={`extra-set-budget-${exerciseIndex}`}
-                  onClick={() => addSeries(exerciseIndex)}
-                >
-                  <Plus size={17} aria-hidden="true" />
-                  Agregar serie
-                </button>
+                {!collapsed && addButton}
                 <button
                   className="button ghost"
                   disabled={
@@ -1011,10 +1031,12 @@ export default function Workout({
                   Quitar última
                 </button>
               </div>
-              <p className="fine-print" id={`extra-set-budget-${exerciseIndex}`}>
+            </div>
+            {extraSetBudget.reason && (!collapsed || extraSetBudget.allowed) && (
+              <p className="fine-print set-guidance" id={`extra-set-budget-${exerciseIndex}`}>
                 {extraSetBudget.reason}
               </p>
-            </div>
+            )}
           </section>
         );
       })}

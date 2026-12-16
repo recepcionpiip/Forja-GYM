@@ -105,6 +105,80 @@ test('completar reduce el ejercicio; revisar, corregir y volver offline conserva
   ).toBeDisabled();
 });
 
+test('agrega series desde dos completadas, mantiene el descanso y conserva los resultados offline', async ({
+  page,
+  context,
+}, info) => {
+  const data = protocolFixture();
+  const entry = data.draft!.exercises[0];
+  entry.sets = entry.sets.slice(0, 2);
+  entry.prescription.sets = 2;
+  data.plans[0].days[0].exercises[0].sets = 2;
+  data.profile!.minutes = 20;
+  data.draft!.readiness = 'tired';
+  await start(page, data);
+  const card = page.locator('.workout-exercise').first();
+  const add = card.getByRole('button', { name: 'Agregar serie', exact: true });
+  const input = (i: number, name: string) =>
+    card.getByRole('spinbutton', { name: `${A}, serie ${i}, ${name}`, exact: true });
+  for (const i of [1, 2]) {
+    await input(i, 'peso en kg').fill('20');
+    await input(i, 'repeticiones').fill('10');
+    await card.getByRole('button', { name: `Completar serie ${i} de ${A}` }).click();
+  }
+  await expect(card).toHaveClass(/is-collapsed/);
+  await expect(card).toContainText('cansancio');
+  await expect(card).toContainText('20 minutos');
+  await expect(add).toBeEnabled();
+  await expect(page.locator('.save-state')).toContainText('Guardado en este dispositivo');
+  const before = (await state(page)).draft!;
+  await page.setViewportSize({ width: 320, height: 800 });
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath('sumar-serie.png'), scale: 'css' });
+  await add.click();
+  await expect(card.locator('.exercise-progress')).toHaveText('En curso · 2/3 series');
+  await expect(card.getByText('Serie 3 · Extra', { exact: true })).toBeVisible();
+  await expect(input(3, 'peso en kg')).toHaveValue('');
+  await expect(input(3, 'repeticiones')).toHaveValue('');
+  await expect.poll(async () => (await state(page)).draft!.exercises[0].sets.length).toBe(3);
+  const after = (await state(page)).draft!;
+  expect(after.restEndsAt).toBe(before.restEndsAt);
+  expect(after.exercises[0].sets.slice(0, 2)).toEqual(before.exercises[0].sets);
+  expect(after.exercises[0].prescription.sets).toBe(2);
+  await page.getByRole('button', { name: 'Cerrar cronómetro de descanso' }).click();
+  for (const i of [4, 5, 6]) {
+    await add.click();
+    await expect(card.locator('.workout-set')).toHaveCount(i);
+  }
+  await expect(add).toBeDisabled();
+  await expect(card).toContainText('seis series');
+  for (const i of [5, 4, 3]) {
+    await card.getByRole('button', { name: 'Quitar última' }).click();
+    await expect(card.locator('.workout-set')).toHaveCount(i);
+  }
+  await input(3, 'peso en kg').fill('22.5');
+  await input(3, 'repeticiones').fill('8');
+  await card.getByRole('button', { name: `Completar serie 3 de ${A}` }).click();
+  await expect(card.locator('.exercise-progress')).toHaveText('Completado · 3/3 series');
+  await expect(page.locator('.save-state')).toContainText('Guardado en este dispositivo');
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar entrenamiento' }).click();
+  await expect(card.locator('.exercise-progress')).toHaveText('Completado · 3/3 series');
+  await page.getByRole('button', { name: 'Cerrar cronómetro de descanso' }).click();
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Finalizar y guardar' }).click();
+  await expect.poll(async () => (await state(page)).draft).toBeNull();
+  const saved = await state(page);
+  expect(saved.sessions.at(-1)!.exercises[0].sets[2]).toMatchObject({
+    weight: 22.5,
+    reps: 8,
+    completed: true,
+  });
+  expect(saved.plans).toEqual(data.plans);
+});
+
 test('cambio visible sin repetidos, confirmación de datos pendientes y persistencia offline', async ({
   page,
   context,

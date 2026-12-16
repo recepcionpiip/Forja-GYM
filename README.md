@@ -2,7 +2,9 @@
 
 Aplicación de entrenamiento para adultos, pensada para usar desde el celular. React, TypeScript, Vite, Tailwind CSS e IndexedDB. El motor genera programas mediante reglas locales explicables; no utiliza una API de inteligencia artificial ni servicios pagos.
 
-Versión funcional **0.11.0**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+Versión funcional **0.11.1**, en desarrollo inicial. El estado de cada requisito y la validación realizada están en [TASKS.md](TASKS.md). No es un producto sanitario ni reemplaza la evaluación de un profesional.
+
+Durante un ejercicio tradicional, tocá **Agregar serie** al pie de las series o junto a **Ver series** si ya completaste el ejercicio. Se abre una fila pendiente hasta un máximo de seis por ejercicio. Podés quitar la última si todavía no la completaste. Los avisos de tiempo, volumen y recuperación son orientativos. La sesión debe estar activa y sin molestias registradas en ella. Los métodos con bloques fijos mantienen sus tramos. El cambio se guarda para esa sesión y no modifica la rutina.
 
 Para volver a empezar después de una semana incompleta, tocá **Inicio → Cambiar día → Día 1** y después **Empezar sesión**. También podés elegir cualquier otro día de fuerza. La elección se guarda aunque cierres la app. Para deshacerla, entrá otra vez en **Cambiar día** y tocá **Volver al orden automático**. Al terminar el entrenamiento, FORJA sigue desde el día que hiciste. Si ya hay una sesión abierta, Inicio prioriza continuarla. Los días salteados quedan sin registrar y se conserva el historial.
 

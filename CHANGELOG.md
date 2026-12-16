@@ -1,5 +1,9 @@
 # Historial de FORJA GYM
 
+## 0.11.1 — 2026-12-16
+
+«Agregar serie» vuelve a estar disponible si el tiempo, el volumen estimado o la recuperación aconsejan mantener la dosis. La tarjeta completada ofrece un acceso directo a la serie extra y conserva el cronómetro y los resultados anteriores. Se mantiene el máximo de seis, las restricciones por molestias actuales, la pausa y los bloques de método fijo.
+
 ## 0.11.0 — 2026-12-14
 
 Inicio permite cambiar de día o retomar la rutina desde el primero, incluso sin conexión. La elección se puede deshacer. El orden automático continúa desde la sesión realizada y se conservan los entrenamientos anteriores.
